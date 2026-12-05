@@ -1,5 +1,7 @@
 <xsl:stylesheet
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  exclude-result-prefixes="xs"
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
   xmlns:saxon="http://saxon.sf.net/"
   xmlns:dd="http://docdir.esg-gmbh.de"
@@ -14,20 +16,51 @@
     </xsl:copy>
   </xsl:template>
 
+  <!-- Articles without nested articles: evaluated once per article instead of once per candidate node. -->
+  <xsl:key name="leafArticle" match="dd:fragment[dd:item/dd:text/xhtml:article and not(boolean(dd:subfragments/descendant::xhtml:article))]" use="generate-id()"/>
+
+  <!-- Sibling counts, computed once in document order instead of preceding-sibling per node:
+       f = count(preceding-sibling::dd:fragment),
+       s = count(preceding-sibling::dd:fragment[dd:item/dd:text/xhtml:section[not(@class) or not(contains(@class, 'prelim'))]]) -->
+  <xsl:variable name="sibIdx">
+    <xsl:for-each select="//*[dd:fragment]">
+      <xsl:for-each select="dd:fragment">
+        <f id="{generate-id()}" n="{position() - 1}"/>
+      </xsl:for-each>
+      <xsl:variable name="off" select="if (dd:fragment[1][dd:item/dd:text/xhtml:section[not(@class) or not(contains(@class, 'prelim'))]]) then 0 else 1"/>
+      <xsl:for-each-group select="dd:fragment" group-starting-with="dd:fragment[dd:item/dd:text/xhtml:section[not(@class) or not(contains(@class, 'prelim'))]]">
+        <xsl:variable name="k" select="position() - $off"/>
+        <xsl:for-each select="current-group()">
+          <s id="{generate-id()}" n="{if (dd:item/dd:text/xhtml:section[not(@class) or not(contains(@class, 'prelim'))]) then $k - 1 else $k}"/>
+        </xsl:for-each>
+      </xsl:for-each-group>
+    </xsl:for-each>
+  </xsl:variable>
+  <xsl:key name="fBefore" match="f" use="@id"/>
+  <xsl:key name="sBefore" match="s" use="@id"/>
+  <xsl:function name="dd:fBefore" as="xs:integer">
+    <xsl:param name="frag" as="element()?"/>
+    <xsl:sequence select="if ($frag) then xs:integer(key('fBefore', generate-id($frag), $sibIdx)/@n) else 0"/>
+  </xsl:function>
+  <xsl:function name="dd:sBefore" as="xs:integer">
+    <xsl:param name="frag" as="element()?"/>
+    <xsl:sequence select="if ($frag) then xs:integer(key('sBefore', generate-id($frag), $sibIdx)/@n) else 0"/>
+  </xsl:function>
+
   <xsl:template name="fragment">
     <xsl:for-each select="parent::dd:*/parent::dd:item/parent::dd:fragment/ancestor::dd:fragment[not(boolean(dd:item/dd:text/xhtml:article))]">
-      <xsl:value-of select="count(preceding-sibling::dd:fragment) + 1" />
+      <xsl:value-of select="dd:fBefore(.) + 1" />
       <xsl:text>.</xsl:text>
     </xsl:for-each>
-    <xsl:value-of select="count(parent::dd:*/parent::dd:item/parent::dd:fragment/preceding-sibling::dd:fragment) + 1" />
+    <xsl:value-of select="dd:fBefore(parent::dd:*/parent::dd:item/parent::dd:fragment) + 1" />
   </xsl:template>
 
   <xsl:template name="section">
     <xsl:for-each select="parent::dd:*/parent::dd:item/parent::dd:fragment/ancestor::dd:fragment[not(boolean(dd:item/dd:text/xhtml:article))]">
-      <xsl:value-of select="count(preceding-sibling::dd:fragment[dd:item/dd:text/xhtml:section[not(@class) or not(contains(@class, 'prelim'))]]) + count(dd:item/dd:text/xhtml:section[not(@class) or not(contains(@class, 'prelim'))][1])" />
+      <xsl:value-of select="dd:sBefore(.) + count(dd:item/dd:text/xhtml:section[not(@class) or not(contains(@class, 'prelim'))][1])" />
       <xsl:text>.</xsl:text>
     </xsl:for-each>
-    <xsl:value-of select="count(parent::dd:*/parent::dd:item/parent::dd:fragment/preceding-sibling::dd:fragment[dd:item/dd:text/xhtml:section[not(@class) or not(contains(@class, 'prelim'))]]) + count(parent::dd:*/xhtml:section[not(@class) or not(contains(@class, 'prelim'))][1])" />
+    <xsl:value-of select="dd:sBefore(parent::dd:*/parent::dd:item/parent::dd:fragment) + count(parent::dd:*/xhtml:section[not(@class) or not(contains(@class, 'prelim'))][1])" />
   </xsl:template>
 
   <xsl:template name="section-level">
@@ -62,7 +95,7 @@
     </xsl:attribute>
   </xsl:template>
 
-  <xsl:template match="dd:fragment[dd:item/dd:text/xhtml:article and not(boolean(dd:subfragments/descendant::xhtml:article))]/dd:subfragments//dd:*[contains('text object', local-name())]/xhtml:*[1]">
+  <xsl:template match="dd:fragment[key('leafArticle', generate-id())]/dd:subfragments//dd:*[contains('text object', local-name())]/xhtml:*[1]">
     <xsl:variable name="frag"><xsl:call-template name="fragment" /></xsl:variable>
     <xsl:variable name="figSubLvl"><xsl:call-template name="figure-sub-level" /></xsl:variable>
     <xsl:variable name="tblSubLvl"><xsl:call-template name="table-sub-level" /></xsl:variable>
