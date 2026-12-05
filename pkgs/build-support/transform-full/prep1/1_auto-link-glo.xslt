@@ -21,13 +21,88 @@
 
   <xsl:variable name="root" select="/"/>
 
-  <xsl:variable name="abbrs">
-    <xsl:apply-templates select="//glo:*[contains(' abbr term ', concat(' ', local-name(), ' '))]" mode="regex">
-      <xsl:sort select="string-length(.)" data-type="number" order="descending" />
-    </xsl:apply-templates>
-  </xsl:variable>
+  <!--
+    Finding abbreviations and terms in text.
 
-  <xsl:variable name="abbrsRegex" select="concat('(^|[^\w_\-])(',string-join(distinct-values($abbrs//text()), '|'),')s?([^\w_\-]|$)')" />
+    Semantics (unchanged): a glossary string (glo:abbr or glo:term) matches like a regex with the
+    flag "i" at the start of a text node or after a boundary character [^\w_\-], optionally followed by
+    "s", and has to be followed by a boundary character or the end of the text node. Matches are
+    found from left to right, the longest glossary string wins. A boundary character after a match
+    belongs to that match, so it cannot start the next one.
+
+    Instead of one regular expression with every glossary string as an alternative (cost grows
+    with the number of glossary entries for every character of text), candidates are looked up by
+    the token they start with (key gloHead), so the cost depends on the amount of text only.
+  -->
+  <xsl:variable name="gloAny" select="exists(//glo:abbr[string(.)] | //glo:term[string(.)])" />
+  <xsl:key name="gloHead" match="glo:abbr[string(.)] | glo:term[string(.)]" use="dd:gloFold(replace(., '^([\w_\-]*)[^\w_\-].*$', '$1', 's'))"/>
+
+  <!-- pre-selection only (key gloHead), candidates are confirmed with the regex flag "i" (dd:gloRegex);
+       lower-case() alone turns U+0130 into two characters, the flag "i" treats it like "i" -->
+  <xsl:function name="dd:gloFold" as="xs:string">
+    <xsl:param name="s" as="xs:string" />
+    <xsl:sequence select="lower-case(translate($s, '&#x130;', 'i'))" />
+  </xsl:function>
+
+  <!-- glossary string escaped for regex use -->
+  <!-- see also http://www.xqueryfunctions.com/xq/functx_escape-for-regex.html -->
+  <xsl:function name="dd:gloRegex" as="xs:string">
+    <xsl:param name="g" as="xs:string" />
+    <xsl:sequence select="replace($g,'(\.|\[|\]|\\|\||\-|\^|\$|\?|\*|\+|\{|\}|\(|\))','\\$1')" />
+  </xsl:function>
+
+  <!-- the glossary strings found in $text, in document order -->
+  <xsl:function name="dd:gloScan" as="xs:string*">
+    <xsl:param name="text" as="xs:string" />
+    <!-- 'b' for each boundary character, 'w' for any other -->
+    <xsl:variable name="mask" select="replace(replace($text, '[\w_\-]', 'w'), '[^w]', 'b')" />
+    <xsl:variable name="tokens" select="tokenize($text, '[^\w_\-]')" />
+    <xsl:variable name="starts" select="(1, for $b in index-of(string-to-codepoints($mask), 98) return $b + 1)" />
+    <xsl:variable name="candidates" as="element()*">
+      <xsl:for-each select="1 to count($tokens)">
+        <xsl:variable name="i" select="." />
+        <xsl:variable name="token" select="dd:gloFold($tokens[$i])" />
+        <xsl:variable name="glos" select="key('gloHead', ($token, if (ends-with($token, 's')) then substring($token, 1, string-length($token) - 1) else ()), $root)" />
+        <xsl:if test="$glos">
+          <xsl:variable name="t" select="$starts[$i]" />
+          <!-- (length, last consumed position) of the first matching length, longest first -->
+          <xsl:variable name="hits" as="xs:integer*">
+            <xsl:for-each select="distinct-values(for $g in $glos return string-length($g))">
+              <xsl:sort select="." data-type="number" order="descending" />
+              <xsl:variable name="l" select="." />
+              <xsl:variable name="n" select="$t + $l" />
+              <xsl:if test="some $g in $glos[string-length(.) = $l] satisfies matches(substring($text, $t, $l), concat('^(', dd:gloRegex($g), ')$'), 'i')">
+                <xsl:choose>
+                  <xsl:when test="substring($text, $n, 1) = ('s', 'S') and substring($mask, $n + 1, 1) = ('b', '')">
+                    <xsl:sequence select="$l, if (substring($mask, $n + 1, 1) = 'b') then $n + 1 else $n" />
+                  </xsl:when>
+                  <xsl:when test="substring($mask, $n, 1) = ('b', '')">
+                    <xsl:sequence select="$l, if (substring($mask, $n, 1) = 'b') then $n else $n - 1" />
+                  </xsl:when>
+                </xsl:choose>
+              </xsl:if>
+            </xsl:for-each>
+          </xsl:variable>
+          <xsl:if test="exists($hits)">
+            <!-- b: position of the leading boundary character, 0 for the start of the text -->
+            <candidate b="{if ($i = 1) then 0 else $t - 1}" t="{$t}" l="{$hits[1]}" e="{$hits[2]}" />
+          </xsl:if>
+        </xsl:if>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:sequence select="dd:gloSelect($text, $candidates, -1)" />
+  </xsl:function>
+
+  <!-- left to right: a candidate whose leading boundary was consumed by the previous match is skipped -->
+  <xsl:function name="dd:gloSelect" as="xs:string*">
+    <xsl:param name="text" as="xs:string" />
+    <xsl:param name="candidates" as="element()*" />
+    <xsl:param name="last" as="xs:integer" />
+    <xsl:variable name="next" select="$candidates[xs:integer(@b) gt $last][1]" />
+    <xsl:if test="$next">
+      <xsl:sequence select="substring($text, xs:integer($next/@t), xs:integer($next/@l)), dd:gloSelect($text, $candidates[xs:integer(@b) gt xs:integer($next/@e)], xs:integer($next/@e))" />
+    </xsl:if>
+  </xsl:function>
 
   <xsl:key name="abbr" match="dd:item[dd:meta/glo:abbr]" use="dd:meta/glo:abbr"/>
   <xsl:key name="term" match="dd:item[dd:meta/glo:desc]" use="lower-case(dd:meta/glo:term)"/>
@@ -51,14 +126,6 @@
       <language>
         <xsl:value-of select="$lang"/>
       </language>
-    </xsl:copy>
-  </xsl:template>
-
-  <xsl:template match="glo:*" mode="regex">
-    <xsl:copy>
-      <!-- escape for regex use -->
-      <!-- see also http://www.xqueryfunctions.com/xq/functx_escape-for-regex.html -->
-      <xsl:sequence select="replace(./text(),'(\.|\[|\]|\\|\||\-|\^|\$|\?|\*|\+|\{|\}|\(|\))','\\$1')" />
     </xsl:copy>
   </xsl:template>
 
@@ -117,26 +184,24 @@
 
   <xsl:template match="dd:text//*[not(ancestor-or-self::xhtml:code)]/text() | dd:text/text()" mode="abbr">
     <xsl:param name="self" />
-    <xsl:analyze-string select="." regex="{$abbrsRegex}" flags="i">
-      <xsl:matching-substring>
+    <xsl:for-each select="dd:gloScan(.)">
           <xsl:call-template name="gloHits">
             <xsl:with-param name="self" select="$self"/>
             <xsl:with-param name="keyName" select="'abbr'"/>
-            <xsl:with-param name="needle" select="regex-group(2)"/>
+            <xsl:with-param name="needle" select="."/>
           </xsl:call-template>
           <xsl:call-template name="gloHits">
             <xsl:with-param name="self" select="$self"/>
             <xsl:with-param name="keyName" select="'term'"/>
-            <xsl:with-param name="needle" select="lower-case(regex-group(2))"/>
+            <xsl:with-param name="needle" select="lower-case(.)"/>
           </xsl:call-template>
-      </xsl:matching-substring>
-    </xsl:analyze-string>
+    </xsl:for-each>
   </xsl:template>
 
   <xsl:template match="dd:relations">
     <xsl:variable name="self" select="parent::dd:item"/>
     <xsl:variable name="lookup">
-      <xsl:if test="count($abbrs/*) > 0">
+      <xsl:if test="$gloAny">
         <xsl:apply-templates select="$self/dd:text//*/text() | $self/dd:text/text()" mode="abbr">
           <xsl:with-param name="self" select="$self" />
         </xsl:apply-templates>
