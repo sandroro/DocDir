@@ -1,0 +1,1 @@
+# Start-up time &lt;= 5 s &amp; no data loss

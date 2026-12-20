@@ -1,0 +1,8 @@
+The system shall start within *5 seconds*.
+
+* measured on the reference hardware
+* without network access
+
+{code}
+start --cold
+{code}

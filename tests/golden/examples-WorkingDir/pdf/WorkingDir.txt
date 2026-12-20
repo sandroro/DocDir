@@ -1,0 +1,1037 @@
+            For internal use only
+
+
+
+
+Document Title: DocDir - Working Dir
+
+
+
+
+                                       Page   1 of 34
+                                   For internal use only
+
+
+
+
+Table of Content                                                                                                    Page
+
+
+Abbreviations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1          Important Alias . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2          Markdown . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    2.1          Text       ................................................. 8
+    2.2          Table        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    2.3          Additional HTML Elements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+     2.3.1             Subscript           . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+     2.3.2             Superscript . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+     2.3.3             Muted text . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+     2.3.4             Muted table content . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+     2.3.5             Background dark                  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+     2.3.6             Column span . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+     2.3.7             Row span . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+     2.3.8             List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+3          Functional Requirements                      . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+4          Splitted Table            . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    4.1          Without Caption (e.g Abbreviation List) . . . . . . . . . . . . . . . . . 16
+    4.2          With Caption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+5          Image        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+6          Splitted List         . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+7          Figure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+8          Reference and Relations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+9          Implicit Reference . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+10         Meta       . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+11         Automatic labeling of links . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+12         Test Cases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+    12.1         The Heading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+    12.2         Starting Space in Table Data . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+13         Defined Alias . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+14         Views . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+    14.1         View 1        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+    14.2         View 2        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+    14.3         View 1 and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+15         DocDir Placeholder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+    15.1         data-dd-placeholder="abbreviation-rows"                                          . . . . . . . . . . . 31
+    15.2         data-dd-placeholder="glossary" . . . . . . . . . . . . . . . . . . . . . 31
+
+
+
+
+                                                                                                                       Page      2 of 34
+                       For internal use only
+
+
+
+
+ 15.3      data-dd-placeholder="relation-rows" . . . . . . . . . . . . . . . . 31
+ 15.4      Internal function data-dd-placeholder="subfragments" . 31
+16      Hyphenation    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+17      Table Generator     . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+
+
+
+
+                                                                                                          Page      3 of 34
+                                 For internal use only
+
+
+
+
+List of Tables                                                                                                   Page
+
+
+Table 1: caption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Table 2: table with muted text in column c                              . . . . . . . . . . . . . . . . . . . . . . . 13
+Table 3: Caption ABC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Table 4: Abbreviations                . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Table 5: Caption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Table 6: Caption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+
+
+List of Figures                                                                                                  Page
+
+
+Figure 1: Big Img            . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Figure 2: Wide Img . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Figure 3: caption ABC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+
+
+
+                                                                                                                    Page      4 of 34
+                    For internal use only
+
+
+
+
+Register of Identifier
+
+
+a                        r              t
+Alias   7                Req-1   15     TblCap   18
+                                        TblNoCap      17
+                                        Test-Table    11
+
+
+
+
+                                                           Page   5 of 34
+                      For internal use only
+
+
+
+
+       Abbreviations
+
+P1-1   Abbreviation            Description
+       CB                      Combo
+       TERM                    unabreviated term
+
+
+
+
+                                                   Page   6 of 34
+                               For internal use only
+
+
+
+
+Alias   1 Important Alias
+        This alias is unique in the scope of this article.
+
+
+
+
+                                                             Page   7 of 34
+                      For internal use only
+
+
+
+
+2 Markdown
+
+2.1 Text
+
+Emphasis
+
+This is an example Text with some style.
+
+**bold** *italic* ***bold italic*** ~~strikethrough~~
+
+
+bold italic bold italic strikethrough
+
+Unordered List
+
+* item
+* item with *italic* text
+
+
+
+
+• item
+
+• item with italic text
+
+Ordered List
+
+DocDir allows ordered list items to be marked with uppercase and lowercase
+letters and roman numerals, in addition to Arabic numerals. They must be
+separated from the text that follows by at least one space, and, if the list
+marker is a capital letter with a period, by at least two spaces.
+
+1. first
+
+   with properly indented text.
+
+2. second with **bold** text
+3. third with
+   a. sub item 3.a.
+      - unordered sub sub item
+      + another
+   b. sub item 3.b.
+      i. sub item 3.b.i.
+      ii. sub item 3.b.ii.
+4. fourth with
+   A. sub item 4.A.
+       I. sub item 4.A.I.
+       II. sub item 4.A.II
+   B. sub item 4.B.
+       a. sub item 4.B.a
+
+
+
+
+                                                                        Page   8 of 34
+                        For internal use only
+
+
+
+
+1. first
+
+   with properly indented text.
+
+2. second with bold text
+
+3. third with
+
+   a. sub item 3.a.
+
+        • unordered sub sub item
+
+        • another
+
+   b. sub item 3.b.
+
+        i. sub item 3.b.i.
+
+        ii. sub item 3.b.ii.
+
+4. fourth with
+
+   A. sub item 4.A.
+
+        I. sub item 4.A.I.
+
+        II. sub item 4.A.II
+
+   B. sub item 4.B.
+
+        a. sub item 4.B.a
+
+Links
+
+And some text with an [ref][Intro] to Introduction.
+
+[Intro]: docdir:///urn:uuid:dfed2f99-412f-4afd-b9d3-c8570850069e
+
+
+And some text with an ref to Introduction.
+
+Inline link []() with shortcut dd:urn:... works as well:
+
+[Invalid link](dd:urn:uuid:not-valid)
+
+
+
+
+                                                                   Page   9 of 34
+                                 For internal use only
+
+
+
+
+    Inline link1 with shortcut dd:urn:... works as well:
+
+    Invalid link
+
+    Inline HTML
+
+    Inline HTML like <em>Emphased</em> works as well.
+
+
+    Inline HTML like Emphased works as well.
+
+    Code and Syntax Highlighting
+
+    inline: monospace
+
+         code
+         block 1
+
+    or
+
+    ```
+    code
+    block 2
+    ```
+
+
+    inline: monospace
+
+    code
+    block 1
+
+    code
+    block 2
+
+
+    Blockquotes
+
+    > This is a blockquote post.
+
+          This is a blockquote post.
+    Definition List
+
+    Term 1
+      ~ Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+    1 Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+    1 Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+    1
+
+    Term 2
+      ~ *Definition 2a*
+      ~ Definition 2b
+
+
+
+
+1
+
+
+
+
+                                                                              Page    10 of 34
+                                      For internal use only
+
+
+
+
+             Term 1
+                  Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+                  1 Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+                  1 Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+                  1
+
+             Term 2
+                  Definition 2a
+
+                  Definition 2b
+
+                  • abc
+
+                  • def
+
+
+Test-Table   2.2 Table
+             Tables can be created in extended Markdown format as
+             | a | b | 3 |
+             |---|:-:|--:|
+             | a | b | 3 |
+                : caption
+
+
+             and are rendered to
+             Table 1: caption
+             a                           b                          3
+             a                           b                          3
+
+
+             Colons can be used to align columns.
+
+             Bigger tables can be created in extended Markdown format as
+             -------------------------------------------------------------
+              Centered   Default           Right Left
+               Header    Aligned         Aligned Aligned
+             ----------- ------- --------------- -------------------------
+                First    row                12.0 Example of a row that
+                                                 spans multiple lines.
+
+                 Second   row                5.0 Here's another one. Note
+                                                 the blank line between
+                                                 rows.
+             -------------------------------------------------------------
+
+
+             and are rendered to
+
+
+
+
+                                                                                           Page   11 of 34
+                        For internal use only
+
+
+
+
+Centered Header Default Aligned Right Aligned Left Aligned
+First                 row              12.0            Example of a row
+                                                       that spans multiple
+                                                       lines.
+Second                row              5.0             Here’s another
+                                                       one. Note the
+                                                       blank line between
+                                                       rows.
+
+
+
+2.3 Additional HTML Elements
+
+This section demonstrates additional HTML elements, such as:
+
+• Superscript sup
+
+• Subscript sub
+
+• Muted text
+
+• table rowspan / colspan
+
+
+2.3.1 Subscript
+
+This text contains subscript text.
+
+
+2.3.2 Superscript
+
+This text contains superscript text.
+
+
+2.3.3 Muted text
+
+The following text will be rendered in grey (muted):
+
+Muted text
+
+Muted div
+
+
+2.3.4 Muted table content
+
+
+
+
+                                                                        Page   12 of 34
+                        For internal use only
+
+
+
+
+Table 2: table with muted text in column c
+a                               b                            c
+Super
+        script                  Subscript                    3
+
+
+
+2.3.5 Background dark
+
+The following text will be rendered with dark background:
+
+Text 1
+
+Text 2
+
+
+
+2.3.6 Column span
+
+Table with colspan:
+
+           <td>col #2</td> <td>col #3</td> <td>col #4</td></tr>
+
+                                            <td>col #4</td></tr>
+
+                              </tr>
+
+           <td>col #2</td> <td>col #3</td> <td>col #4</td></tr>
+
+
+
+
+col #1
+col #1
+col #1                     col #2
+col #1
+
+
+
+2.3.7 Row span
+
+Table with rowspan:
+
+
+
+
+                                                                   Page   13 of 34
+                    For internal use only
+
+
+
+
+col #1           col #2       col #3        col #4
+col #1           col #2       col #3        col #4
+                 col #2       col #3        col #4
+col #1           col #2       col #3        col #4
+
+
+
+2.3.8 List
+
+An Unordered HTML List:
+
+• Element 1
+
+• Element 2
+
+• Element 3
+
+An Ordered HTML List:
+
+1. Element 1
+
+2. Element 2
+
+3. Element 3
+
+
+
+
+                                                     Page   14 of 34
+                                 For internal use only
+
+
+
+
+         3 Functional Requirements
+S3.0-1   This is some markdown information text that can be used as a note.
+
+S3.0-2   The application shall
+
+Req-1    The application shall show each requirement.
+
+
+
+
+                                                                              Page   15 of 34
+                     For internal use only
+
+
+
+
+4 Splitted Table
+Convention:
+  Tables without a caption will not be added to the list of tables.
+
+
+4.1 Without Caption (e.g Abbreviation List)
+
+
+
+
+                                                                      Page   16 of 34
+                            For internal use only
+
+
+
+
+TblNoCap     Abbreviation     Description
+S4.1.0-1.1   BespProt         Besprechungsprotokoll (see also MoM)
+S4.1.0-1.2   MoM              Minutes of Meetings (see also BespProt)
+
+
+
+
+                                                                        Page   17 of 34
+                            For internal use only
+
+
+
+
+         4.2 With Caption
+
+TblCap   Table 3: Caption ABC
+         H1                           H2
+  T3-1   D1                           D2
+  T3-2   D3                           D4
+
+
+
+
+                                                    Page   18 of 34
+                                   For internal use only
+
+
+
+
+           5 Image
+           Here is a link to a figure after page break: Figure 1.
+
+           Here is another link to a figure (plantuml) displayed in wide format after
+           page break: Figure 2.
+
+ S5.0-1    This is some text with an image as an object sub-fragment.
+
+
+S5.0-1.1
+                                                                Fragment
+                                                                urn
+                                                                uri
+                                                                alias
+
+
+                                                                        has-a
+
+
+                                                                                Annotations
+                                                      Content                   author
+                                                                                date
+
+
+                                                          one-of
+
+
+                              Item
+               meta
+               type : Requirement, Information
+                                                                Figure
+               priority : Mandatory, Nice-To-Have
+               content : styled text (xhtml subset)
+               links : to Fragment (URN)
+
+
+
+
+                                                                                         Page   19 of 34
+       For internal use only
+
+
+
+
+          Figure 1:   Big Img
+F1-1
+
+
+
+
+                                Page   20 of 34
+                                                               For internal use only
+
+
+
+
+                                                                  Figure 2:   Wide Img
+F2-1
+                                           25.0
+                                           20.0
+                                           15.0
+                                           10.0
+                                            5.0
+                                            0.0
+                                            -5.0
+        Operational Low Temperature (°C)
+                                           -10.0
+                                           -15.0
+                                           -20.0
+                                           -25.0
+                                           -30.0
+                                           -35.0
+                                           -40.0
+        Proﬁle Runs
+                                                 TP_B                                    TP_FULL
+
+        FAN operation
+                                           OFF       OFF
+
+                                                 0         8                        15     20      25   31
+         Time
+       in hours
+
+
+
+
+                                                                                                             Page   21 of 34
+                                      For internal use only
+
+
+
+
+           6 Splitted List
+ S6.0-1    A splitted list follows:
+
+S6.0-1.1   • We link to the SDD and SCS.
+
+S6.0-1.2   • Here we link to the [SCMP][SCMP].
+
+ S6.0-2    Creation of a splitted list:
+
+S6.0-2.1   • To create a splitted list, create a file called text.txt in the upper level
+              directory, and add the placeholder below:
+
+              <ul><li data-dd-placeholder="subfragments"/></ul>
+
+
+
+
+S6.0-2.2   • At the lower directoy, add a file called type.txt which only contains:
+
+              li
+
+
+              Your text will then be displayed inside a list element.
+
+
+
+
+                                                                                      Page   22 of 34
+                          For internal use only
+
+
+
+
+         7 Figure
+                            Figure 3:   caption ABC
+ F3-1
+
+
+
+
+                                    Test
+                                   Object
+
+
+
+
+S7.0-2
+                                  Markdown
+               Markdown                               HTML+SVG
+                                  Formatter
+                Source                                 Output
+                                (markdown.c)
+
+
+
+
+                                    Pikchr
+                                  Formatter
+                                  (pikchr.c)
+
+
+
+
+                                                                 Page   23 of 34
+                              For internal use only
+
+
+
+
+         8 Reference and Relations
+S8.0-1   The following fragment is a reference fragment that can be used to point
+         to and/or include other docdir fragments.
+
+   R1    Reference: Img/Img (p. 19)
+
+   R2    Reference: (p. ??)
+
+   R3    Reference: (p. ??)
+
+S8.0-5   The relations in this fragments metadata contain:
+
+         • One relation with correct revision
+
+         • One relation with incorrect revision
+
+         • One relation without revision
+
+         See the arrow symbols in the meta data.
+
+
+
+
+                                                                             Page   24 of 34
+                        For internal use only
+
+
+
+
+9 Implicit Reference
+DocDir can find a shortName within an text object and renders it as an im-
+plicit link (e.g. Test-Table).
+
+This shortName can also be printed in bold (e.g. Test-Table).
+
+An implicit link does match the complete shortName only: Test-Table-1,
+Test-Table 1, Test-Table1.
+
+DocDir does not render a shortName that are already referred within an
+explicit link (e.g. Test-Table).
+
+
+
+
+                                                                      Page   25 of 34
+                                For internal use only
+
+
+
+
+          10 Meta
+S10.0-1   Meta fields have to be defined and added to docdir processing pipeline as
+          RelaxNG schema.
+
+          See workingdir.rnc in this document’s root (included as an external
+          script):
+
+          namespace wd = "http://docdir.esg-gmbh.de/workingdir"
+
+          item.meta.content &= workingdir
+
+          workingdir =
+            element wd:custom1 {text}?
+          & element wd:custom2 {text}?
+
+          workingdir |=
+            element wd:condition { string "cond1" }
+          & element wd:conditionalField {text}
+
+
+
+
+S10.0-2   This fragments meta data have conditional meta fields, which are checked
+          according to the schema.
+
+S10.0-3   This fragment creates a glo entry.
+
+S10.0-4   This fragment creates a glo entry which is not used. I try to use NOTUSED1,
+          _NOTUSED, NOTUSED-1 or xNOTUSED but it is not used.
+
+S10.0-5   This fragment creates a glo entry.
+
+S10.0-6   This fragment creates a glo entry Combo.
+
+S10.0-7   This fragment creates a glo entry which is only used in this fragment. It is
+          therefor MYTERM only.
+
+
+
+
+                                                                                  Page   26 of 34
+                      For internal use only
+
+
+
+
+11 Automatic labeling of links
+
+DocDir links with no explicitly defined label automatically get a label while
+the document is being built.
+(See [](docdir:///urn:uuid:90c13c49-89a5-431c-8541-56920c79d3e1)).
+
+
+DocDir links with no explicitly defined label automatically get a label while
+the document is being built. (See § 11 Automatic labeling of links).
+
+
+
+
+                                                                          Page   27 of 34
+                      For internal use only
+
+
+
+
+12 Test Cases
+This section contains test cases for the processing pipeline.
+
+
+12.1 The Heading
+
+Here is some text before the heading.
+
+Here is some text after the heading.
+
+Here is another heading
+
+
+12.2 Starting Space in Table Data
+
+A
+
+
+
+
+                                                                Page   28 of 34
+                      For internal use only
+
+
+
+
+13 Defined Alias
+This is a fragment, which defines its alias with an alias.txt file.
+
+
+
+
+                                                                      Page   29 of 34
+                                     For internal use only
+
+
+
+
+              14 Views
+              Views can be used to get a filtered dereferenced tree.
+
+   S14.0-1    This should not be visible if a view is selected on the parent.
+
+
+              14.1 View 1
+
+ S14.1.0-1    This is only visible in view 1.
+
+
+              14.2 View 2
+
+ S14.2.0-1    This is only visible in view 2.
+
+
+              14.3 View 1 and 2
+
+ S14.3.0-1    This is only visible in view 1.
+
+ S14.3.0-2    This is only visible in view 2.
+
+ S14.3.0-3    This is visible in view 1 and view 2.
+
+S14.3.0-3.1   This is only visible in view 1a.
+
+S14.3.0-3.2   This is only visible in view 1b.
+
+
+
+
+                                                                                Page   30 of 34
+                                   For internal use only
+
+
+
+
+            15 DocDir Placeholder
+
+
+            15.1 data-dd-placeholder="abbreviation-rows"
+
+            This is a usage of TERM and NEWTERM.
+
+            Table 4: Abbreviations
+            An abbreviation                       The term
+            CB                                    Combo
+            TERM                                  unabreviated term
+
+
+
+            15.2 data-dd-placeholder="glossary"
+
+            This is a usage of the unabreviated term.
+
+            This is a combined usage of Combo (CB). It should result in an abbreviation-
+            rows and glossary entry.
+
+S15.2.0-1   Combo (CB)
+                 A fancy description.
+
+            unabreviated term (TERM)
+                 description_of_term
+
+
+
+            15.3 data-dd-placeholder="relation-rows"
+
+            Table 5: Caption
+            Source Column                      Destination Column
+
+
+
+            15.4 Internal function data-dd-placeholder="subfrag-
+                     ments"
+
+
+
+
+                                                                                    Page   31 of 34
+                     For internal use only
+
+
+
+
+   S15.4.0-1    H1             H2
+                R1             R2
+ S15.4.0-1.1    D1             D2
+ S15.4.0-1.2    D1             D2
+S15.4.0-1.2.1   D1             D2
+S15.4.0-1.2.2   D1             D2
+                F1             F2
+
+
+
+
+                                             Page   32 of 34
+                     For internal use only
+
+
+
+
+16 Hyphenation
+The hyphenation should be language dependent. For example the follow-
+ing sentence is wrongly hyphenated since it is a German sentence with an
+English processor:
+
+Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+Kameras gleichzeitig verteilt werden können.
+
+See N/A which is configured to use a german processor for correct hyphen-
+ation.
+
+
+
+
+                                                                     Page   33 of 34
+                   For internal use only
+
+
+
+
+17 Table Generator
+Table 6: Caption
+H1                   H2                     H3
+D1                   D2                     D3
+
+
+                      - End of Document -
+
+
+
+
+                                                 Page   34 of 34
+

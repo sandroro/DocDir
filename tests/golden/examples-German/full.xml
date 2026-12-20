@@ -1,0 +1,573 @@
+<?xml version="1.0"?>
+<fragment xmlns="http://docdir.esg-gmbh.de" rev="fc4b4d40906bd5c52fb9ea73f3cc23d28f431cd0c59972c37bdd6625a2b25939">
+  <name>urn:uuid:06d60375-a7a0-4a70-abb8-226cc260e6bf</name>
+  <item rev="0fe959e9b00a8768a3b2b69b0c4d835f983d02415b18b27718927da5a0bd17f5">
+    <text>
+      <article xmlns="http://www.w3.org/1999/xhtml">
+        <h1>Anforderungskatalog</h1>
+        <div data-dd-placeholder="subfragments"/>
+      </article>
+    </text>
+    <relations/>
+    <name>urn:uuid:06d60375-a7a0-4a70-abb8-226cc260e6bf</name>
+    <alias>German</alias>
+    <meta xmlns:kdm="http://docdir.esg-gmbh.de/kdm">
+      <kdm:author>Jane Doe</kdm:author>
+      <kdm:date>2020-06-30</kdm:date>
+      <kdm:issue>00.01</kdm:issue>
+      <kdm:number>DxXYZ-RE-004</kdm:number>
+      <kdm:project>DxXYZ</kdm:project>
+      <language>de_DE</language>
+    </meta>
+  </item>
+  <subfragments rev="4d915a93327b41ac49b079fd0351c4f445626dbc417e875959c84ab95666e255">
+    <name>urn:uuid:06d60375-a7a0-4a70-abb8-226cc260e6bf</name>
+    <fragment rev="acf44af99751d889c8699e6610e0d0ff40e9625c50b2161f6e80ea6364289fc2">
+      <name>urn:uuid:8773582a-bc6e-4b85-9839-97536d4744d2</name>
+      <item rev="efb16290c87d1b2411654e7d66ec0be75e0f46eb26a9dbab63824b4c3446ff77">
+        <text>
+          <section xmlns="http://www.w3.org/1999/xhtml">
+            <h1>Einleitung</h1>
+            <p>Hier findest du einen Beispieltext auf deutsch, der zeigen soll, dass deutsche Silbentrennung funktioniert.</p>
+            <p>Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier Kameras gleichzeitig verteilt werden k&#xF6;nnen.</p>
+            <div data-dd-placeholder="subfragments"/>
+          </section>
+        </text>
+        <relations/>
+        <name>urn:uuid:8773582a-bc6e-4b85-9839-97536d4744d2</name>
+        <alias>Lorem</alias>
+        <meta>
+          <date>2021-10-27</date>
+        </meta>
+      </item>
+      <subfragments rev="35cbc165b552145f5319ccfa5beaadc951775b0d7bed7d3d049955792e6286fb">
+        <name>urn:uuid:8773582a-bc6e-4b85-9839-97536d4744d2</name>
+        <fragment rev="54a1b94f2a8f75264087830579e30cb02a2b5768106db5219584722f46184fa6">
+          <name>urn:uuid:d40c9ce4-1f4b-4d98-8645-dca40ce9c54e</name>
+          <item rev="71c739cfb43b64706519da10dc5cfd8a31af84f16aa6b103304feedde399b51e">
+            <text>
+              <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>&#xDC;berall dieselbe alte Leier. Das Layout ist fertig, der Text l&#xE4;sst auf sich warten. Damit das Layout nun nicht nackt im Raume steht und sich klein und leer vorkommt, springe ich ein: der Blindtext. Genau zu diesem Zwecke erschaffen, immer im Schatten meines gro&#xDF;en Bruders &#xBB;Lorem Ipsum&#xAB;, freue ich mich jedes Mal, wenn Sie ein paar Zeilen lesen. Denn esse est percipi - Sein ist wahrgenommen werden.</p>
+                <p>Und weil Sie nun schon die G&#xFC;te haben, mich ein paar weitere S&#xE4;tze lang zu begleiten, m&#xF6;chte ich diese Gelegenheit nutzen, Ihnen nicht nur als L&#xFC;ckenf&#xFC;ller zu dienen, sondern auf etwas hinzuweisen, das es ebenso verdient wahrgenommen zu werden: Webstandards n&#xE4;mlich. Sehen Sie, Webstandards sind das Regelwerk, auf dem Webseiten aufbauen.</p>
+                <p>So gibt es Regeln f&#xFC;r HTML, CSS, JavaScript oder auch XML; Worte, die Sie vielleicht schon einmal von Ihrem Entwickler geh&#xF6;rt haben. Diese Standards sorgen daf&#xFC;r, dass alle Beteiligten aus einer Webseite den gr&#xF6;&#xDF;ten Nutzen ziehen.</p>
+                <div data-dd-placeholder="subfragments"/>
+              </div>
+            </text>
+            <relations/>
+            <name>urn:uuid:d40c9ce4-1f4b-4d98-8645-dca40ce9c54e</name>
+            <alias>Blindtext</alias>
+            <meta>
+              <date>2021-10-27</date>
+            </meta>
+          </item>
+          <subfragments rev="fe39ef1810aa053b9d04df49b2f655265cb2ed9f6b0b64b75cae0c0bfc44ba76">
+            <name>urn:uuid:d40c9ce4-1f4b-4d98-8645-dca40ce9c54e</name>
+          </subfragments>
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="85a30f824dc96478f09bef64069e7417553eb5553e718961bbb183e1c562b15a">
+            <alias>@origin</alias>
+            <name>urn:uuid:d40c9ce4-1f4b-4d98-8645-dca40ce9c54e</name>
+            <reference>docdir:///urn:uuid:d40c9ce4-1f4b-4d98-8645-dca40ce9c54e/fragment?rev=54a1b94f2a8f75264087830579e30cb02a2b5768106db5219584722f46184fa6</reference>
+            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+              <origin:relative>doc/examples/German/1_Lorem/Blindtext</origin:relative>
+              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/1_Lorem/Blindtext</origin:url>
+            </meta>
+          </annotation>
+        </fragment>
+        <fragment rev="a47614331d1caf004af21e4a3208acf78a7b55c047f47cc2b41021b82985872c">
+          <name>urn:uuid:ec9f6716-81d8-49ef-be95-20ee714d91b2</name>
+          <item rev="295482ddf26768fb24963adca902faa6f7b0810424aedb2d09bf35da08637e15">
+            <text>
+              <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Standards sparen Zeit bei den Entwicklungskosten und sorgen daf&#xFC;r, dass sich Webseiten sp&#xE4;ter leichter pflegen lassen. Nat&#xFC;rlich nur dann, wenn sich alle an diese Standards halten. Das gilt f&#xFC;r Browser wie Firefox, Opera, Safari und den Internet Explorer ebenso wie f&#xFC;r die Darstellung in Handys. Und was k&#xF6;nnen Sie f&#xFC;r Standards tun? Fordern Sie von Ihren Designern und Programmieren einfach standardkonforme Webseiten. Ihr Budget wird es Ihnen auf Dauer danken.</p>
+                <div data-dd-placeholder="subfragments"/>
+              </div>
+            </text>
+            <relations/>
+            <name>urn:uuid:ec9f6716-81d8-49ef-be95-20ee714d91b2</name>
+            <alias>Sub</alias>
+            <meta>
+              <date>2021-10-27</date>
+            </meta>
+          </item>
+          <subfragments rev="86c62e1a4b8039979be5d837cabd7da5f45a7edf19a016d2d6eb3da370fce9aa">
+            <name>urn:uuid:ec9f6716-81d8-49ef-be95-20ee714d91b2</name>
+          </subfragments>
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="1fba5b1515bfc34b8cd55ec0dfdfa0a65314e479ea6f089c0c1255dca3ba1eaf">
+            <alias>@origin</alias>
+            <name>urn:uuid:ec9f6716-81d8-49ef-be95-20ee714d91b2</name>
+            <reference>docdir:///urn:uuid:ec9f6716-81d8-49ef-be95-20ee714d91b2/fragment?rev=a47614331d1caf004af21e4a3208acf78a7b55c047f47cc2b41021b82985872c</reference>
+            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+              <origin:relative>doc/examples/German/1_Lorem/Sub</origin:relative>
+              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/1_Lorem/Sub</origin:url>
+            </meta>
+          </annotation>
+        </fragment>
+      </subfragments>
+      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="4d76cf62f6b0fbb80e77784767e778f7b9b9730542840d5af9142063477ab8cc">
+        <alias>@origin</alias>
+        <name>urn:uuid:8773582a-bc6e-4b85-9839-97536d4744d2</name>
+        <reference>docdir:///urn:uuid:8773582a-bc6e-4b85-9839-97536d4744d2/fragment?rev=acf44af99751d889c8699e6610e0d0ff40e9625c50b2161f6e80ea6364289fc2</reference>
+        <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+        <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+          <origin:relative>doc/examples/German/1_Lorem</origin:relative>
+          <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/1_Lorem</origin:url>
+        </meta>
+      </annotation>
+    </fragment>
+    <fragment rev="e026241e19cea5e055ae5cba6ca6de24a5eaef121fcdf7727b442dec3befdaa6">
+      <name>urn:uuid:7a91ab48-d3ac-4315-9376-f298f314d3e6</name>
+      <item rev="bd0a0e1a608adf0b301972ff250bf36ea232076c3516610f3f31fff632f9c461">
+        <text>
+          <section xmlns="http://www.w3.org/1999/xhtml">
+            <h1>Tabelle</h1>
+            <table>
+              <caption>Tabellen&#xFC;berschrift</caption>
+              <thead>
+                <tr>
+                  <th>a</th>
+                  <th>b</th>
+                  <th>3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>a</td>
+                  <td>b</td>
+                  <td>3</td>
+                </tr>
+              </tbody>
+            </table>
+            <div data-dd-placeholder="subfragments"/>
+          </section>
+        </text>
+        <relations/>
+        <name>urn:uuid:7a91ab48-d3ac-4315-9376-f298f314d3e6</name>
+        <alias>Table</alias>
+        <meta>
+          <date>2021-10-27</date>
+          <shortName>Test-Table</shortName>
+        </meta>
+      </item>
+      <subfragments rev="d164bc873dc77eeb3c3b1c7c79b1640729cf9954a02026c18510707270d4f6d6">
+        <name>urn:uuid:7a91ab48-d3ac-4315-9376-f298f314d3e6</name>
+      </subfragments>
+      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="1649a73df0957d27fddc420d961bfb9b29772352c2cfb34f157b1a16761d1e2f">
+        <alias>@origin</alias>
+        <name>urn:uuid:7a91ab48-d3ac-4315-9376-f298f314d3e6</name>
+        <reference>docdir:///urn:uuid:7a91ab48-d3ac-4315-9376-f298f314d3e6/fragment?rev=e026241e19cea5e055ae5cba6ca6de24a5eaef121fcdf7727b442dec3befdaa6</reference>
+        <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+        <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+          <origin:relative>doc/examples/German/2_Table</origin:relative>
+          <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/2_Table</origin:url>
+        </meta>
+      </annotation>
+    </fragment>
+    <fragment rev="e831c5fee99e6e20b0a3e49cfbbb359f30e9eab11da63b27a21a04c64b6635fc">
+      <name>urn:uuid:911badf2-c825-42cf-82c7-1320b0205e98</name>
+      <item rev="6795df3cc1e3bd054547c24a48cdfe8bdc889ab48e6c7861db5f6e72016e3fe3">
+        <text>
+          <figure xmlns="http://www.w3.org/1999/xhtml">
+            <figcaption>Abbildungsunterschrift</figcaption>
+            <div data-dd-placeholder="subfragments"/>
+          </figure>
+        </text>
+        <relations/>
+        <name>urn:uuid:911badf2-c825-42cf-82c7-1320b0205e98</name>
+        <alias>Fig</alias>
+        <meta/>
+      </item>
+      <subfragments rev="b471482bb7693e75d475e962f2ca1f52defaff9a6e3d231eea5cac4136570f1f">
+        <name>urn:uuid:911badf2-c825-42cf-82c7-1320b0205e98</name>
+        <fragment rev="a237b731e34c4d914195973cb14c55453d33b231f69068c39f7d6c575e2b9cae">
+          <name>urn:uuid:6a8887b0-d3ab-4114-84bd-260230fdc35c</name>
+          <item rev="b2dd1069fd1cda4dfe54207f7664015b66a651f4eb2543d055e0e4c2b275878e">
+            <object>
+              <xhtml:img xmlns:xhtml="http://www.w3.org/1999/xhtml" src="objects/d40bbeb5cf7de8367312ca37500c292c348b4f0980895324b76b1ba88e9c6c0c.svg"/>
+            </object>
+            <relations/>
+            <name>urn:uuid:6a8887b0-d3ab-4114-84bd-260230fdc35c</name>
+            <alias>Obj</alias>
+            <meta/>
+          </item>
+          <subfragments rev="9cce3282ebc75dc3b1d1ca0a806b6885655451c199c76a737e2e8d7f54bfe557">
+            <name>urn:uuid:6a8887b0-d3ab-4114-84bd-260230fdc35c</name>
+          </subfragments>
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="73c401ecbbc462f3e06cbafea7128df6f08e7e72b03f361cb94ca8b6c1644d66">
+            <alias>@origin</alias>
+            <name>urn:uuid:6a8887b0-d3ab-4114-84bd-260230fdc35c</name>
+            <reference>docdir:///urn:uuid:6a8887b0-d3ab-4114-84bd-260230fdc35c/fragment?rev=a237b731e34c4d914195973cb14c55453d33b231f69068c39f7d6c575e2b9cae</reference>
+            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+              <origin:relative>doc/examples/German/3_Fig/Obj</origin:relative>
+              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/3_Fig/Obj</origin:url>
+            </meta>
+          </annotation>
+        </fragment>
+      </subfragments>
+      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="0af8c7e61f45bb5d2371f3cb3f4550a71ab890df64ce82ec99e3be7509650ac9">
+        <alias>@origin</alias>
+        <name>urn:uuid:911badf2-c825-42cf-82c7-1320b0205e98</name>
+        <reference>docdir:///urn:uuid:911badf2-c825-42cf-82c7-1320b0205e98/fragment?rev=e831c5fee99e6e20b0a3e49cfbbb359f30e9eab11da63b27a21a04c64b6635fc</reference>
+        <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+        <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+          <origin:relative>doc/examples/German/3_Fig</origin:relative>
+          <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/3_Fig</origin:url>
+        </meta>
+      </annotation>
+    </fragment>
+    <fragment rev="38b11f113b4813c18ba1b13e8435b27c71b5a5048c27b05674c37847ba9c5129">
+      <name>urn:uuid:ba7dac74-c071-4aea-8d1f-e5205805513a</name>
+      <item rev="f6dc8c92773cc5856e4413ee38012b85fe79967a9eba666fc21ee8a3f4f6b729">
+        <text>
+          <section xmlns="http://www.w3.org/1999/xhtml">
+            <h1>Sprachwechsel innerhalb vom Dokument</h1>
+            <p>Die Sprache kann innerhalb eines Dokuments pro DocDir Item ge&#xE4;ndert werden und wirkt auf den entsprechenden Teilbaum. Vorsicht ist bei Referenzen geboten, die diese Einstellungen nicht automatisch &#xFC;bernehmen.</p>
+            <p>Die folgende Abs&#xE4;tze wechseln die Sprache in Subfragmenten (zu erkennen an der Silbentrennung):</p>
+            <div data-dd-placeholder="subfragments"/>
+          </section>
+        </text>
+        <relations/>
+        <name>urn:uuid:ba7dac74-c071-4aea-8d1f-e5205805513a</name>
+        <alias>EnInDe</alias>
+        <meta>
+          <date>2021-10-28</date>
+        </meta>
+      </item>
+      <subfragments rev="035964067e980f8199e9d026499d8630eb1990d9eff3c8f3c98ba3ea1d3a49bf">
+        <name>urn:uuid:ba7dac74-c071-4aea-8d1f-e5205805513a</name>
+        <fragment rev="5ec8a23eb44d1422d0f27d31180e0df9d0c47dbb43b6cef105343a3ff12cc8b5">
+          <name>urn:uuid:38a117e7-d381-4c71-8e7e-836b15635cc0</name>
+          <item rev="0a459973b907b97950f3521638bbc2875693f84f5bea63e6d417c316d242eed5">
+            <text>
+              <section xmlns="http://www.w3.org/1999/xhtml">
+                <h1>Englisch</h1>
+                <p>Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier Kameras gleichzeitig verteilt werden k&#xF6;nnen.</p>
+                <div data-dd-placeholder="subfragments"/>
+              </section>
+            </text>
+            <relations/>
+            <name>urn:uuid:38a117e7-d381-4c71-8e7e-836b15635cc0</name>
+            <alias>En</alias>
+            <meta>
+              <date>2021-10-28</date>
+              <language>en_US</language>
+            </meta>
+          </item>
+          <subfragments rev="45364406d4352b2988b544c811c29c486d16764ec0a06e1ed2cbc20f1fe3197b">
+            <name>urn:uuid:38a117e7-d381-4c71-8e7e-836b15635cc0</name>
+            <fragment rev="5dfaad258e812f94aa13e9194c2ce56d68ca9866efc47baafcc9f5cc288e00bf">
+              <name>urn:uuid:4ed7e2d6-3db0-41bc-9916-32f5b241e806</name>
+              <item rev="dbc9e30c65a4048bb23f0e6ba85ffea5f9038b04f73199313eed884fd734dd1f">
+                <text>
+                  <section xmlns="http://www.w3.org/1999/xhtml">
+                    <h1>Vererbtes Englisch</h1>
+                    <p>Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier Kameras gleichzeitig verteilt werden k&#xF6;nnen.</p>
+                    <div data-dd-placeholder="subfragments"/>
+                  </section>
+                </text>
+                <relations/>
+                <name>urn:uuid:4ed7e2d6-3db0-41bc-9916-32f5b241e806</name>
+                <alias>Sub</alias>
+                <meta>
+                  <date>2021-10-28</date>
+                </meta>
+              </item>
+              <subfragments rev="f99915386cef8e8f4586430ae0744dc9a8304bd33d773f08ccea88b27227451e">
+                <name>urn:uuid:4ed7e2d6-3db0-41bc-9916-32f5b241e806</name>
+                <fragment rev="26fd99f6bd33446d7887a70070637ba08ce6bfdeb0c112ab43cb77d46003675b">
+                  <name>urn:uuid:d418fc64-5dc0-4519-887b-6957edd759b2</name>
+                  <item rev="01059d99036491c5d3d15827b995cf70be64aedf0a6fde254e7cd580584b8c42">
+                    <text>
+                      <section xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Deutsch innerhalb Englisch</h1>
+                        <p>Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier Kameras gleichzeitig verteilt werden k&#xF6;nnen.</p>
+                        <div data-dd-placeholder="subfragments"/>
+                      </section>
+                    </text>
+                    <relations/>
+                    <name>urn:uuid:d418fc64-5dc0-4519-887b-6957edd759b2</name>
+                    <alias>De</alias>
+                    <meta>
+                      <date>2021-10-28</date>
+                      <language>de_DE</language>
+                    </meta>
+                  </item>
+                  <subfragments rev="4c3453a6587e4df4df3f988446457aa8f79eeb5a1862ee7a538b96fce4c2d01a">
+                    <name>urn:uuid:d418fc64-5dc0-4519-887b-6957edd759b2</name>
+                  </subfragments>
+                  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="c28b4a00e13977b123c2401901280fc61835ac67feadcbb604c10f236395422b">
+                    <alias>@origin</alias>
+                    <name>urn:uuid:d418fc64-5dc0-4519-887b-6957edd759b2</name>
+                    <reference>docdir:///urn:uuid:d418fc64-5dc0-4519-887b-6957edd759b2/fragment?rev=26fd99f6bd33446d7887a70070637ba08ce6bfdeb0c112ab43cb77d46003675b</reference>
+                    <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+                    <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+                      <origin:relative>doc/examples/German/4_EnInDe/En/Sub/De</origin:relative>
+                      <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/4_EnInDe/En/Sub/De</origin:url>
+                    </meta>
+                  </annotation>
+                </fragment>
+                <fragment rev="cbf01c4e9b68509ef6eb89dd0083d82fa914e90a2d1f9bad183cb862a57a9cb1">
+                  <name>urn:uuid:c3da65bc-f8d3-4716-a544-eda8652a08cc</name>
+                  <item rev="10e72e78df772bc3d8188afbbcff7aa54c03db0e82a0561c86ff2e390aaa6bed">
+                    <text>
+                      <section xmlns="http://www.w3.org/1999/xhtml">
+                        <h1>Vererbtes Englisch</h1>
+                        <p>Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier Kameras gleichzeitig verteilt werden k&#xF6;nnen.</p>
+                        <div data-dd-placeholder="subfragments"/>
+                      </section>
+                    </text>
+                    <relations/>
+                    <name>urn:uuid:c3da65bc-f8d3-4716-a544-eda8652a08cc</name>
+                    <alias>Z</alias>
+                    <meta>
+                      <date>2021-10-28</date>
+                    </meta>
+                  </item>
+                  <subfragments rev="ad41138a004b9b9ca849534eba1cf79665ae625d8d294dda471c752eb1223272">
+                    <name>urn:uuid:c3da65bc-f8d3-4716-a544-eda8652a08cc</name>
+                    <fragment rev="e438537e6c7008375ff790f88c10695d0ab79bc8750ff6a871ed11f1b6f47a03">
+                      <name>urn:uuid:e6140d3d-9e06-4eec-89f7-f7109aaec7e4</name>
+                      <item rev="72d564a97c9ac98236c890b4b521850dd40e2059900827d1c6109ae1be802da0">
+                        <text>
+                          <figure xmlns="http://www.w3.org/1999/xhtml">
+                            <figcaption>Abbildungsunterschrift</figcaption>
+                            <div data-dd-placeholder="subfragments"/>
+                          </figure>
+                        </text>
+                        <relations/>
+                        <name>urn:uuid:e6140d3d-9e06-4eec-89f7-f7109aaec7e4</name>
+                        <alias>Fig</alias>
+                        <meta/>
+                      </item>
+                      <subfragments rev="815ac81507a1b78b1f815137523fb2e2f067d20641b8dad7c3c41bf62064b24f">
+                        <name>urn:uuid:e6140d3d-9e06-4eec-89f7-f7109aaec7e4</name>
+                        <fragment rev="1d596dd43c67729e30d4983888675826077eaa6c1ac1c24ebb95f1d8eac8e8b4">
+                          <name>urn:uuid:2f663d2f-d428-4bbb-ba59-dec65f93a34c</name>
+                          <item rev="735dfef9738c97f6f1dfe48b40ce804e8146cf9392c82748bb424ffdf6ac260e">
+                            <object>
+                              <xhtml:img xmlns:xhtml="http://www.w3.org/1999/xhtml" src="objects/d40bbeb5cf7de8367312ca37500c292c348b4f0980895324b76b1ba88e9c6c0c.svg"/>
+                            </object>
+                            <relations/>
+                            <name>urn:uuid:2f663d2f-d428-4bbb-ba59-dec65f93a34c</name>
+                            <alias>Obj</alias>
+                            <meta/>
+                          </item>
+                          <subfragments rev="f8ccb6cf54713e1ea07a644b18ac2bde48824b4b445dd60381ee9627b81cc2af">
+                            <name>urn:uuid:2f663d2f-d428-4bbb-ba59-dec65f93a34c</name>
+                          </subfragments>
+                          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="e52a6508b9ce98da3b6ffb7080cf5dcc4a83a0406923e615af23e95501dff675">
+                            <alias>@origin</alias>
+                            <name>urn:uuid:2f663d2f-d428-4bbb-ba59-dec65f93a34c</name>
+                            <reference>docdir:///urn:uuid:2f663d2f-d428-4bbb-ba59-dec65f93a34c/fragment?rev=1d596dd43c67729e30d4983888675826077eaa6c1ac1c24ebb95f1d8eac8e8b4</reference>
+                            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+                            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+                              <origin:relative>doc/examples/German/4_EnInDe/En/Sub/Z/3_Fig/Obj</origin:relative>
+                              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/4_EnInDe/En/Sub/Z/3_Fig/Obj</origin:url>
+                            </meta>
+                          </annotation>
+                        </fragment>
+                      </subfragments>
+                      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="66e5948b507e907e850243558b69d3c59a6b25759a6f07dce0535aa94ecf9b67">
+                        <alias>@origin</alias>
+                        <name>urn:uuid:e6140d3d-9e06-4eec-89f7-f7109aaec7e4</name>
+                        <reference>docdir:///urn:uuid:e6140d3d-9e06-4eec-89f7-f7109aaec7e4/fragment?rev=e438537e6c7008375ff790f88c10695d0ab79bc8750ff6a871ed11f1b6f47a03</reference>
+                        <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+                        <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+                          <origin:relative>doc/examples/German/4_EnInDe/En/Sub/Z/3_Fig</origin:relative>
+                          <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/4_EnInDe/En/Sub/Z/3_Fig</origin:url>
+                        </meta>
+                      </annotation>
+                    </fragment>
+                  </subfragments>
+                  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="d700bb250bc6e6d516f2b12f19d9b39c0ad64212c7cd02b043e8800eb8c5ae50">
+                    <alias>@origin</alias>
+                    <name>urn:uuid:c3da65bc-f8d3-4716-a544-eda8652a08cc</name>
+                    <reference>docdir:///urn:uuid:c3da65bc-f8d3-4716-a544-eda8652a08cc/fragment?rev=cbf01c4e9b68509ef6eb89dd0083d82fa914e90a2d1f9bad183cb862a57a9cb1</reference>
+                    <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+                    <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+                      <origin:relative>doc/examples/German/4_EnInDe/En/Sub/Z</origin:relative>
+                      <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/4_EnInDe/En/Sub/Z</origin:url>
+                    </meta>
+                  </annotation>
+                </fragment>
+              </subfragments>
+              <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="77010049fa52b888f11f45fc4ebadb22fbcb3d365b3bc2f7ab0f91724d80d5bd">
+                <alias>@origin</alias>
+                <name>urn:uuid:4ed7e2d6-3db0-41bc-9916-32f5b241e806</name>
+                <reference>docdir:///urn:uuid:4ed7e2d6-3db0-41bc-9916-32f5b241e806/fragment?rev=5dfaad258e812f94aa13e9194c2ce56d68ca9866efc47baafcc9f5cc288e00bf</reference>
+                <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+                <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+                  <origin:relative>doc/examples/German/4_EnInDe/En/Sub</origin:relative>
+                  <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/4_EnInDe/En/Sub</origin:url>
+                </meta>
+              </annotation>
+            </fragment>
+          </subfragments>
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="2b041c473b93b40f716cc3057b03209ed291880fe6e39749fac1f7e9a212711f">
+            <alias>@origin</alias>
+            <name>urn:uuid:38a117e7-d381-4c71-8e7e-836b15635cc0</name>
+            <reference>docdir:///urn:uuid:38a117e7-d381-4c71-8e7e-836b15635cc0/fragment?rev=5ec8a23eb44d1422d0f27d31180e0df9d0c47dbb43b6cef105343a3ff12cc8b5</reference>
+            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+              <origin:relative>doc/examples/German/4_EnInDe/En</origin:relative>
+              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/4_EnInDe/En</origin:url>
+            </meta>
+          </annotation>
+        </fragment>
+      </subfragments>
+      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="96d4962ad8ae07348c6c98102dace5d515b105b0b519eabdd06e70b715863fac">
+        <alias>@origin</alias>
+        <name>urn:uuid:ba7dac74-c071-4aea-8d1f-e5205805513a</name>
+        <reference>docdir:///urn:uuid:ba7dac74-c071-4aea-8d1f-e5205805513a/fragment?rev=38b11f113b4813c18ba1b13e8435b27c71b5a5048c27b05674c37847ba9c5129</reference>
+        <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+        <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+          <origin:relative>doc/examples/German/4_EnInDe</origin:relative>
+          <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/4_EnInDe</origin:url>
+        </meta>
+      </annotation>
+    </fragment>
+    <fragment rev="5041c837a5d1d32d57c85acbd519d9e13a4f0e71d31e288b4b01ec48a12e6ab7">
+      <name>urn:uuid:f9d06e42-9461-412f-9425-9e21e8879620</name>
+      <item rev="f95fce4be1380595e6c94a8778c48fceab490a6194b598f35bca6f18df0c2318">
+        <text>
+          <section xmlns="http://www.w3.org/1999/xhtml">
+            <h1>Glossar Sprache</h1>
+            <p>Hier benutzen wir TERM, NEWTERM und MYTERM um Glossar und Abk&#xFC;rzungen zu triggern.</p>
+            <div data-dd-placeholder="subfragments"/>
+          </section>
+        </text>
+        <relations/>
+        <name>urn:uuid:f9d06e42-9461-412f-9425-9e21e8879620</name>
+        <alias>GloLang</alias>
+        <meta>
+          <date>2022-02-24</date>
+        </meta>
+      </item>
+      <subfragments rev="877c9b7cd6080175161585fd4a591e21ce4b81a1a668984d05f3e951ae707b0b">
+        <name>urn:uuid:f9d06e42-9461-412f-9425-9e21e8879620</name>
+        <fragment rev="a552c271e52f07555ead0a18d9baa4014fee9cb5511a9a1276e85aa40b1c322f">
+          <name>urn:uuid:30f06b4c-8989-4a1a-9ede-e4c7771ebc65</name>
+          <item rev="13529a3a1c43e287025356657957d0ecb68921ffe95f03314bebcd8a0bebcb2b">
+            <text>
+              <table xmlns="http://www.w3.org/1999/xhtml">
+                <caption>Abk&#xFC;rzungsverzeichnis</caption>
+                <thead>
+                  <tr>
+                    <th>Abk&#xFC;rzung</th>
+                    <th>Beschreibung</th>
+                  </tr>
+                </thead>
+                <tbody data-dd-placeholder="abbreviation-rows"/>
+                <div data-dd-placeholder="subfragments"/>
+              </table>
+            </text>
+            <relations/>
+            <name>urn:uuid:30f06b4c-8989-4a1a-9ede-e4c7771ebc65</name>
+            <alias>Abbr</alias>
+            <meta>
+              <date>2022-02-24</date>
+            </meta>
+          </item>
+          <subfragments rev="44aa66046566d0f8fe7b766ed47bc07e29b4e4d0419d55b95ecc642c4dc05b43">
+            <name>urn:uuid:30f06b4c-8989-4a1a-9ede-e4c7771ebc65</name>
+          </subfragments>
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="6a7b82b52bb746a3628c3c5b9f949df5c6ab473055e82729e7e7077c52f8d4d3">
+            <alias>@origin</alias>
+            <name>urn:uuid:30f06b4c-8989-4a1a-9ede-e4c7771ebc65</name>
+            <reference>docdir:///urn:uuid:30f06b4c-8989-4a1a-9ede-e4c7771ebc65/fragment?rev=a552c271e52f07555ead0a18d9baa4014fee9cb5511a9a1276e85aa40b1c322f</reference>
+            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+              <origin:relative>doc/examples/German/5_GloLang/Abbr</origin:relative>
+              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/5_GloLang/Abbr</origin:url>
+            </meta>
+          </annotation>
+        </fragment>
+        <fragment rev="ba680f3418a97246c414fe40d82c30cd5ca8e5a4bd1d58c92d3bcccea966ed82">
+          <name>urn:uuid:db506ed9-b818-42f6-9950-5c9f4a41f254</name>
+          <item rev="ef42075aa67f60be8df4f2220202a9f4ad3c7cdbb7d140c769030585838570af">
+            <text>
+              <div xmlns="http://www.w3.org/1999/xhtml">
+                <div data-dd-placeholder="glossary"/>
+                <div data-dd-placeholder="subfragments"/>
+              </div>
+            </text>
+            <relations/>
+            <name>urn:uuid:db506ed9-b818-42f6-9950-5c9f4a41f254</name>
+            <alias>Glo</alias>
+            <meta>
+              <date>2022-02-24</date>
+            </meta>
+          </item>
+          <subfragments rev="4e5932619886c8c611edcbfaf017601cc19044f47acbdbb208abae6777c880b1">
+            <name>urn:uuid:db506ed9-b818-42f6-9950-5c9f4a41f254</name>
+          </subfragments>
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="a04e79c6218e27321c35a9ce416b2d2f2977115df19f2231009d07cf346663e6">
+            <alias>@origin</alias>
+            <name>urn:uuid:db506ed9-b818-42f6-9950-5c9f4a41f254</name>
+            <reference>docdir:///urn:uuid:db506ed9-b818-42f6-9950-5c9f4a41f254/fragment?rev=ba680f3418a97246c414fe40d82c30cd5ca8e5a4bd1d58c92d3bcccea966ed82</reference>
+            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+              <origin:relative>doc/examples/German/5_GloLang/Glo</origin:relative>
+              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/5_GloLang/Glo</origin:url>
+            </meta>
+          </annotation>
+        </fragment>
+        <fragment rev="2428bad7a07a807f9c43eccd189745a6cfc21bbae77bb3c4d77dc340c7366c7e">
+          <name>urn:uuid:10e0a415-9a43-4dc9-9147-fc6a66bd4bc7</name>
+          <item rev="5dd613d90c51170342330ec85c0a2e329a63cc6fb21d527b52084ea3e8a65ec1">
+            <text>
+              <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Hier wird ein deutscher Glossar Eintrag definiert.</p>
+                <div data-dd-placeholder="subfragments"/>
+              </div>
+            </text>
+            <relations/>
+            <name>urn:uuid:10e0a415-9a43-4dc9-9147-fc6a66bd4bc7</name>
+            <alias>NEWTERM</alias>
+            <meta xmlns:glo="http://docdir.esg-gmbh.de/glossary">
+              <date>2022-02-24</date>
+              <glo:abbr>NEWTERM</glo:abbr>
+              <glo:term>Deutscher Term</glo:term>
+              <glo:desc>deutsche Beschreibung</glo:desc>
+            </meta>
+          </item>
+          <subfragments rev="14ea355f2eb195d1bd71bc1d7ab2314391c730ee803a6783290badb65652c312">
+            <name>urn:uuid:10e0a415-9a43-4dc9-9147-fc6a66bd4bc7</name>
+          </subfragments>
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="669233136975643651a1e931a5d9e3aafc284b25816574132c9bcb9e249dda86">
+            <alias>@origin</alias>
+            <name>urn:uuid:10e0a415-9a43-4dc9-9147-fc6a66bd4bc7</name>
+            <reference>docdir:///urn:uuid:10e0a415-9a43-4dc9-9147-fc6a66bd4bc7/fragment?rev=2428bad7a07a807f9c43eccd189745a6cfc21bbae77bb3c4d77dc340c7366c7e</reference>
+            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+              <origin:relative>doc/examples/German/5_GloLang/NEWTERM</origin:relative>
+              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/5_GloLang/NEWTERM</origin:url>
+            </meta>
+          </annotation>
+        </fragment>
+      </subfragments>
+      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="b76341c427865e1f61224f46f751037cf813bc0b7bc495d79d1ea0d53c8a1495">
+        <alias>@origin</alias>
+        <name>urn:uuid:f9d06e42-9461-412f-9425-9e21e8879620</name>
+        <reference>docdir:///urn:uuid:f9d06e42-9461-412f-9425-9e21e8879620/fragment?rev=5041c837a5d1d32d57c85acbd519d9e13a4f0e71d31e288b4b01ec48a12e6ab7</reference>
+        <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+        <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+          <origin:relative>doc/examples/German/5_GloLang</origin:relative>
+          <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/5_GloLang</origin:url>
+        </meta>
+      </annotation>
+    </fragment>
+  </subfragments>
+  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="90d59f23f7b356f823409daa0bd1f84d3ff43436e9d721202f2c4de94b75f2a7">
+    <alias>@origin</alias>
+    <name>urn:uuid:06d60375-a7a0-4a70-abb8-226cc260e6bf</name>
+    <reference>docdir:///urn:uuid:06d60375-a7a0-4a70-abb8-226cc260e6bf/fragment?rev=fc4b4d40906bd5c52fb9ea73f3cc23d28f431cd0c59972c37bdd6625a2b25939</reference>
+    <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+    <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+      <origin:relative>doc/examples/German/</origin:relative>
+      <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/German/</origin:url>
+    </meta>
+  </annotation>
+</fragment>

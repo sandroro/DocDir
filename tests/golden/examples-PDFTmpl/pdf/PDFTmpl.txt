@@ -1,0 +1,207 @@
+                   For internal use only
+DxXYZ
+
+
+
+
+        Document Title: Requirements Specification
+
+
+
+
+                                              Page   1 of 8
+                                           For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 Approval Record
+
+
+
+                                  Or-     Name             Date    Signature
+                                  gani-
+                                  sa-
+                                  tion
+                  (Sign Role 1)   ESG     Max Mustermann
+
+
+
+
+                  Checked
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                    Page   2 of 8
+                                                  For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 Table of Content                                                                                              Page
+
+
+                 1       Important Alias . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+                 2       Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+                 3       Reference with View Selector . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+                 4       Abbr . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                                                                       Page      3 of 8
+                                         For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+          Alias   1 Important Alias
+                  This alias is unique in the scope of this article.
+
+
+
+
+       Number     DxXYZ-RE-004
+         Issue    00.01
+          Date    2020-06-30                                           Page   4 of 8
+                                       For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 2 Introduction
+                 This is an example Text with some style. This text defines the textwidth.
+                 The text should be pasted as block.
+
+                 bold italic bold italic strikethrough monospace
+
+                 code
+                 block
+
+
+                 Unordered List:
+
+                 • item
+
+                 • item with italic text
+
+                 • item
+
+                 This is an example Text with some style. This text defines the textwidth.
+                 The text should be pasted as a a a a block.
+
+                 bold italic bold italic strikethrough monospace
+
+                 code
+                 block
+
+
+                 Unordered List:
+
+                 • item
+
+                 • item with italic text
+
+                 • item
+
+                 This is an example Text with some style. This text defines the textwidth.
+                 The text should be pasted as a a a a block.
+
+                 bold italic bold italic strikethrough monospace
+
+                 code
+                 block
+
+
+                 Unordered List:
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                           Page   5 of 8
+                                        For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 • item
+
+                 • item with italic text
+
+                 • item
+
+                 This is an example Text with some style. This text defines the textwidth.
+                 The text should be pasted as a a a a block.
+
+                 bold italic bold italic strikethrough monospace
+
+                 code
+                 block
+
+
+                 Unordered List:
+
+                 • item
+
+                 • item with italic text
+
+                 • item
+
+        S2.0-1   I am a sub-fragment.
+
+                 This is a little hyphenation check for collections switching languages:
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                                Page   6 of 8
+                                      For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 3 Reference with View Selector
+            R1   Reference: (p. ??)
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                   Page   7 of 8
+                                      For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 4 Abbr
+        S4.0-1   This fragment creates a glo entry on the same level as WorkingDir.
+
+                                           - End of Document -
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                           Page   8 of 8
+

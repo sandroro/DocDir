@@ -1,0 +1,212 @@
+                   For internal use only
+DxXYZ
+
+
+
+
+        Dokumenttitel:   Anforderungskatalog
+
+
+
+
+                                               Seite   1 von 7
+                                                   For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 Inhaltsverzeichnis                                                                                          Seite
+
+
+                 1         Einleitung . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+                 2         Tabelle        .................................................. 5
+                 3         Sprachwechsel innerhalb vom Dokument . . . . . . . . . . . . . . . . . . . . 6
+                     3.1         Englisch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+                      3.1.1            Vererbtes Englisch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+                 4         Glossar Sprache              .......................................... 7
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                                                                      Seite    2 von 7
+                                               For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 Tabellenverzeichnis                                                                            Seite
+
+
+                 Tabelle 1: Tabellenüberschrift . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+                 Tabelle 2: Abkürzungsverzeichnis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+
+                 Abbildungsverzeichnis                                                                          Seite
+
+
+                 Abbildung 1: Abbildungsunterschrift                  .............................. 5
+                 Abbildung 2: Abbildungsunterschrift                  .............................. 6
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                                                        Seite    3 von 7
+                                       For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 1 Einleitung
+                 Hier findest du einen Beispieltext auf deutsch, der zeigen soll, dass deut-
+                 sche Silbentrennung funktioniert.
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+        S1.0-1   Überall dieselbe alte Leier. Das Layout ist fertig, der Text lässt auf sich
+                 warten. Damit das Layout nun nicht nackt im Raume steht und sich klein
+                 und leer vorkommt, springe ich ein: der Blindtext. Genau zu diesem Zwe-
+                 cke erschaffen, immer im Schatten meines großen Bruders »Lorem Ipsum«,
+                 freue ich mich jedes Mal, wenn Sie ein paar Zeilen lesen. Denn esse est per-
+                 cipi - Sein ist wahrgenommen werden.
+
+                 Und weil Sie nun schon die Güte haben, mich ein paar weitere Sätze lang zu
+                 begleiten, möchte ich diese Gelegenheit nutzen, Ihnen nicht nur als Lücken-
+                 füller zu dienen, sondern auf etwas hinzuweisen, das es ebenso verdient
+                 wahrgenommen zu werden: Webstandards nämlich. Sehen Sie, Webstan-
+                 dards sind das Regelwerk, auf dem Webseiten aufbauen.
+
+                 So gibt es Regeln für HTML, CSS, JavaScript oder auch XML; Worte, die Sie
+                 vielleicht schon einmal von Ihrem Entwickler gehört haben. Diese Standards
+                 sorgen dafür, dass alle Beteiligten aus einer Webseite den größten Nutzen
+                 ziehen.
+
+        S1.0-2   Standards sparen Zeit bei den Entwicklungskosten und sorgen dafür, dass
+                 sich Webseiten später leichter pflegen lassen. Natürlich nur dann, wenn
+                 sich alle an diese Standards halten. Das gilt für Browser wie Firefox, Opera,
+                 Safari und den Internet Explorer ebenso wie für die Darstellung in Handys.
+                 Und was können Sie für Standards tun? Fordern Sie von Ihren Designern
+                 und Programmieren einfach standardkonforme Webseiten. Ihr Budget wird
+                 es Ihnen auf Dauer danken.
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                               Seite   4 von 7
+                                       For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+     Test-Table   2 Tabelle
+                  Tabelle 1: Tabellenüberschrift
+                   a                      b                       3
+                   a                      b                       3
+
+                                   Abbildung 1:    Abbildungsunterschrift
+          F1-1
+
+
+
+
+                                                    Test
+                                                   Object
+
+
+
+
+       Dok-Nr.    DxXYZ-RE-004
+      Ausgabe     00.01
+        Datum     2020-06-30                                                Seite   5 von 7
+                                      For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 3 Sprachwechsel innerhalb vom Dokument
+                 Die Sprache kann innerhalb eines Dokuments pro DocDir Item geändert
+                 werden und wirkt auf den entsprechenden Teilbaum. Vorsicht ist bei Refe-
+                 renzen geboten, die diese Einstellungen nicht automatisch übernehmen.
+
+                 Die folgende Absätze wechseln die Sprache in Subfragmenten (zu erkennen
+                 an der Silbentrennung):
+
+
+                 3.1 Englisch
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+
+                 3.1.1 Vererbtes Englisch
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+
+                 3.1.1.1 Deutsch innerhalb Englisch
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+
+                 3.1.1.2 Vererbtes Englisch
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+                                  Abbildung 2:    Abbildungsunterschrift
+          F2-1
+
+
+
+
+                                                  Test
+                                                 Object
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                          Seite   6 von 7
+                                       For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 4 Glossar Sprache
+                 Hier benutzen wir TERM, NEWTERM und MYTERM um Glossar und Abkür-
+                 zungen zu triggern.
+
+                 Tabelle 2: Abkürzungsverzeichnis
+                  Abkürzung                          Beschreibung
+                  NEWTERM                            Deutscher Term
+
+
+        S4.0-2   Deutscher Term (NEWTERM)
+                     deutsche Beschreibung
+
+        S4.0-3   Hier wird ein deutscher Glossar Eintrag definiert.
+
+                                             - Dokumentende -
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                  Seite   7 von 7
+
