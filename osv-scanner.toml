@@ -1,2 +1,11 @@
-# Findings of osv-scanner that are accepted, each with a reason and an expiry date (ignoreUntil).
+# Findings of osv-scanner that are accepted, each with a reason.
 # See .github/workflows/security.yml
+
+# SheetJS publishes fixed releases on cdn.sheetjs.com only, the npm advisories list no fixed version and match every release.
+[[IgnoredVulns]]
+id = "GHSA-4r6h-8v6p-xvw6"
+reason = "CVE-2023-30533 (prototype pollution) is fixed in xlsx 0.19.3, csf2x uses 0.20.3 from cdn.sheetjs.com."
+
+[[IgnoredVulns]]
+id = "GHSA-5pgg-2g8v-p4x9"
+reason = "CVE-2024-22363 (ReDoS) is fixed in xlsx 0.20.2, csf2x uses 0.20.3 from cdn.sheetjs.com."
