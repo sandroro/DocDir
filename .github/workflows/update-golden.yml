@@ -1,0 +1,74 @@
+# Regenerates tests/golden and commits the result to the branch.
+# Start it manually for a branch or add the label "update-golden" to a pull request.
+# Review the commit: every change of a golden file is a change of the output.
+name: update-golden
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [ labeled ]
+
+permissions:
+  contents: write
+  actions: write
+  pull-requests: write
+
+jobs:
+  update:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'update-golden' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Refuse default branch
+        if: env.BRANCH == github.event.repository.default_branch
+        run: |
+          echo "update golden files in a pull request, not on ${BRANCH}"
+          exit 1
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - uses: cachix/install-nix-action@v31
+
+      - uses: nix-community/cache-nix-action@v6
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', '**/*.nix') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 8G
+
+      - name: Update golden files
+        run: nix run --print-build-logs .#update-golden
+
+      - name: Commit
+        id: commit
+        run: |
+          git add tests/golden
+          if git diff --cached --quiet; then
+            echo "golden files are up to date"
+            exit 0
+          fi
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "tests: update golden files"
+          git push origin "HEAD:${BRANCH}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # pushes with the workflow token do not start other workflows
+      - name: Start ci
+        if: steps.commit.outputs.pushed == 'true'
+        run: gh workflow run ci.yml --repo "${{ github.repository }}" --ref "${BRANCH}"
+
+      - name: Remove label
+        if: always() && github.event_name == 'pull_request'
+        run: gh pr edit "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --remove-label update-golden
