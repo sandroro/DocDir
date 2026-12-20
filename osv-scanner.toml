@@ -1,0 +1,93 @@
+# Findings of osv-scanner that are accepted, each with a reason.
+# See .github/workflows/security.yml
+# The exceptions expire on 2027-03-20, the follow-up pull request removes them.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0194"
+ignoreUntil = 2027-03-20
+reason = "quick-xml 0.17 in yaml2xml, the fix needs the API of 0.41. yaml2xml writes XML from YAML files of the documentation, no untrusted input."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0195"
+ignoreUntil = 2027-03-20
+reason = "quick-xml 0.17 in yaml2xml, the fix needs the API of 0.41. yaml2xml writes XML from YAML files of the documentation, no untrusted input."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2021-0145"
+ignoreUntil = 2027-03-20
+reason = "atty is unmaintained, used by clap 3.0.0-beta.2 in docdir-hash and clap 2 in yaml2xml. Replaced with clap 4 in a follow-up pull request. The unaligned read only affects Windows."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0375"
+ignoreUntil = 2027-03-20
+reason = "atty is unmaintained, used by clap 3.0.0-beta.2 in docdir-hash and clap 2 in yaml2xml. Replaced with clap 4 in a follow-up pull request. The unaligned read only affects Windows."
+
+[[IgnoredVulns]]
+id = "GHSA-g98v-hv3f-hcfr"
+ignoreUntil = 2027-03-20
+reason = "atty is unmaintained, used by clap 3.0.0-beta.2 in docdir-hash and clap 2 in yaml2xml. Replaced with clap 4 in a follow-up pull request. The unaligned read only affects Windows."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2021-0139"
+ignoreUntil = 2027-03-20
+reason = "ansi_term is unmaintained, used by clap 2 in yaml2xml. Replaced with clap 4 in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0370"
+ignoreUntil = 2027-03-20
+reason = "proc-macro-error is unmaintained, used at build time by clap_derive 3.0.0-beta.2 in docdir-hash. Replaced with clap 4 in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2020-0077"
+ignoreUntil = 2027-03-20
+reason = "memmap is unmaintained (docdir-hash, store-add-item-rust), to be replaced with memmap2 in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0320"
+ignoreUntil = 2027-03-20
+reason = "yaml-rust is unmaintained (yaml2json via serde_yaml 0.8, yaml2xml), to be replaced in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2020-0095"
+ignoreUntil = 2027-03-20
+reason = "difference is unmaintained, test dependency of csv2json only (via assert_cmd 0.10)."
+
+[[IgnoredVulns]]
+id = "GHSA-3x9f-74h4-2fqr"
+ignoreUntil = 2027-03-20
+reason = "xlsx (SheetJS) in csf2x has no fixed release on npm. csf2x reads spreadsheets of the own project. To be replaced in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "GHSA-4r6h-8v6p-xvw6"
+ignoreUntil = 2027-03-20
+reason = "xlsx (SheetJS) in csf2x has no fixed release on npm. csf2x reads spreadsheets of the own project. To be replaced in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "GHSA-5pgg-2g8v-p4x9"
+ignoreUntil = 2027-03-20
+reason = "xlsx (SheetJS) in csf2x has no fixed release on npm. csf2x reads spreadsheets of the own project. To be replaced in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "GHSA-8vcr-vxm8-293m"
+ignoreUntil = 2027-03-20
+reason = "xlsx (SheetJS) in csf2x has no fixed release on npm. csf2x reads spreadsheets of the own project. To be replaced in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "GHSA-g973-978j-2c3p"
+ignoreUntil = 2027-03-20
+reason = "xlsx (SheetJS) in csf2x has no fixed release on npm. csf2x reads spreadsheets of the own project. To be replaced in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "GHSA-4528-x5fx-h6hg"
+ignoreUntil = 2027-03-20
+reason = "@hapi/joi and uuid 3 are dependencies of ics 2 in json2ics. json2ics converts calendar data of the own documentation. ics is updated in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "GHSA-6w3j-5fw6-r9vr"
+ignoreUntil = 2027-03-20
+reason = "@hapi/joi and uuid 3 are dependencies of ics 2 in json2ics. json2ics converts calendar data of the own documentation. ics is updated in a follow-up pull request."
+
+[[IgnoredVulns]]
+id = "GHSA-w5hq-g745-h8pq"
+ignoreUntil = 2027-03-20
+reason = "@hapi/joi and uuid 3 are dependencies of ics 2 in json2ics. json2ics converts calendar data of the own documentation. ics is updated in a follow-up pull request."

@@ -101,6 +101,22 @@ in
       touch "$out"
     '';
 
+    # GitHub workflows and Dependabot: syntax (actionlint) and security (zizmor)
+    workflows = runCommandLocal "docdir-workflows-test"
+      { nativeBuildInputs = with pkgs; [ actionlint shellcheck zizmor ]; } ''
+      cp -r ${../.github} .github
+      chmod -R u+w .github
+      actionlint .github/workflows/*.yml
+      HOME="$TMPDIR" zizmor --offline --persona=pedantic --no-progress .github
+      touch "$out"
+    '';
+
+    # no credentials in the sources
+    secrets = runCommandLocal "docdir-secrets-test" { nativeBuildInputs = [ pkgs.gitleaks ]; } ''
+      gitleaks dir ${lib.cleanSource ../.} --no-banner --redact
+      touch "$out"
+    '';
+
     # the tests of these packages run while building them
     inherit (docdir)
       core
