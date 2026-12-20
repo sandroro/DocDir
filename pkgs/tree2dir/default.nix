@@ -4,7 +4,7 @@
   name = "tree2dir";
   src = ./.;
 
-  cargoSha256 = "sha256-dRHqb8/ZVnDAFEF5ojjx8Yis/zdu7dYNhOoJ5g5X9PI=";
+  cargoLock.lockFile = ./Cargo.lock;
 
   postCheck = ''
     redo check

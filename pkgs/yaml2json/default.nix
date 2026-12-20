@@ -4,7 +4,7 @@
   name = "yaml2json";
   src = ./.;
 
-  cargoSha256 = "sha256-+aicvB9oL8k1wRxMMZXz1Dqxddhk8qpijAFA1qCT4Ac=";
+  cargoLock.lockFile = ./Cargo.lock;
 
   postCheck = ''
     redo check
