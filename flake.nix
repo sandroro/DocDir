@@ -18,7 +18,7 @@
       legacyPackages = nixpkgs.lib.genAttrs systems (system:
         { inherit (pkgsFor system) docdir diff-pdf; });
       tests = nixpkgs.lib.genAttrs systems (system:
-        import ./tests { pkgs = pkgsFor system; });
+        import ./tests { pkgs = pkgsFor system; docdirCli = self.packages.${system}.docdir; });
     in
     {
       inherit overlay nixosModule legacyPackages;
@@ -32,7 +32,7 @@
         tests;
 
       packages = nixpkgs.lib.genAttrs systems (system: rec {
-        docdir = (pkgsFor system).callPackage ./pkgs/cli { } { flake = self; };
+        docdir = (pkgsFor system).callPackage ./pkgs/cli { inherit ((pkgsFor system).docdir) gather-jira; } { flake = self; };
         default = docdir;
       });
 
