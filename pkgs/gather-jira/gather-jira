@@ -68,7 +68,7 @@ fi
 
 while [ $START -lt $TOTAL ]; do
   >&2 echo "Gather JIRA ($REST_URL): page $START/$TOTAL ($MAX)"
-  curl -G "${NETRC_OPT[@]}" "$REST_URL/search" \
+  curl --silent --show-error -G "${NETRC_OPT[@]}" "$REST_URL/search" \
     --data-urlencode "jql=$1" \
     --data-urlencode "maxResults=$MAX" \
     --data-urlencode "startAt=$START" \
