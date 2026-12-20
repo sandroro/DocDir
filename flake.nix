@@ -2,7 +2,7 @@
   description = "DocDir flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/50ab793786d9de88ee30ec4e4c24fb4236fc2674"; # nixos-24.11
+    nixpkgs.url = "github:NixOS/nixpkgs/ac62194c3917d5f474c1a844b6fd6da2db95077d"; # nixos-25.05
   };
 
   outputs = { self, nixpkgs } @ args:
