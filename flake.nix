@@ -24,7 +24,17 @@
       inherit overlay nixosModule legacyPackages;
       lib = import ./lib nixpkgs.lib;
 
-      checks = nixpkgs.lib.mapAttrs (system: t: t.checks) tests;
+      checks = nixpkgs.lib.mapAttrs
+        (system: t: t.checks // {
+          # shellcheck while building
+          cli = self.packages.${system}.docdir;
+        })
+        tests;
+
+      packages = nixpkgs.lib.genAttrs systems (system: rec {
+        docdir = (pkgsFor system).callPackage ./pkgs/cli { } { flake = self; };
+        default = docdir;
+      });
 
       apps = nixpkgs.lib.mapAttrs
         (system: t: {
