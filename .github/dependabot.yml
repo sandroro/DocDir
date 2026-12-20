@@ -1,0 +1,34 @@
+# Keeps the pinned actions and the Rust dependencies up to date.
+# Updates of nixpkgs (flake.lock) and of the yarn packages need new hashes and golden files, they are done by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # new releases wait a week, compromised ones are usually withdrawn by then
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: [ "*" ]
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: cargo
+    directories:
+      - /pkgs/csv2json
+      - /pkgs/docdir-hash
+      - /pkgs/store-add-item-rust
+      - /pkgs/tree2dir
+      - /pkgs/yaml2json
+      - /pkgs/yaml2xml
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      cargo:
+        patterns: [ "*" ]
+    commit-message:
+      prefix: rust
