@@ -1078,7 +1078,7 @@ F2-1
                                            -30.0
                                            -35.0
                                            -40.0
-        Proﬁle Runs
+        Profile Runs
                                                  TP_B                                    TP_FULL
 
         FAN operation
@@ -1389,9 +1389,9 @@ S15.2.0-1   Combo (CB)
 
             Table 5: Caption
             Source Column                         Destination Column
-            § 15.3 data-                          [PDFTmpl] § 2 Introduction,
-            dd-placeholder="relation-rows"        [PDFTmpl] § 2.0-1 Sub, [PDFTmpl] §
-                                                  3 Reference with View Selector
+            § 15.3                                [PDFTmpl] § 2 Introduction,
+            data-dd-placeholder="relation-        [PDFTmpl] § 2.0-1 Sub, [PDFTmpl] §
+            rows"                                 3 Reference with View Selector
 
 
 
