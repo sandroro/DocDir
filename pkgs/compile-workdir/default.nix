@@ -142,7 +142,7 @@ let
           core
           time
         ]
-          ++ lib.optional (src ? propagatedNativeBuildInputs) src.propagatedNativeBuildInputs;
+          ++ lib.optionals (src ? propagatedNativeBuildInputs) src.propagatedNativeBuildInputs;
 
         configurePhase = ''
           find . -type f -executable -name "*.do" \
