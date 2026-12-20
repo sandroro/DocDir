@@ -13,6 +13,7 @@
   <xsl:key name="abbr" match="dd:relation[url/query/rel = 'glo-abbr']" use="url/path[1]" />
   <xsl:key name="lookup" match="dd:item" use="dd:name" />
   <xsl:key name="glo" match="glo:abbr" use="text()" />
+  <xsl:variable name="regexMeta" select="'([.\[\]\\|\-^$?*+{}()])'" />
 
   <!-- Identity transform -->
   <xsl:template match="@* | node()">
@@ -81,7 +82,8 @@
     <xsl:variable name="article" select="ancestor::dd:fragment[dd:item/dd:text/xhtml:article][1]" />
     <xsl:variable name="glo" select="key('lookup',url/path[1])" />
     <xsl:if test="url/query/rel = 'glo-abbr' and number(url/query/best) > 0 and key('abbr', url/path[1], $article)[1] is current()">
-      <xsl:variable name="regex" select="concat($glo/dd:meta/glo:term, '&quot;?\s\(',$glo/dd:meta/glo:abbr,'\)')" />
+      <!-- term and abbreviation are literal text: escape regex meta characters (e.g. C++) -->
+      <xsl:variable name="regex" select="concat(replace($glo/dd:meta/glo:term, $regexMeta, '\\$1'), '&quot;?\s\(', replace($glo/dd:meta/glo:abbr, $regexMeta, '\\$1'), '\)')" />
       <xsl:if test="count(parent::dd:relations/parent::dd:item/dd:text/descendant-or-self::text()[matches(.,$regex,'i')]) = 0">
         <xsl:apply-templates select="." mode="annotation">
           <xsl:with-param name="text">
