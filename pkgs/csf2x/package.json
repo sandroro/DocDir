@@ -10,7 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies":
-  { "xlsx": "~0.16.7"
+  { "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   , "commander": "~2.17.1"
   }
 }
