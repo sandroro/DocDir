@@ -6,6 +6,6 @@
     "json2ics": "./json2ics.js"
   },
   "dependencies": {
-    "ics": "2.26.2"
+    "ics": "3.13.3"
   }
 }
