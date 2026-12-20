@@ -14,4 +14,15 @@ identifierRegister = true
 [documents.Index]
 src = "docs/Index"
 outputs = ["html"]
-deps = ["Spec"]
+deps = ["Spec", "Issues", "Reqs"]
+
+# docdir-cache/jira/Issues
+[[jira]]
+name = "Issues"
+url = "https://jira.example.com"
+jql = "project in (DEMO, TOOL)"
+
+# a directory outside of the cache, e.g. a data repository
+[[doors]]
+name = "Reqs"
+dir = "../doors/00013b04"

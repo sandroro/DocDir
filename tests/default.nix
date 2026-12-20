@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, docdirCli }:
 let
   inherit (pkgs) lib docdir runCommandLocal callPackage;
 
@@ -77,6 +77,8 @@ let
   fromConfig = config: docdir.fromConfig { root = configRoot; inherit config; };
   configured = fromConfig configBase;
   spec = configBase.documents.Spec;
+  jira = builtins.head configBase.jira;
+  doors = builtins.head configBase.doors;
 
   # each has to fail with a message
   invalidConfigs = {
@@ -93,6 +95,15 @@ let
     identifier-register-no-bool = configBase // { documents.Spec = spec // { pdf.identifierRegister = "yes"; }; };
     no-document = removeAttrs configBase [ "documents" ];
     defined-twice = configBase // { document = spec // { name = "Spec"; }; };
+    unknown-cache-key = configBase // { cache.foo = 1; };
+    unknown-cache-mode = configBase // { cache.mode = "online"; };
+    unknown-source-key = configBase // { jira = [ (jira // { foo = 1; }) ]; };
+    source-no-name = configBase // { jira = [ (removeAttrs jira [ "name" ]) ]; };
+    jira-no-jql = configBase // { jira = [ (removeAttrs jira [ "jql" ]) ]; };
+    source-no-list = configBase // { doors = doors; };
+    missing-cache-entry = configBase // { cache.dir = "missing-cache"; };
+    source-and-document = configBase // { jira = [ (jira // { name = "Spec"; }) ]; };
+    source-twice = configBase // { doors = [ (doors // { name = "Issues"; }) ]; };
   };
   configFailures =
     lib.mapAttrsToList (n: _: "accepted ${n}")
@@ -104,7 +115,13 @@ let
     ++ lib.optional (!configured.documents.Spec.pdf.withIdentifierRegister)
       "documents.Spec.pdf.identifierRegister is ignored"
     ++ lib.optional (configured.documents.Index ? pdf)
-      "documents.Index builds an output that is not configured";
+      "documents.Index builds an output that is not configured"
+    ++ lib.optional (configured.cache != { dir = "docdir-cache"; mode = "offline"; })
+      "cache defaults"
+    ++ lib.optional (map (s: s.name) configured.gatherPlan != [ "Issues" ])
+      "gatherPlan contains other sources than [[jira]]"
+    ++ lib.optional (!lib.hasSuffix "/tests/fixtures/config/docdir-cache/jira/Issues" (builtins.head configured.gatherPlan).dir)
+      "cache entry of Issues";
 in
 {
   checks = {
@@ -127,12 +144,57 @@ in
         pdftotext Spec/pdf/Spec.pdf - | grep -q 'Configured Title: Configured Specification'
         test -f Spec/html/Spec.html
         test ! -e Spec/pdf/nix-support
-        # the collection contains Spec
+        # the collection contains Spec and the DOORS module, which references the Jira issue DEMO-1
         test -f Index/html/Spec.html
+        grep -q DEMO-1 Index/html/Reqs.html
         test ! -e Index/pdf
+        # sources build no output by default
+        test ! -e Issues
+        test ! -e Reqs
         touch "$out"
       ''
     );
+
+    # docdir gather-jira-entry against a local Jira, see tests/jira-mock.py
+    gather-jira = runCommandLocal "docdir-gather-jira-test"
+      { nativeBuildInputs = [ docdirCli pkgs.python3 pkgs.jq pkgs.diffutils ]; } ''
+      python3 ${./jira-mock.py} 8080 reader secret-password-1234 ${./fixtures/jira} requests.log &
+      python3 -c 'import socket, time
+      for i in range(100):
+          try: socket.create_connection(("127.0.0.1", 8080)).close(); break
+          except OSError: time.sleep(0.1)'
+
+      # same file names and JSON content, gather-jira formats the JSON on its own
+      sameIssues() {
+        diff <(ls "$1") <(ls -I manifest.json -I inputs.json "$2")
+        for f in "$1"/*.json; do
+          diff <(jq -S . "$f") <(jq -S . "$2/$(basename "$f")")
+        done
+      }
+
+      echo "machine 127.0.0.1 login reader password secret-password-1234" > netrc
+      export NETRC=$PWD/netrc
+      docdir gather-jira-entry cache/jira/Issues Issues http://127.0.0.1:8080 "project in (DEMO, TOOL)" 2> gather.log
+
+      # the issues as written by gather-jira, three issues on two pages
+      sameIssues ${./fixtures/jira} cache/jira/Issues
+      test "$(grep -c /rest/api/2/search requests.log)" = 2
+      jq -e '.url == "http://127.0.0.1:8080" and .jql == "project in (DEMO, TOOL)"' cache/jira/Issues/inputs.json
+      jq -e '.source == "jira" and .name == "Issues" and (.contentHash | startswith("sha256:")) and (.gatheredAt | test("^[0-9-]+T"))' \
+        cache/jira/Issues/manifest.json
+
+      # credentials are neither in the cache nor in the log
+      ! grep -r secret-password cache gather.log
+
+      # a failed download keeps the cache entry
+      echo "machine 127.0.0.1 login reader password wrong" > netrc
+      ! docdir gather-jira-entry cache/jira/Issues Issues http://127.0.0.1:8080 "project in (DEMO, TOOL)" 2> failed.log
+      grep -q "cache entry cache/jira/Issues is unchanged" failed.log
+      sameIssues ${./fixtures/jira} cache/jira/Issues
+      test "$(ls cache/jira)" = Issues
+
+      touch "$out"
+    '';
 
     # sh and rust implementation have to create the same store
     store-add-item = docdir.tests.docdir--store-add-item;

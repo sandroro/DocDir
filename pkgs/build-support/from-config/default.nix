@@ -1,4 +1,4 @@
-{ lib, pipeline, runCommandLocal }:
+{ lib, pipeline, runCommandLocal, import-jira, import-doors, json2rnc }:
 
 # Documents described by a docdir.toml, see doc/DD/85_Cnfg
 #
@@ -22,7 +22,13 @@ let
     prep4 = [ "xslt" ];
   };
   documentKeys = [ "name" "src" "outputs" "schemas" "deps" ] ++ lib.attrNames templateKeys;
-  topKeys = [ "document" "documents" "schemas" ] ++ lib.attrNames templateKeys;
+  topKeys = [ "document" "documents" "schemas" "cache" "jira" "doors" ] ++ lib.attrNames templateKeys;
+  cacheKeys = [ "dir" "mode" ];
+  cacheModes = [ "offline" "refresh-missing" "refresh" ];
+  sourceKeys = {
+    jira = [ "name" "url" "jql" "dir" "outputs" ];
+    doors = [ "name" "dir" "outputs" ];
+  };
 
   fail = msg: throw "docdir.toml: ${msg}";
 
@@ -50,6 +56,100 @@ let
 
   cfg = checkKeys "the top level" topKeys config;
 
+  # downloaded data, see doc/DD/85_Cnfg/20_Cache
+  cache =
+    let
+      c = checkKeys "[cache]" cacheKeys (cfg.cache or { });
+    in
+    {
+      dir = c.dir or "docdir-cache";
+      mode =
+        if lib.elem (c.mode or "offline") cacheModes then c.mode or "offline"
+        else fail "cache.mode has to be one of ${lib.concatStringsSep ", " cacheModes}";
+    };
+
+  # [[jira]] and [[doors]]: name -> { type, dir, ... }
+  sources =
+    let
+      names = map (s: s.name) sourceList;
+      twice = lib.unique (lib.filter (n: lib.count (m: m == n) names > 1) names);
+    in
+    if twice == [ ] then lib.listToAttrs (map (s: lib.nameValuePair s.name s) sourceList)
+    else fail "source ${lib.concatStringsSep ", " twice} is defined twice";
+  sourceList = lib.concatMap
+    (type:
+      let
+        entries = cfg.${type} or [ ];
+      in
+      if !builtins.isList entries then fail "${type} has to be a list, use [[${type}]]"
+      else
+        lib.imap1
+          (i: s:
+            let
+              s' = checkKeys "[[${type}]] number ${toString i}" sourceKeys.${type} s;
+              name = s'.name or (fail "[[${type}]] number ${toString i} needs name");
+              required = k: s'.${k} or (fail "[[${type}]] ${name} needs ${k}");
+            in
+            s' // {
+              inherit type name;
+              # relative to the configuration
+              dir = s'.dir or "${cache.dir}/${type}/${name}";
+            } // lib.optionalAttrs (type == "jira") {
+              url = required "url";
+              jql = required "jql";
+            })
+          entries)
+    [ "jira" "doors" ];
+
+  # the cache entry of a source without the files written by docdir gather,
+  # a new download with the same content does not cause a rebuild
+  cacheEntry = s:
+    let
+      path = root + "/${s.dir}";
+      hint = {
+        jira = "fill it with `docdir gather jira ${s.name}` or set cache.mode to refresh-missing";
+        doors = "provide the DOORS export of the module there";
+      }.${s.type};
+    in
+    if lib.hasPrefix "/" s.dir then fail "${s.name}.dir: ${s.dir} has to be relative to the configuration"
+    else if !builtins.pathExists path then fail "cache entry ${s.dir} of ${s.type} ${s.name} is missing, ${hint}"
+    else
+      builtins.path {
+        inherit path;
+        name = "docdir-cache-${s.type}-${s.name}";
+        filter = p: type: !(lib.elem (baseNameOf p) [ "manifest.json" "inputs.json" ]);
+      };
+
+  importSource = s:
+    let
+      entry = cacheEntry s;
+    in
+    {
+      jira = import-jira.mkDerivation {
+        dname = s.name;
+        inherit (s) jql;
+        jiraurl = s.url;
+        srcs = map (f: "${entry}/${f}") (lib.attrNames (lib.filterAttrs
+          (f: type: type == "regular" && lib.hasSuffix ".json" f)
+          (builtins.readDir entry)));
+      };
+      doors = import-doors.mkDerivation {
+        dname = s.name;
+        src = entry;
+        # the module meta data uses kdm, which is declared by the document otherwise
+        postInstall = ''
+          if [ ! -e "$out"/default.xml.attrs.do ]; then
+            echo "echo 'xmlns:kdm=\"http://docdir.esg-gmbh.de/kdm\"'" > "$out"/default.xml.attrs.do
+          fi
+        '';
+      };
+    }.${s.type};
+
+  # sources to download, used by docdir gather
+  gatherPlan = lib.mapAttrsToList
+    (name: s: { inherit (s) type name url jql; dir = toString (root + "/${s.dir}"); })
+    (lib.filterAttrs (n: s: s.type == "jira") sources);
+
   documents =
     let
       single = lib.optionalAttrs (cfg ? document) (
@@ -63,8 +163,10 @@ let
         (name: d: checkKeys "[documents.${name}]" documentKeys d)
         (cfg.documents or { });
       both = builtins.intersectAttrs single several;
+      bothSources = builtins.intersectAttrs sources (single // several);
     in
     if both != { } then fail "document ${lib.concatStringsSep ", " (lib.attrNames both)} is defined twice"
+    else if bothSources != { } then fail "${lib.concatStringsSep ", " (lib.attrNames bothSources)} is defined as document and as source"
     else if single == { } && several == { } then fail "no document defined, add [document] or [documents.<name>]"
     else single // several;
 
@@ -98,35 +200,55 @@ let
       });
     };
 
+  checkOutputs = name: outputs:
+    let
+      unknownOutputs = lib.subtractLists knownOutputs (checkList "${name}.outputs" outputs);
+    in
+    if unknownOutputs == [ ] then outputs
+    else fail "${name}.outputs: unknown output ${lib.concatStringsSep ", " unknownOutputs}, known: ${lib.concatStringsSep ", " knownOutputs}";
+
+  # a source is a document without templates, by default only its store is built for other documents
+  mkSource = name: s:
+    let
+      outputs = checkOutputs name (s.outputs or [ ]);
+    in
+    pipeline.env {
+      dname = name;
+      src = importSource s;
+      schemas = lib.optional (s.type == "jira") (json2rnc "jira" import-jira.ddMetaJson);
+      pipelineOverlays = [
+        (old: old // { stages = baseStages ++ outputs; })
+      ];
+      passthru.configOutputs = outputs;
+    };
+
   mkDocument = name: d:
     let
-      outputs = checkList "${name}.outputs" (d.outputs or [ "pdf" "html" ]);
-      unknownOutputs = lib.subtractLists knownOutputs outputs;
+      outputs = checkOutputs name (d.outputs or [ "pdf" "html" ]);
       deps = map
-        (n: envs.${n} or (fail "${name}.deps: no document ${n}"))
+        (n: envs.${n} or (fail "${name}.deps: no document or source ${n}"))
         (checkList "${name}.deps" (d.deps or [ ]));
     in
-    if unknownOutputs != [ ] then fail "${name}.outputs: unknown output ${lib.concatStringsSep ", " unknownOutputs}, known: ${lib.concatStringsSep ", " knownOutputs}"
-    else
-      pipeline.env {
-        dname = name;
-        src = file "${name}.src" (d.src or (fail "${name} needs src"));
-        schemas = files "schemas" (cfg.schemas or [ ]) ++ files "${name}.schemas" (d.schemas or [ ]);
-        pipelineOverlays = [
-          (old: old // { stages = baseStages ++ outputs; })
-        ] ++ lib.optional (deps != [ ]) (pipeline.collectionOverlay deps) ++ [
-          (old: old
-            // pdfOverlay name d old
-            // xsltOverlay name d "html" old
-            // xsltOverlay name d "html-one" old
-            // xsltOverlay name d "prep2" old
-            // xsltOverlay name d "prep3" old
-            // xsltOverlay name d "prep4" old)
-        ];
-        passthru.configOutputs = outputs;
-      };
+    pipeline.env {
+      dname = name;
+      src = file "${name}.src" (d.src or (fail "${name} needs src"));
+      schemas = files "schemas" (cfg.schemas or [ ]) ++ files "${name}.schemas" (d.schemas or [ ]);
+      pipelineOverlays = [
+        (old: old // { stages = baseStages ++ outputs; })
+      ] ++ lib.optional (deps != [ ]) (pipeline.collectionOverlay deps) ++ [
+        (old: old
+          // pdfOverlay name d old
+          // xsltOverlay name d "html" old
+          // xsltOverlay name d "html-one" old
+          // xsltOverlay name d "prep2" old
+          // xsltOverlay name d "prep3" old
+          // xsltOverlay name d "prep4" old)
+      ];
+      passthru.configOutputs = outputs;
+    };
 
-  envs = lib.mapAttrs mkDocument documents;
+  # cache.mode is used by docdir build only, but checked for every build
+  envs = builtins.seq cache.mode (lib.mapAttrs mkDocument documents // lib.mapAttrs mkSource sources);
 
   # the outputs of all documents: <document>/<output>/
   dist = runCommandLocal "docdir-dist" { } (''
@@ -143,5 +265,5 @@ let
 in
 {
   documents = envs;
-  inherit dist;
+  inherit dist cache gatherPlan;
 }
