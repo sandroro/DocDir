@@ -4,7 +4,7 @@
   name = "csv2json";
   src = ./.;
 
-  cargoSha256 = "sha256-rpQn31TQ+8MvDtDdQ8M61/cqsRFneSrPdR/t+f4gy7Q=";
+  cargoLock.lockFile = ./Cargo.lock;
 
   postCheck = ''
     redo check

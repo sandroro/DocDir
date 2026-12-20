@@ -4,7 +4,7 @@
   name = "yaml2xml";
   src = ./.;
 
-  cargoSha256 = "sha256-Z21t27DcaX3f48j4nXmDxnKflCN70sOJ+GzJudSS+NQ=";
+  cargoLock.lockFile = ./Cargo.lock;
 
   postCheck = ''
     redo check
