@@ -13,7 +13,13 @@ EOF
 }
 
 function docdir-install() {
-  cp -if "$LIB"/redo/* ./
+  # keep existing files: a working directory can provide its own do-files
+  local f
+  for f in "$LIB"/redo/*; do
+    if [ ! -e "./${f##*/}" ]; then
+      cp -f "$f" ./
+    fi
+  done
   if [ -d .redo ]; then
     >&2 echo -e ".redo already exists!\nRun\n\tredo clean\n\nto make sure the new installed docdir scripts are in sync with the redo cache."
   fi
