@@ -658,7 +658,7 @@ F2-1                                       25.0
                                            -30.0
                                            -35.0
                                            -40.0
-        Profile Runs
+        Proﬁle Runs
                                                  TP_B                                    TP_FULL
 
         FAN operation
