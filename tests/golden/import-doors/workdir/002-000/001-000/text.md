@@ -1,0 +1,1 @@
+The system shall start within <strong>5 seconds</strong>.

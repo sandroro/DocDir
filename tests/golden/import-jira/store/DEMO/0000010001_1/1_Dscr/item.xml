@@ -1,0 +1,2 @@
+<item xmlns="http://docdir.esg-gmbh.de"><text><div xmlns="http://www.w3.org/1999/xhtml"><p>The system shall start within <strong>5 seconds</strong>.</p><ul><li><p>measured on the reference hardware</p></li><li><p>without network access</p></li></ul><pre><code class="java">start --cold
+</code></pre><div data-dd-placeholder="subfragments"></div></div></text><relations></relations><name>urn:jira:issue:10001:dscr</name><alias>Dscr</alias><meta><author>urn:esg:user:jdoe</author><date>2023-03-01</date></meta></item>

@@ -1,5 +1,7 @@
+{ lib ? (builtins.getFlake (toString ../.)).inputs.nixpkgs.lib }:
 let
-  inherit ((builtins.getFlake (toString ../.)).lib) runTests docdir;
+  inherit (lib) runTests;
+  docdir = import ./. lib;
 in
 runTests {
   testParseDdUri = {

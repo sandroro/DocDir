@@ -43,7 +43,7 @@ fi
 
 ANNOS=$(mktemp)
 echo -n "<tgts>" > "$ANNOS"
-find -L "$DIR/annotations" -type f -printf '<file>%f</file>' | sort >> "$ANNOS"
+find -L "$DIR/annotations" -type f -printf '<file>%f</file>\n' | LC_ALL=C sort >> "$ANNOS"
 echo -n "</tgts>" >> "$ANNOS"
 
 # create lookup xml for annotations

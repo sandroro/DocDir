@@ -1,0 +1,1 @@
+The system shall keep the configuration after a restart.

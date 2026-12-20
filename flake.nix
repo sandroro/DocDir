@@ -10,17 +10,29 @@
       config = import ./config.nix args;
       overlay = import ./overlay.nix;
       nixosModule = { imports = import ./modules/list.nix; };
-      legacyPackages = nixpkgs.lib.genAttrs [ "x86_64-linux" ] (system:
-        let
-          pkgs = import nixpkgs {
-            inherit system config;
-            overlays = [ overlay ];
-          };
-        in
-        { inherit (pkgs) docdir diff-pdf; });
+      systems = [ "x86_64-linux" ];
+      pkgsFor = system: import nixpkgs {
+        inherit system config;
+        overlays = [ overlay ];
+      };
+      legacyPackages = nixpkgs.lib.genAttrs systems (system:
+        { inherit (pkgsFor system) docdir diff-pdf; });
+      tests = nixpkgs.lib.genAttrs systems (system:
+        import ./tests { pkgs = pkgsFor system; });
     in
     {
       inherit overlay nixosModule legacyPackages;
       lib = import ./lib nixpkgs.lib;
+
+      checks = nixpkgs.lib.mapAttrs (system: t: t.checks) tests;
+
+      apps = nixpkgs.lib.mapAttrs
+        (system: t: {
+          update-golden = {
+            type = "app";
+            program = "${t.update-golden}";
+          };
+        })
+        tests;
     };
 }

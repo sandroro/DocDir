@@ -1,0 +1,14 @@
+{
+  "Modul URL": "doors://doors.example.com:36677/?version=2&prodID=0&view=00000021&urn=urn:telelogic::1-432aa7d2b6a1-M-00013b04",
+  "Name": "DOORSDDTest",
+  "E_Doc_Title": "Demo Requirements",
+  "Created By": "jdoe",
+  "Created On": "2023-03-01",
+  "DD_Language": "en",
+  "DD_Classification": "company-internal",
+  "E_Author": "Jane Doe",
+  "E_Author_date": "2023-03-10",
+  "E_Issue": "01.00",
+  "E_Doc_Nr": "DEMO-RS-001",
+  "E_Doc_Nr_SAP": "DEMO"
+}

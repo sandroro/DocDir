@@ -1,0 +1,1607 @@
+Example document index
+Table of Content
+
+
+Anforderungskatalog                 ......................................... 3
+
+Requirements Specification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+DocDir - Working Dir . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+Product Breakdown Structure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+                   For internal use only
+DxXYZ
+
+
+
+
+        Dokumenttitel:   Anforderungskatalog
+
+
+
+
+                                               Seite   3 von 56
+                                                   For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 Inhaltsverzeichnis                                                                                          Seite
+
+
+                 1         Einleitung . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+                 2         Tabelle        .................................................. 7
+                 3         Sprachwechsel innerhalb vom Dokument . . . . . . . . . . . . . . . . . . . . 8
+                     3.1         Englisch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+                      3.1.1            Vererbtes Englisch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+                 4         Glossar Sprache              .......................................... 9
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                                                                      Seite    4 von 56
+                                               For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 Tabellenverzeichnis                                                                            Seite
+
+
+                 Tabelle 1: Tabellenüberschrift . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+                 Tabelle 2: Abkürzungsverzeichnis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+
+                 Abbildungsverzeichnis                                                                          Seite
+
+
+                 Abbildung 1: Abbildungsunterschrift                  .............................. 7
+                 Abbildung 2: Abbildungsunterschrift                  .............................. 8
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                                                        Seite    5 von 56
+                                       For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 1 Einleitung
+                 Hier findest du einen Beispieltext auf deutsch, der zeigen soll, dass deut-
+                 sche Silbentrennung funktioniert.
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+        S1.0-1   Überall dieselbe alte Leier. Das Layout ist fertig, der Text lässt auf sich
+                 warten. Damit das Layout nun nicht nackt im Raume steht und sich klein
+                 und leer vorkommt, springe ich ein: der Blindtext. Genau zu diesem Zwe-
+                 cke erschaffen, immer im Schatten meines großen Bruders »Lorem Ipsum«,
+                 freue ich mich jedes Mal, wenn Sie ein paar Zeilen lesen. Denn esse est per-
+                 cipi - Sein ist wahrgenommen werden.
+
+                 Und weil Sie nun schon die Güte haben, mich ein paar weitere Sätze lang zu
+                 begleiten, möchte ich diese Gelegenheit nutzen, Ihnen nicht nur als Lücken-
+                 füller zu dienen, sondern auf etwas hinzuweisen, das es ebenso verdient
+                 wahrgenommen zu werden: Webstandards nämlich. Sehen Sie, Webstan-
+                 dards sind das Regelwerk, auf dem Webseiten aufbauen.
+
+                 So gibt es Regeln für HTML, CSS, JavaScript oder auch XML; Worte, die Sie
+                 vielleicht schon einmal von Ihrem Entwickler gehört haben. Diese Standards
+                 sorgen dafür, dass alle Beteiligten aus einer Webseite den größten Nutzen
+                 ziehen.
+
+        S1.0-2   Standards sparen Zeit bei den Entwicklungskosten und sorgen dafür, dass
+                 sich Webseiten später leichter pflegen lassen. Natürlich nur dann, wenn
+                 sich alle an diese Standards halten. Das gilt für Browser wie Firefox, Opera,
+                 Safari und den Internet Explorer ebenso wie für die Darstellung in Handys.
+                 Und was können Sie für Standards tun? Fordern Sie von Ihren Designern
+                 und Programmieren einfach standardkonforme Webseiten. Ihr Budget wird
+                 es Ihnen auf Dauer danken.
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                               Seite   6 von 56
+                                       For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+     Test-Table   2 Tabelle
+                  Tabelle 1: Tabellenüberschrift
+                   a                      b                       3
+                   a                      b                       3
+
+                                   Abbildung 1:    Abbildungsunterschrift
+          F1-1
+
+
+
+
+                                                    Test
+                                                   Object
+
+
+
+
+       Dok-Nr.    DxXYZ-RE-004
+      Ausgabe     00.01
+        Datum     2020-06-30                                                Seite   7 von 56
+                                      For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 3 Sprachwechsel innerhalb vom Dokument
+                 Die Sprache kann innerhalb eines Dokuments pro DocDir Item geändert
+                 werden und wirkt auf den entsprechenden Teilbaum. Vorsicht ist bei Refe-
+                 renzen geboten, die diese Einstellungen nicht automatisch übernehmen.
+
+                 Die folgende Absätze wechseln die Sprache in Subfragmenten (zu erkennen
+                 an der Silbentrennung):
+
+
+                 3.1 Englisch
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+
+                 3.1.1 Vererbtes Englisch
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+
+                 3.1.1.1 Deutsch innerhalb Englisch
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+
+                 3.1.1.2 Vererbtes Englisch
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+                                  Abbildung 2:    Abbildungsunterschrift
+          F2-1
+
+
+
+
+                                                  Test
+                                                 Object
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                          Seite   8 von 56
+                                       For internal use only
+DxXYZ
+Anforderungskatalog
+
+
+
+                 4 Glossar Sprache
+                 Hier benutzen wir TERM, NEWTERM und MYTERM um Glossar und Abkür-
+                 zungen zu triggern.
+
+                 Tabelle 2: Abkürzungsverzeichnis
+                  Abkürzung                    Beschreibung
+                  NEWTERM                      Deutscher Term
+                  TERM                         different unabreviated term
+                  TERM                         unabreviated term
+
+
+        S4.0-2   Deutscher Term (NEWTERM)
+                     deutsche Beschreibung
+
+                 different unabreviated term (TERM)
+                     andere deutsche Beschreibung
+
+                 unabreviated term (TERM)
+                     deutsche Beschreibung
+
+        S4.0-3   Hier wird ein deutscher Glossar Eintrag definiert.
+
+                                             - Dokumentende -
+
+
+
+
+       Dok-Nr.   DxXYZ-RE-004
+      Ausgabe    00.01
+        Datum    2020-06-30                                                  Seite   9 von 56
+                   For internal use only
+DxXYZ
+
+
+
+
+        Document Title: Requirements Specification
+
+
+
+
+                                              Page   10 of 56
+                                           For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 Approval Record
+
+
+
+                                  Or-     Name             Date    Signature
+                                  gani-
+                                  sa-
+                                  tion
+                  (Sign Role 1)   ESG     Max Mustermann
+
+
+
+
+                  Checked
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                    Page   11 of 56
+                                                 For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 Table of Content                                                                                             Page
+
+
+                 1       Important Alias . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+                 2       Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+                 3       Reference with View Selector . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+                 4       Abbr . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                                                                       Page     12 of 56
+                                         For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+          Alias   1 Important Alias
+                  This alias is unique in the scope of this article.
+
+
+
+
+       Number     DxXYZ-RE-004
+         Issue    00.01
+          Date    2020-06-30                                           Page   13 of 56
+                                       For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 2 Introduction
+                 This is an example Text with some style. This text defines the textwidth.
+                 The text should be pasted as block.
+
+                 bold italic bold italic strikethrough monospace
+
+                 code
+                 block
+
+
+                 Unordered List:
+
+                 • item
+
+                 • item with italic text
+
+                 • item
+
+                 This is an example Text with some style. This text defines the textwidth.
+                 The text should be pasted as a a a a block.
+
+                 bold italic bold italic strikethrough monospace
+
+                 code
+                 block
+
+
+                 Unordered List:
+
+                 • item
+
+                 • item with italic text
+
+                 • item
+
+                 This is an example Text with some style. This text defines the textwidth.
+                 The text should be pasted as a a a a block.
+
+                 bold italic bold italic strikethrough monospace
+
+                 code
+                 block
+
+
+                 Unordered List:
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                           Page   14 of 56
+                                        For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 • item
+
+                 • item with italic text
+
+                 • item
+
+                 This is an example Text with some style. This text defines the textwidth.
+                 The text should be pasted as a a a a block.
+
+                 bold italic bold italic strikethrough monospace
+
+                 code
+                 block
+
+
+                 Unordered List:
+
+                 • item
+
+                 • item with italic text
+
+                 • item
+
+        S2.0-1   I am a sub-fragment.
+
+                 This is a little hyphenation check for collections switching languages:
+
+                 Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+                 Kameras gleichzeitig verteilt werden können.
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                                Page   15 of 56
+                                     For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 3 Reference with View Selector
+            R1   Reference: WorkingDir/Z01_Views (p. 46)
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                  Page   16 of 56
+                                      For internal use only
+DxXYZ
+Requirements Specification
+
+
+
+                 4 Abbr
+        S4.0-1   This fragment creates a glo entry on the same level as WorkingDir.
+
+                                           - End of Document -
+
+
+
+
+       Number    DxXYZ-RE-004
+         Issue   00.01
+          Date   2020-06-30                                                           Page   17 of 56
+            For internal use only
+
+
+
+
+Document Title: DocDir - Working Dir
+
+
+
+
+                                       Page   18 of 56
+                                   For internal use only
+
+
+
+
+Table of Content                                                                                                    Page
+
+
+Abbreviations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+1          Important Alias . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+2          Markdown . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    2.1          Text       . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    2.2          Table        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+    2.3          Additional HTML Elements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+     2.3.1             Subscript           . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+     2.3.2             Superscript . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+     2.3.3             Muted text . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+     2.3.4             Muted table content . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+     2.3.5             Background dark                  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+     2.3.6             Column span . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+     2.3.7             Row span . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+     2.3.8             List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+3          Functional Requirements                      . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+4          Splitted Table            . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+    4.1          Without Caption (e.g Abbreviation List) . . . . . . . . . . . . . . . . . 32
+    4.2          With Caption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+5          Image        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+6          Splitted List         . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+7          Figure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+8          Reference and Relations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+9          Implicit Reference . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+10         Meta       . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+11         Automatic labeling of links . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+12         Test Cases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+    12.1         The Heading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+    12.2         Starting Space in Table Data . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+13         Defined Alias . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+14         Views . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+    14.1         View 1        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+    14.2         View 2        . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+    14.3         View 1 and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+15         DocDir Placeholder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+    15.1         data-dd-placeholder="abbreviation-rows"                                          . . . . . . . . . . . 47
+    15.2         data-dd-placeholder="glossary" . . . . . . . . . . . . . . . . . . . . . 47
+
+
+
+
+                                                                                                                       Page      19 of 56
+                       For internal use only
+
+
+
+
+ 15.3      data-dd-placeholder="relation-rows" . . . . . . . . . . . . . . . . 47
+ 15.4      Internal function data-dd-placeholder="subfragments" . 47
+16      Hyphenation    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+17      Table Generator     . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+
+
+
+
+                                                                                                          Page      20 of 56
+                                 For internal use only
+
+
+
+
+List of Tables                                                                                                   Page
+
+
+Table 1: caption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+Table 2: table with muted text in column c                              . . . . . . . . . . . . . . . . . . . . . . . 29
+Table 3: Caption ABC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Table 4: Abbreviations                . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+Table 5: Caption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+Table 6: Caption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+
+
+List of Figures                                                                                                  Page
+
+
+Figure 1: Big Img            . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Figure 2: Wide Img . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Figure 3: caption ABC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+
+
+
+
+                                                                                                                    Page      21 of 56
+                      For internal use only
+
+
+
+
+       Abbreviations
+
+P1-1   Abbreviation            Description
+       CB                      Combo
+       TERM                    unabreviated term
+
+
+
+
+                                                   Page   22 of 56
+                               For internal use only
+
+
+
+
+Alias   1 Important Alias
+        This alias is unique in the scope of this article.
+
+
+
+
+                                                             Page   23 of 56
+                      For internal use only
+
+
+
+
+2 Markdown
+
+2.1 Text
+
+Emphasis
+
+This is an example Text with some style.
+
+**bold** *italic* ***bold italic*** ~~strikethrough~~
+
+
+bold italic bold italic strikethrough
+
+Unordered List
+
+* item
+* item with *italic* text
+
+
+
+
+• item
+
+• item with italic text
+
+Ordered List
+
+DocDir allows ordered list items to be marked with uppercase and lowercase
+letters and roman numerals, in addition to Arabic numerals. They must be
+separated from the text that follows by at least one space, and, if the list
+marker is a capital letter with a period, by at least two spaces.
+
+1. first
+
+   with properly indented text.
+
+2. second with **bold** text
+3. third with
+   a. sub item 3.a.
+      - unordered sub sub item
+      + another
+   b. sub item 3.b.
+      i. sub item 3.b.i.
+      ii. sub item 3.b.ii.
+4. fourth with
+   A. sub item 4.A.
+       I. sub item 4.A.I.
+       II. sub item 4.A.II
+   B. sub item 4.B.
+       a. sub item 4.B.a
+
+
+
+
+                                                                        Page   24 of 56
+                        For internal use only
+
+
+
+
+1. first
+
+   with properly indented text.
+
+2. second with bold text
+
+3. third with
+
+   a. sub item 3.a.
+
+        • unordered sub sub item
+
+        • another
+
+   b. sub item 3.b.
+
+        i. sub item 3.b.i.
+
+        ii. sub item 3.b.ii.
+
+4. fourth with
+
+   A. sub item 4.A.
+
+        I. sub item 4.A.I.
+
+        II. sub item 4.A.II
+
+   B. sub item 4.B.
+
+        a. sub item 4.B.a
+
+Links
+
+And some text with an [ref][Intro] to Introduction.
+
+[Intro]: docdir:///urn:uuid:dfed2f99-412f-4afd-b9d3-c8570850069e
+
+
+And some text with an ref to Introduction.
+
+Inline link []() with shortcut dd:urn:... works as well:
+
+[Invalid link](dd:urn:uuid:not-valid)
+
+
+
+
+                                                                   Page   25 of 56
+                                 For internal use only
+
+
+
+
+    Inline link1 with shortcut dd:urn:... works as well:
+
+    Invalid link
+
+    Inline HTML
+
+    Inline HTML like <em>Emphased</em> works as well.
+
+
+    Inline HTML like Emphased works as well.
+
+    Code and Syntax Highlighting
+
+    inline: monospace
+
+         code
+         block 1
+
+    or
+
+    ```
+    code
+    block 2
+    ```
+
+
+    inline: monospace
+
+    code
+    block 1
+
+    code
+    block 2
+
+
+    Blockquotes
+
+    > This is a blockquote post.
+
+          This is a blockquote post.
+    Definition List
+
+    Term 1
+      ~ Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+    1 Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+    1 Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+    1
+
+    Term 2
+      ~ *Definition 2a*
+      ~ Definition 2b
+
+
+
+
+1
+
+
+
+
+                                                                              Page    26 of 56
+                                      For internal use only
+
+
+
+
+             Term 1
+                  Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+                  1 Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+                  1 Definition 1 Definition 1 Definition 1 Definition 1 Definition 1 Definition
+                  1
+
+             Term 2
+                  Definition 2a
+
+                  Definition 2b
+
+                  • abc
+
+                  • def
+
+
+Test-Table   2.2 Table
+             Tables can be created in extended Markdown format as
+             | a | b | 3 |
+             |---|:-:|--:|
+             | a | b | 3 |
+                : caption
+
+
+             and are rendered to
+             Table 1: caption
+             a                           b                          3
+             a                           b                          3
+
+
+             Colons can be used to align columns.
+
+             Bigger tables can be created in extended Markdown format as
+             -------------------------------------------------------------
+              Centered   Default           Right Left
+               Header    Aligned         Aligned Aligned
+             ----------- ------- --------------- -------------------------
+                First    row                12.0 Example of a row that
+                                                 spans multiple lines.
+
+                 Second   row                5.0 Here's another one. Note
+                                                 the blank line between
+                                                 rows.
+             -------------------------------------------------------------
+
+
+             and are rendered to
+
+
+
+
+                                                                                           Page   27 of 56
+                        For internal use only
+
+
+
+
+Centered Header Default Aligned Right Aligned Left Aligned
+First                 row              12.0            Example of a row
+                                                       that spans multiple
+                                                       lines.
+Second                row              5.0             Here’s another
+                                                       one. Note the
+                                                       blank line between
+                                                       rows.
+
+
+
+2.3 Additional HTML Elements
+
+This section demonstrates additional HTML elements, such as:
+
+• Superscript sup
+
+• Subscript sub
+
+• Muted text
+
+• table rowspan / colspan
+
+
+2.3.1 Subscript
+
+This text contains subscript text.
+
+
+2.3.2 Superscript
+
+This text contains superscript text.
+
+
+2.3.3 Muted text
+
+The following text will be rendered in grey (muted):
+
+Muted text
+
+Muted div
+
+
+2.3.4 Muted table content
+
+
+
+
+                                                                        Page   28 of 56
+                        For internal use only
+
+
+
+
+Table 2: table with muted text in column c
+a                               b                            c
+Super
+        script                  Subscript                    3
+
+
+
+2.3.5 Background dark
+
+The following text will be rendered with dark background:
+
+Text 1
+
+Text 2
+
+
+
+2.3.6 Column span
+
+Table with colspan:
+
+           <td>col #2</td> <td>col #3</td> <td>col #4</td></tr>
+
+                                            <td>col #4</td></tr>
+
+                              </tr>
+
+           <td>col #2</td> <td>col #3</td> <td>col #4</td></tr>
+
+
+
+
+col #1
+col #1
+col #1                     col #2
+col #1
+
+
+
+2.3.7 Row span
+
+Table with rowspan:
+
+
+
+
+                                                                   Page   29 of 56
+                    For internal use only
+
+
+
+
+col #1           col #2       col #3        col #4
+col #1           col #2       col #3        col #4
+                 col #2       col #3        col #4
+col #1           col #2       col #3        col #4
+
+
+
+2.3.8 List
+
+An Unordered HTML List:
+
+• Element 1
+
+• Element 2
+
+• Element 3
+
+An Ordered HTML List:
+
+1. Element 1
+
+2. Element 2
+
+3. Element 3
+
+
+
+
+                                                     Page   30 of 56
+                                 For internal use only
+
+
+
+
+         3 Functional Requirements
+S3.0-1   This is some markdown information text that can be used as a note.
+
+S3.0-2   The application shall
+
+Req-1    The application shall show each requirement.
+
+
+
+
+                                                                              Page   31 of 56
+                     For internal use only
+
+
+
+
+4 Splitted Table
+Convention:
+  Tables without a caption will not be added to the list of tables.
+
+
+4.1 Without Caption (e.g Abbreviation List)
+
+
+
+
+                                                                      Page   32 of 56
+                            For internal use only
+
+
+
+
+TblNoCap     Abbreviation     Description
+S4.1.0-1.1   BespProt         Besprechungsprotokoll (see also MoM)
+S4.1.0-1.2   MoM              Minutes of Meetings (see also BespProt)
+
+
+
+
+                                                                        Page   33 of 56
+                            For internal use only
+
+
+
+
+         4.2 With Caption
+
+TblCap   Table 3: Caption ABC
+         H1                           H2
+  T3-1   D1                           D2
+  T3-2   D3                           D4
+
+
+
+
+                                                    Page   34 of 56
+                                   For internal use only
+
+
+
+
+           5 Image
+           Here is a link to a figure after page break: Figure 1.
+
+           Here is another link to a figure (plantuml) displayed in wide format after
+           page break: Figure 2.
+
+ S5.0-1    This is some text with an image as an object sub-fragment.
+
+
+S5.0-1.1
+                                                                Fragment
+                                                                urn
+                                                                uri
+                                                                alias
+
+
+                                                                        has-a
+
+
+                                                                                Annotations
+                                                      Content                   author
+                                                                                date
+
+
+                                                          one-of
+
+
+                              Item
+               meta
+               type : Requirement, Information
+                                                                Figure
+               priority : Mandatory, Nice-To-Have
+               content : styled text (xhtml subset)
+               links : to Fragment (URN)
+
+
+
+
+                                                                                         Page   35 of 56
+       For internal use only
+
+
+
+
+          Figure 1:   Big Img
+F1-1
+
+
+
+
+                                Page   36 of 56
+                                                               For internal use only
+
+
+
+
+                                                                  Figure 2:   Wide Img
+F2-1
+                                           25.0
+                                           20.0
+                                           15.0
+                                           10.0
+                                            5.0
+                                            0.0
+                                            -5.0
+        Operational Low Temperature (°C)
+                                           -10.0
+                                           -15.0
+                                           -20.0
+                                           -25.0
+                                           -30.0
+                                           -35.0
+                                           -40.0
+        Proﬁle Runs
+                                                 TP_B                                    TP_FULL
+
+        FAN operation
+                                           OFF       OFF
+
+                                                 0         8                        15     20      25   31
+         Time
+       in hours
+
+
+
+
+                                                                                                             Page   37 of 56
+                                      For internal use only
+
+
+
+
+           6 Splitted List
+ S6.0-1    A splitted list follows:
+
+S6.0-1.1   • We link to the SDD and SCS.
+
+S6.0-1.2   • Here we link to the [SCMP][SCMP].
+
+ S6.0-2    Creation of a splitted list:
+
+S6.0-2.1   • To create a splitted list, create a file called text.txt in the upper level
+              directory, and add the placeholder below:
+
+              <ul><li data-dd-placeholder="subfragments"/></ul>
+
+
+
+
+S6.0-2.2   • At the lower directoy, add a file called type.txt which only contains:
+
+              li
+
+
+              Your text will then be displayed inside a list element.
+
+
+
+
+                                                                                      Page   38 of 56
+                          For internal use only
+
+
+
+
+         7 Figure
+                            Figure 3:   caption ABC
+ F3-1
+
+
+
+
+                                    Test
+                                   Object
+
+
+
+
+S7.0-2
+                                  Markdown
+               Markdown                               HTML+SVG
+                                  Formatter
+                Source                                 Output
+                                (markdown.c)
+
+
+
+
+                                    Pikchr
+                                  Formatter
+                                  (pikchr.c)
+
+
+
+
+                                                                 Page   39 of 56
+                              For internal use only
+
+
+
+
+         8 Reference and Relations
+S8.0-1   The following fragment is a reference fragment that can be used to point
+         to and/or include other docdir fragments.
+
+   R1    Reference: WorkingDir/Img/Img (p. 35)
+
+   R2    Reference: PDFTmpl/Lorem (p. 14)
+
+   R3    Reference: (p. ??)
+
+S8.0-5   The relations in this fragments metadata contain:
+
+         • One relation with correct revision
+
+         • One relation with incorrect revision
+
+         • One relation without revision
+
+         See the arrow symbols in the meta data.
+
+
+
+
+                                                                             Page   40 of 56
+                        For internal use only
+
+
+
+
+9 Implicit Reference
+DocDir can find a shortName within an text object and renders it as an im-
+plicit link (e.g. Test-Table).
+
+This shortName can also be printed in bold (e.g. Test-Table).
+
+An implicit link does match the complete shortName only: Test-Table-1,
+Test-Table 1, Test-Table1.
+
+DocDir does not render a shortName that are already referred within an
+explicit link (e.g. Test-Table).
+
+
+
+
+                                                                      Page   41 of 56
+                                For internal use only
+
+
+
+
+          10 Meta
+S10.0-1   Meta fields have to be defined and added to docdir processing pipeline as
+          RelaxNG schema.
+
+          See workingdir.rnc in this document’s root (included as an external
+          script):
+
+          namespace wd = "http://docdir.esg-gmbh.de/workingdir"
+
+          item.meta.content &= workingdir
+
+          workingdir =
+            element wd:custom1 {text}?
+          & element wd:custom2 {text}?
+
+          workingdir |=
+            element wd:condition { string "cond1" }
+          & element wd:conditionalField {text}
+
+
+
+
+S10.0-2   This fragments meta data have conditional meta fields, which are checked
+          according to the schema.
+
+S10.0-3   This fragment creates a glo entry.
+
+S10.0-4   This fragment creates a glo entry which is not used. I try to use NOTUSED1,
+          _NOTUSED, NOTUSED-1 or xNOTUSED but it is not used.
+
+S10.0-5   This fragment creates a glo entry.
+
+S10.0-6   This fragment creates a glo entry Combo.
+
+S10.0-7   This fragment creates a glo entry which is only used in this fragment. It is
+          therefor MYTERM only.
+
+
+
+
+                                                                                  Page   42 of 56
+                      For internal use only
+
+
+
+
+11 Automatic labeling of links
+
+DocDir links with no explicitly defined label automatically get a label while
+the document is being built.
+(See [](docdir:///urn:uuid:90c13c49-89a5-431c-8541-56920c79d3e1)).
+
+
+DocDir links with no explicitly defined label automatically get a label while
+the document is being built. (See § 11 Automatic labeling of links).
+
+
+
+
+                                                                          Page   43 of 56
+                      For internal use only
+
+
+
+
+12 Test Cases
+This section contains test cases for the processing pipeline.
+
+
+12.1 The Heading
+
+Here is some text before the heading.
+
+Here is some text after the heading.
+
+Here is another heading
+
+
+12.2 Starting Space in Table Data
+
+A
+
+
+
+
+                                                                Page   44 of 56
+                      For internal use only
+
+
+
+
+13 Defined Alias
+This is a fragment, which defines its alias with an alias.txt file.
+
+
+
+
+                                                                      Page   45 of 56
+                                     For internal use only
+
+
+
+
+              14 Views
+              Views can be used to get a filtered dereferenced tree.
+
+   S14.0-1    This should not be visible if a view is selected on the parent.
+
+
+              14.1 View 1
+
+ S14.1.0-1    This is only visible in view 1.
+
+
+              14.2 View 2
+
+ S14.2.0-1    This is only visible in view 2.
+
+
+              14.3 View 1 and 2
+
+ S14.3.0-1    This is only visible in view 1.
+
+ S14.3.0-2    This is only visible in view 2.
+
+ S14.3.0-3    This is visible in view 1 and view 2.
+
+S14.3.0-3.1   This is only visible in view 1a.
+
+S14.3.0-3.2   This is only visible in view 1b.
+
+
+
+
+                                                                                Page   46 of 56
+                                   For internal use only
+
+
+
+
+            15 DocDir Placeholder
+
+
+            15.1 data-dd-placeholder="abbreviation-rows"
+
+            This is a usage of TERM and NEWTERM.
+
+            Table 4: Abbreviations
+            An abbreviation                       The term
+            CB                                    Combo
+            TERM                                  unabreviated term
+
+
+
+            15.2 data-dd-placeholder="glossary"
+
+            This is a usage of the unabreviated term.
+
+            This is a combined usage of Combo (CB). It should result in an abbreviation-
+            rows and glossary entry.
+
+S15.2.0-1   Combo (CB)
+                 A fancy description.
+
+            unabreviated term (TERM)
+                 description_of_term
+
+
+
+            15.3 data-dd-placeholder="relation-rows"
+
+            Table 5: Caption
+            Source Column                         Destination Column
+            § 15.3 data-                          [PDFTmpl] § 2 Introduction,
+            dd-placeholder="relation-rows"        [PDFTmpl] § 2.0-1 Sub, [PDFTmpl] §
+                                                  3 Reference with View Selector
+
+
+
+            15.4 Internal function data-dd-placeholder="subfrag-
+                     ments"
+
+
+
+
+                                                                                    Page   47 of 56
+                     For internal use only
+
+
+
+
+   S15.4.0-1    H1             H2
+                R1             R2
+ S15.4.0-1.1    D1             D2
+ S15.4.0-1.2    D1             D2
+S15.4.0-1.2.1   D1             D2
+S15.4.0-1.2.2   D1             D2
+                F1             F2
+
+
+
+
+                                             Page   48 of 56
+                     For internal use only
+
+
+
+
+16 Hyphenation
+The hyphenation should be language dependent. For example the follow-
+ing sentence is wrongly hyphenated since it is a German sentence with an
+English processor:
+
+Die an den Kamerapod gelieferte Versorgungsspannung muss an bis zu vier
+Kameras gleichzeitig verteilt werden können.
+
+See [German] § 1 Einleitung which is configured to use a german processor
+for correct hyphenation.
+
+
+
+
+                                                                     Page   49 of 56
+                   For internal use only
+
+
+
+
+17 Table Generator
+Table 6: Caption
+H1                   H2                     H3
+D1                   D2                     D3
+
+
+                      - End of Document -
+
+
+
+
+                                                 Page   50 of 56
+           For internal use only
+
+
+
+
+Document Title: Product Breakdown
+                Structure
+
+
+
+
+                                    Page   51 of 56
+                            For internal use only
+
+
+
+
+Table of Content                                                                                             Page
+
+
+1    Artifacts       . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+2    Configuration Items . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+3    Tabular View . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+
+
+
+
+                                                                                                                Page      52 of 56
+                    For internal use only
+
+
+
+
+List of Tables                                                                                    Page
+
+
+Table 1: PBS Overview   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+
+
+
+
+                                                                                                     Page      53 of 56
+                                 For internal use only
+
+
+
+
+         1 Artifacts
+A4       Artifact 4
+             Status: draft | Location: DIN2
+
+
+
+
+     2
+         https://www.din.de/de
+
+
+
+
+                                                         Page   54 of 56
+                        For internal use only
+
+
+
+
+      2 Configuration Items
+CI1   Configuration Item 1
+        Status: draft
+
+CI2   Configuration Item 2
+        Status: draft
+
+CI3   Configuration Item 3
+        Status: draft
+
+CI4   Configuration Item 4
+        Status: draft
+
+CI5   Configuration Item 5
+        Status: draft
+
+CI6   Configuration Item 6
+        Status: draft
+
+CI7   Configuration Item 7
+        Status: draft
+
+CI8   Configuration Item 8
+        Status: draft
+
+CI9   Configuration Item 9
+        Status: draft
+
+
+
+
+                                                Page   55 of 56
+                            For internal use only
+
+
+
+
+    3 Tabular View
+    Table 1: PBS Overview
+    Configuration Item                        Artifacts
+    CI1
+    • CI2
+    • • CI4                                   • A4
+                                              • ◦ DIN3
+    • • • CI9
+    • CI3
+    • CI5
+    • • CI4                                   • A4
+                                              • ◦ DIN4
+    • • • CI9
+    • CI6
+    • • CI4                                   • A4
+                                              • ◦ DIN5
+    • • • CI9
+    • CI7
+    • • CI4                                   • A4
+                                              • ◦ DIN6
+    • • • CI9
+    • CI8
+    • • CI4                                   • A4
+                                              • ◦ DIN7
+    • • • CI9
+
+
+                               - End of Document -
+
+
+3
+    https://www.din.de/de
+4
+    https://www.din.de/de
+5
+    https://www.din.de/de
+6
+    https://www.din.de/de
+7
+    https://www.din.de/de
+
+
+
+
+                                                          Page   56 of 56
+

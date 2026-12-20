@@ -1,2 +1,2 @@
 #!/bin/sh
-exec nix-instantiate --eval --strict ./tests.nix
+exec nix-instantiate --eval --strict --expr 'import ./tests.nix { }'

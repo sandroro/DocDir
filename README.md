@@ -77,6 +77,13 @@ The technical details are described in `doc/DD`, the user manual can be found in
 
 To build the full documentation use: `nix build .#docdir.doc.DDColl.pdf`.
 
+## Tests
+
+All tests run with `nix flake check`.
+Golden tests compare the output of the examples and importers with the files in `tests/golden`,
+intended changes are recorded with `nix run .#update-golden`.
+Details are described in `doc/DD`, chapter Tests.
+
 ## License
 
 DocDir is licensed under the [GNU GPLv3][GPLv3] license. 
