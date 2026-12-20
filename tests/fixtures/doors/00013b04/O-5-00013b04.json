@@ -1,0 +1,17 @@
+{
+  "Object URL": "doors://doors.example.com:36677/?version=2&prodID=0&view=00000021&urn=urn:telelogic::1-432aa7d2b6a1-O-5-00013b04",
+  "Object Heading": null,
+  "Object Text": "{\\rtf1\\ansi\\ansicpg1252\\deff0\\deflang1031{\\fonttbl{\\f0\\fswiss Arial;}}\\viewkind4\\uc1\\pard\\f0\\fs20 The system shall keep the configuration after a restart.\\par\n}",
+  "Absolute Number": 5,
+  "Object Number": "2.2",
+  "Object Identifier": "DEMO-5",
+  "Short Text": "",
+  "Created By": "jdoe",
+  "Created On": "2023-03-01",
+  "TableType": [
+    "TableNone"
+  ],
+  "Object URL of Out-Links": [
+    "doors://doors.example.com:36677/?version=2&prodID=0&view=00000021&urn=urn:telelogic::1-432aa7d2b6a1-O-4-00013b04"
+  ]
+}
