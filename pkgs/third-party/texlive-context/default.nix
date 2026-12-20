@@ -33,9 +33,12 @@
       grep -q 'hasspan = drc\.span and drc\.vspan$' "$f"
     done
 
-    # update ConTeXt file database
+    # update ConTeXt file databases
     cd "$out"
     HOME="$TMPDIR" "$out"/bin/mtxrun --generate > /dev/null
+    if [ -x "$out"/bin/luametatex ]; then
+      HOME="$TMPDIR" "$out"/bin/context --luatex --generate > /dev/null
+    fi
   '';
 
   meta = {
