@@ -11,7 +11,7 @@ stdenvNoCC.mkDerivation {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = ./yarn.lock;
-    hash = "sha256-ODWdGDdmpHUhlmmjrRnyo6Zm/CmCKyztP5qqj725mg4=";
+    hash = "sha256-3pjRj1tcxyVGblKyF469dbsA5aFcKYT228t/iNQSp7g=";
   };
 
   nativeBuildInputs = [
