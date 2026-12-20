@@ -70,6 +70,41 @@ let
   ];
 
   goldenTests = docTests ++ importTests;
+
+  # docdir.toml: two documents, a template for all and a collection, see tests/fixtures/config
+  configRoot = ./fixtures/config;
+  configBase = builtins.fromTOML (builtins.readFile (configRoot + "/docdir.toml"));
+  fromConfig = config: docdir.fromConfig { root = configRoot; inherit config; };
+  configured = fromConfig configBase;
+  spec = configBase.documents.Spec;
+
+  # each has to fail with a message
+  invalidConfigs = {
+    unknown-top-level-key = configBase // { foo = 1; };
+    unknown-document-key = configBase // { documents.Spec = spec // { foo = 1; }; };
+    unknown-template-key = configBase // { pdf.foo = 1; };
+    unknown-output = configBase // { documents.Spec = spec // { outputs = [ "docx" ]; }; };
+    outputs-no-list = configBase // { documents.Spec = spec // { outputs = "pdf"; }; };
+    missing-src = configBase // { documents.Spec = spec // { src = "docs/Missing"; }; };
+    absolute-src = configBase // { documents.Spec = spec // { src = "/etc"; }; };
+    no-src = configBase // { documents.Spec = removeAttrs spec [ "src" ]; };
+    missing-template = configBase // { pdf.tex = [ "templates/missing.tex" ]; };
+    unknown-dep = configBase // { documents.Spec = spec // { deps = [ "Missing" ]; }; };
+    identifier-register-no-bool = configBase // { documents.Spec = spec // { pdf.identifierRegister = "yes"; }; };
+    no-document = removeAttrs configBase [ "documents" ];
+    defined-twice = configBase // { document = spec // { name = "Spec"; }; };
+  };
+  configFailures =
+    lib.mapAttrsToList (n: _: "accepted ${n}")
+      (lib.filterAttrs (n: c: (builtins.tryEval (fromConfig c).dist.drvPath).success) invalidConfigs)
+    ++ lib.optional (lib.attrNames (fromConfig { inherit (configBase) schemas; document = spec; }).documents != [ "Spec" ])
+      "[document] is not named after src"
+    ++ lib.optional (lib.attrNames (fromConfig { inherit (configBase) schemas; document = spec // { name = "Other"; }; }).documents != [ "Other" ])
+      "[document] ignores name"
+    ++ lib.optional (!configured.documents.Spec.pdf.withIdentifierRegister)
+      "documents.Spec.pdf.identifierRegister is ignored"
+    ++ lib.optional (configured.documents.Index ? pdf)
+      "documents.Index builds an output that is not configured";
 in
 {
   checks = {
@@ -79,6 +114,23 @@ in
       '' else ''
         echo ${lib.escapeShellArg (builtins.toJSON libTests)}
         exit 1
+      ''
+    );
+
+    config = runCommandLocal "docdir-config-test" { nativeBuildInputs = [ pkgs.poppler-utils ]; } (
+      if configFailures != [ ] then ''
+        echo ${lib.escapeShellArg (lib.concatStringsSep "\n" configFailures)}
+        exit 1
+      '' else ''
+        cd ${configured.dist}
+        # [pdf] of the top level applies to all documents
+        pdftotext Spec/pdf/Spec.pdf - | grep -q 'Configured Title: Configured Specification'
+        test -f Spec/html/Spec.html
+        test ! -e Spec/pdf/nix-support
+        # the collection contains Spec
+        test -f Index/html/Spec.html
+        test ! -e Index/pdf
+        touch "$out"
       ''
     );
 

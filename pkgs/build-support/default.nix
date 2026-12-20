@@ -11,6 +11,7 @@
   transform-full = callPackage ./transform-full { };
   pipeline = callPackage ./pipeline { };
   deploy = callPackage ./deploy { };
+  fromConfig = callPackage ./from-config { };
 
   jira = callPackage ./jira { };
   doors = callPackage ./doors { };
