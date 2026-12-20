@@ -5,7 +5,7 @@
   name = "docdir--store-add-item-rust";
   src = ./.;
 
-  cargoSha256 = "sha256-taf042LkFpFjXyxgo1u9eVnCqsMnEIWCu4MQRw+GyT4=";
+  cargoLock.lockFile = ./Cargo.lock;
 
   FILE_PATH = "${file}/bin/file";
 

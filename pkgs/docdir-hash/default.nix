@@ -4,7 +4,7 @@
   name = "docdir-hash";
   src = ./.;
 
-  cargoSha256 = "sha256-9Cw4I7pBFtqKXcteL8s0lwAYnqq7iEZj/lsZFjpP4xw=";
+  cargoLock.lockFile = ./Cargo.lock;
 
   postCheck = ''
     redo check

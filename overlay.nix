@@ -60,7 +60,7 @@ let
     gather-jira = callPackage ./pkgs/gather-jira { };
     gather-object-meta = callPackage ./pkgs/gather-object-meta { };
     gather-user = callPackage ./pkgs/gather-user { };
-    jq = callPackage ./pkgs/third-party/jq { inherit (prev) jq; };
+    jq = callPackage ./pkgs/third-party/jq { };
     plantuml = callPackage ./pkgs/third-party/plantuml { };
     jqPkgs = callPackage ./pkgs/jqPkgs { };
     jqWrapper = callPackage ./pkgs/jqWrapper { };
@@ -87,7 +87,12 @@ let
     html-tidy = callPackage ./pkgs/third-party/html-tidy { inherit (final) html-tidy; };
     ldif2json = callPackage ./pkgs/third-party/ldif2json { };
     redo-apenwarr = final.redo-apenwarr.overrideAttrs (old: {
-      patches = [ ./pkgs/third-party/redo-apenwarr/use-nix-build-cores-as-default.patch ./pkgs/third-party/redo-apenwarr/skipDir.patch ./pkgs/third-party/redo-apenwarr/noBinPaths.patch ];
+      patches = [ ./pkgs/third-party/redo-apenwarr/use-nix-build-cores-as-default.patch ./pkgs/third-party/redo-apenwarr/skipDir.patch ];
+      # no /bin in the build sandbox; newer nixpkgs already substitute some of these paths
+      postPatch = (old.postPatch or "") + ''
+        sed -i -e 's,/bin/pwd,pwd,' do
+        sed -i -e 's,/bin/ls,ls,' t/all.do t/clean.do
+      '';
     });
     redo-c = callPackage ./pkgs/third-party/redo-c { inherit (final.pkgsStatic) stdenv; };
     saxonb = callPackage ./pkgs/third-party/saxon { };

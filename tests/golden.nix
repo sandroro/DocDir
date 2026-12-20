@@ -2,7 +2,7 @@
 , runCommandLocal
 , writeShellScript
 , libxml2
-, poppler_utils
+, poppler-utils
 , findutils
 , diffutils
 , gnused
@@ -51,7 +51,7 @@ rec {
     let
       expected = ./golden + "/${name}";
       actual = runCommandLocal "golden-${name}-actual"
-        { nativeBuildInputs = [ libxml2 poppler_utils findutils gnused ]; }
+        { nativeBuildInputs = [ libxml2 poppler-utils findutils gnused ]; }
         ''
           mkdir -p "$out"
           cd "$out"

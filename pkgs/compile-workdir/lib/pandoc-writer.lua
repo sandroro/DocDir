@@ -19,7 +19,8 @@ local stringify = (require "pandoc.utils").stringify
 -- The global variable PANDOC_DOCUMENT contains the full AST of
 -- the document which is going to be written. It can be used to
 -- configure the writer.
-local meta = PANDOC_DOCUMENT.meta
+-- Pandoc 3 does not set it for classic custom writers.
+local meta = PANDOC_DOCUMENT and PANDOC_DOCUMENT.meta or {}
 
 -- Chose the image format based on the value of the
 -- `image_format` meta value.
