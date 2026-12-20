@@ -3,56 +3,6 @@
 # The exceptions expire on 2027-03-20, the follow-up pull request removes them.
 
 [[IgnoredVulns]]
-id = "RUSTSEC-2026-0194"
-ignoreUntil = 2027-03-20
-reason = "quick-xml 0.17 in yaml2xml, the fix needs the API of 0.41. yaml2xml writes XML from YAML files of the documentation, no untrusted input."
-
-[[IgnoredVulns]]
-id = "RUSTSEC-2026-0195"
-ignoreUntil = 2027-03-20
-reason = "quick-xml 0.17 in yaml2xml, the fix needs the API of 0.41. yaml2xml writes XML from YAML files of the documentation, no untrusted input."
-
-[[IgnoredVulns]]
-id = "RUSTSEC-2021-0145"
-ignoreUntil = 2027-03-20
-reason = "atty is unmaintained, used by clap 3.0.0-beta.2 in docdir-hash and clap 2 in yaml2xml. Replaced with clap 4 in a follow-up pull request. The unaligned read only affects Windows."
-
-[[IgnoredVulns]]
-id = "RUSTSEC-2024-0375"
-ignoreUntil = 2027-03-20
-reason = "atty is unmaintained, used by clap 3.0.0-beta.2 in docdir-hash and clap 2 in yaml2xml. Replaced with clap 4 in a follow-up pull request. The unaligned read only affects Windows."
-
-[[IgnoredVulns]]
-id = "GHSA-g98v-hv3f-hcfr"
-ignoreUntil = 2027-03-20
-reason = "atty is unmaintained, used by clap 3.0.0-beta.2 in docdir-hash and clap 2 in yaml2xml. Replaced with clap 4 in a follow-up pull request. The unaligned read only affects Windows."
-
-[[IgnoredVulns]]
-id = "RUSTSEC-2021-0139"
-ignoreUntil = 2027-03-20
-reason = "ansi_term is unmaintained, used by clap 2 in yaml2xml. Replaced with clap 4 in a follow-up pull request."
-
-[[IgnoredVulns]]
-id = "RUSTSEC-2024-0370"
-ignoreUntil = 2027-03-20
-reason = "proc-macro-error is unmaintained, used at build time by clap_derive 3.0.0-beta.2 in docdir-hash. Replaced with clap 4 in a follow-up pull request."
-
-[[IgnoredVulns]]
-id = "RUSTSEC-2020-0077"
-ignoreUntil = 2027-03-20
-reason = "memmap is unmaintained (docdir-hash, store-add-item-rust), to be replaced with memmap2 in a follow-up pull request."
-
-[[IgnoredVulns]]
-id = "RUSTSEC-2024-0320"
-ignoreUntil = 2027-03-20
-reason = "yaml-rust is unmaintained (yaml2json via serde_yaml 0.8, yaml2xml), to be replaced in a follow-up pull request."
-
-[[IgnoredVulns]]
-id = "RUSTSEC-2020-0095"
-ignoreUntil = 2027-03-20
-reason = "difference is unmaintained, test dependency of csv2json only (via assert_cmd 0.10)."
-
-[[IgnoredVulns]]
 id = "GHSA-3x9f-74h4-2fqr"
 ignoreUntil = 2027-03-20
 reason = "xlsx (SheetJS) in csf2x has no fixed release on npm. csf2x reads spreadsheets of the own project. To be replaced in a follow-up pull request."
