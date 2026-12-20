@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<fragment xmlns="http://docdir.esg-gmbh.de" rev="313415b52f58cbdaa78278bbd4da0312918238b21e50c22feb7a188b81bda9ad">
+<fragment xmlns="http://docdir.esg-gmbh.de" rev="41308795803c82392d5d2adb60c0fa5f34a6e49caf5d70a1dcaeba467a7bcfe7">
   <name>urn:uuid:4d9e8d10-20c1-4725-89cc-1bd302f70696</name>
   <item rev="cf40f769df772a5790ff89f3b2557e543c98cde33c3b5ffc66b542167313fc2a">
     <text>
@@ -13,7 +13,7 @@
     <alias>collection</alias>
     <meta/>
   </item>
-  <subfragments rev="f7c1afeec59b52de47eb00ee393dcee28450116f301e78191947e6163c6e621e">
+  <subfragments rev="9ccf3f63081cd1a658afea59405943b8a2130e04cdf478b723b2233ee40af2e3">
     <name>urn:uuid:4d9e8d10-20c1-4725-89cc-1bd302f70696</name>
     <fragment rev="fc4b4d40906bd5c52fb9ea73f3cc23d28f431cd0c59972c37bdd6625a2b25939">
       <name>urn:uuid:06d60375-a7a0-4a70-abb8-226cc260e6bf</name>
@@ -926,7 +926,7 @@ block</code>
         </meta>
       </annotation>
     </fragment>
-    <fragment rev="ebf34ce8d37ecd27bfdc709e082c5f08760cbffd8157a26cbe64089f6df3901b">
+    <fragment rev="9e86d26fcdf4e8cf82ace5b805d66cb248d48fded069ad9ad711a928ec38843c">
       <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
       <item rev="5c5f19221c6cb63b0c29f5187919365b1be0a94a84c2d18cd52d25eb4b3708ca">
         <text>
@@ -958,7 +958,7 @@ block</code>
           </annotation>
         </annotation>
       </item>
-      <subfragments rev="dc9f0e296c43859f3c110305c942e46af7ab666715aa4a10e3b4208753ba0bd3">
+      <subfragments rev="a165c4d0c45746b129516013c15098089334f1679c5066e6c00a86cf9a0ee623">
         <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
         <fragment rev="d264037d6fea4f125e33677730de5c323bf4d8ce404ee8bd52230d84b4572f3e">
           <name>urn:uuid:6b081c61-d080-4d3d-8d5a-48aa88a48d4e</name>
@@ -2581,7 +2581,7 @@ line 53 column 1 - Warning: &lt;pre&gt; isn't allowed in &lt;tr&gt; elements
             </meta>
           </annotation>
         </fragment>
-        <fragment rev="3bb575375dacecbe83aff701efbc009439df0a373ae92842175a101f04bbcac4">
+        <fragment rev="6671ed82a5e145a81fe90f129f20aec4bf9754746979cff631106fe0eaf49770">
           <name>urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5</name>
           <item rev="5ed23eac05925820265b78dccabe69092b1a05036b268c57e9cf8517eadae7c5">
             <text>
@@ -2597,7 +2597,7 @@ line 53 column 1 - Warning: &lt;pre&gt; isn't allowed in &lt;tr&gt; elements
               <date>2019-09-11</date>
             </meta>
           </item>
-          <subfragments rev="83d5406a4f3e907073d8a9fa580b99b9d16acc5072dd891bf86f9dd179e6b641">
+          <subfragments rev="ca0b466d841c8abf7025939343d7fa7def25beb9e94f79be47d93e70176721c6">
             <name>urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5</name>
             <fragment rev="aec00eb31fd231e30afab436bdc7c6a6bac892ac6537aea642873761751718fc">
               <name>urn:uuid:1f859555-a2f8-42e7-a6c1-4e4545adfebd</name>
@@ -2667,11 +2667,11 @@ With a second line.</code>
                 </meta>
               </annotation>
             </fragment>
-            <fragment rev="707751a6fed2d602f7fb5d1c8b7cb43dde5973fa7f85f60278461c3b0bbc894f">
+            <fragment rev="d5615989bdd6552f1996795e84701b571f4667d31c0ae77f45d910f36b737693">
               <name>urn:uuid:a19973c7-178d-415b-b85f-25ddfcc6d39e</name>
-              <item rev="bd4416f831f4e0d354c5b5181f5ccdb47415fe4531358b902818d8ea113ad64e">
+              <item rev="44178532987ce5958954606038184040da3363608d5512f17032eb4fad3994cf">
                 <object>
-                  <xhtml:img xmlns:xhtml="http://www.w3.org/1999/xhtml" src="objects/5bb6e6d787d529b4ae5bf79e0b8ce7f0e7ed8e21178ba0fc3f499f43ba0dbc4f.svg"/>
+                  <xhtml:img xmlns:xhtml="http://www.w3.org/1999/xhtml" src="objects/ccdb8d5bce7a6439a63ee01d5435eaaceabdd520787825c227e277086e4ba386.svg"/>
                 </object>
                 <relations/>
                 <name>urn:uuid:a19973c7-178d-415b-b85f-25ddfcc6d39e</name>
@@ -2683,10 +2683,10 @@ With a second line.</code>
               <subfragments rev="59dbc8f5093d4f5a357ccdcf4a8f5840a223e97fb2a5ce7e7ae938123b979739">
                 <name>urn:uuid:a19973c7-178d-415b-b85f-25ddfcc6d39e</name>
               </subfragments>
-              <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="cebb2c683455705d69ca4b6e84e5338c7a1a7ff8b36c8820e228ca124e58e8e6">
+              <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="f1e3e69a2cdd8298bda0abe45c82429e96015a8ceff54187dc7ba108480d69ed">
                 <alias>@origin</alias>
                 <name>urn:uuid:a19973c7-178d-415b-b85f-25ddfcc6d39e</name>
-                <reference>docdir:///urn:uuid:a19973c7-178d-415b-b85f-25ddfcc6d39e/fragment?rev=707751a6fed2d602f7fb5d1c8b7cb43dde5973fa7f85f60278461c3b0bbc894f</reference>
+                <reference>docdir:///urn:uuid:a19973c7-178d-415b-b85f-25ddfcc6d39e/fragment?rev=d5615989bdd6552f1996795e84701b571f4667d31c0ae77f45d910f36b737693</reference>
                 <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
                 <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
                   <origin:relative>doc/examples/WorkingDir/4_Fig/Pikchr</origin:relative>
@@ -2695,10 +2695,10 @@ With a second line.</code>
               </annotation>
             </fragment>
           </subfragments>
-          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="fc5aef9b1d2022f6d2ac4b79499007f651eda1af00a3235768dbf95cdcfb0d39">
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="ca8d1f7e48b09752b1c2f4cb24d5882723e0c1c1cccad744ffe283d4a1b67269">
             <alias>@origin</alias>
             <name>urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5</name>
-            <reference>docdir:///urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5/fragment?rev=3bb575375dacecbe83aff701efbc009439df0a373ae92842175a101f04bbcac4</reference>
+            <reference>docdir:///urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5/fragment?rev=6671ed82a5e145a81fe90f129f20aec4bf9754746979cff631106fe0eaf49770</reference>
             <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
             <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
               <origin:relative>doc/examples/WorkingDir/4_Fig</origin:relative>
@@ -4280,10 +4280,20 @@ workingdir |=
           </annotation>
         </fragment>
       </subfragments>
-      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="8edee09a4e37f4ed1d6be76aad9c3aa6a42cf364f66d66e86db36acd17af4c20">
+      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="aa6945b717f3021ebb69d70a855f132a9b4119e27aa437a2e00515b07d15b632">
+        <alias>@origin</alias>
+        <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
+        <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=9e86d26fcdf4e8cf82ace5b805d66cb248d48fded069ad9ad711a928ec38843c</reference>
+        <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+        <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+          <origin:relative>doc/examples/WorkingDir/</origin:relative>
+          <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/WorkingDir/</origin:url>
+        </meta>
+      </annotation>
+      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="da299a7060303aef836da1fcfdc488d179c7c53c7b05b3e9ca1221c681a588b3">
         <alias>@annotation2</alias>
         <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
-        <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=ebf34ce8d37ecd27bfdc709e082c5f08760cbffd8157a26cbe64089f6df3901b</reference>
+        <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=9e86d26fcdf4e8cf82ace5b805d66cb248d48fded069ad9ad711a928ec38843c</reference>
         <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation">
           <p>Hello Annotation</p>
           <p>This is a fancy link <a data-dd-auto-label="true" href="docdir:///urn:uuid:dfed2f99-412f-4afd-b9d3-c8570850069e/fragment?rel=see"/>.</p>
@@ -4291,23 +4301,13 @@ workingdir |=
         <meta xmlns:foobar="http://docdir.esg-gmbh.de/annotation/foobar">
           <foobar:ans>42</foobar:ans>
         </meta>
-        <annotation rev="63b003e611742de851a759fbf64f5e716843d2939cc75b043d72be7ec0c8c4f4">
+        <annotation rev="29b35f502e0d0ceefed2351127fd074e24b9fe699db126909a7b15908dc1e3fe">
           <alias>@annotation2/@nested</alias>
           <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
-          <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/annotation?rev=8edee09a4e37f4ed1d6be76aad9c3aa6a42cf364f66d66e86db36acd17af4c20</reference>
+          <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/annotation?rev=da299a7060303aef836da1fcfdc488d179c7c53c7b05b3e9ca1221c681a588b3</reference>
           <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
           <meta/>
         </annotation>
-      </annotation>
-      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="fa66794bb5f284d69a25ba52ae74775cb6922f7b12254dd84197e59815bc359e">
-        <alias>@origin</alias>
-        <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
-        <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=ebf34ce8d37ecd27bfdc709e082c5f08760cbffd8157a26cbe64089f6df3901b</reference>
-        <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
-        <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
-          <origin:relative>doc/examples/WorkingDir/</origin:relative>
-          <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/WorkingDir/</origin:url>
-        </meta>
       </annotation>
     </fragment>
     <fragment rev="7703ceee5b3fd724d8edf88bae2baf34b4f7a33c4902b3172a32825e41c36bee">
@@ -4691,10 +4691,10 @@ workingdir |=
       </annotation>
     </fragment>
   </subfragments>
-  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="a114f6138d3a23e65b6b9628d0aa5d2a01483f9ca0d71d92162da069ae20ea7e">
+  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="ed2ea09212c74e6511c1e6575be42476e5fbcb71d8180a5e23df8716dc0320c1">
     <alias>@origin</alias>
     <name>urn:uuid:4d9e8d10-20c1-4725-89cc-1bd302f70696</name>
-    <reference>docdir:///urn:uuid:4d9e8d10-20c1-4725-89cc-1bd302f70696/fragment?rev=313415b52f58cbdaa78278bbd4da0312918238b21e50c22feb7a188b81bda9ad</reference>
+    <reference>docdir:///urn:uuid:4d9e8d10-20c1-4725-89cc-1bd302f70696/fragment?rev=41308795803c82392d5d2adb60c0fa5f34a6e49caf5d70a1dcaeba467a7bcfe7</reference>
     <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
     <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
       <origin:relative>doc/examples/collection/</origin:relative>
