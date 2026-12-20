@@ -7,7 +7,7 @@ publish = false
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-quick-xml = "0.17"
-yaml-rust = "0.4.3"
-clap = "2.33"
+quick-xml = "0.41"
+yaml-rust2 = "0.13"
+clap = "4"
 regex = "1.4"
