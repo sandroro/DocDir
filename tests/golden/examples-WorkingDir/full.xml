@@ -1702,16 +1702,6 @@ line 53 column 1 - Warning: &lt;pre&gt; isn't allowed in &lt;tr&gt; elements
               <subfragments rev="e13f0a1386c087da641805cbd4de4f9a404d2b63be3d52c998be956afee87dba">
                 <name>urn:uuid:4cefa96a-9814-42a2-832d-fc61531595c7</name>
               </subfragments>
-              <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="5467fa8af5ebe07ad47cc3d74a286749452eb0362afaafe2bacdde85ec467e06">
-                <alias>@origin</alias>
-                <name>urn:uuid:4cefa96a-9814-42a2-832d-fc61531595c7</name>
-                <reference>docdir:///urn:uuid:4cefa96a-9814-42a2-832d-fc61531595c7/fragment?rev=15ee0043ea4b5c2cb5faa81e14a1f051a4be6d5abeb51251ad1111c9a8dc307b</reference>
-                <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
-                <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
-                  <origin:relative>doc/examples/WorkingDir/4_Fig/1_Fig/Obj</origin:relative>
-                  <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/WorkingDir/4_Fig/1_Fig/Obj</origin:url>
-                </meta>
-              </annotation>
               <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="4260fc5d78239e068523bd59c42b5744054dbad70da4fc348d3948686401ac1c">
                 <alias>@error</alias>
                 <name>urn:uuid:4cefa96a-9814-42a2-832d-fc61531595c7</name>
@@ -1725,6 +1715,16 @@ With a second line.</code>
                 <meta xmlns:log="http://docdir.esg-gmbh.de/annotation/log">
                   <log:severity>err</log:severity>
                   <log:facility>user</log:facility>
+                </meta>
+              </annotation>
+              <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="5467fa8af5ebe07ad47cc3d74a286749452eb0362afaafe2bacdde85ec467e06">
+                <alias>@origin</alias>
+                <name>urn:uuid:4cefa96a-9814-42a2-832d-fc61531595c7</name>
+                <reference>docdir:///urn:uuid:4cefa96a-9814-42a2-832d-fc61531595c7/fragment?rev=15ee0043ea4b5c2cb5faa81e14a1f051a4be6d5abeb51251ad1111c9a8dc307b</reference>
+                <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+                <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+                  <origin:relative>doc/examples/WorkingDir/4_Fig/1_Fig/Obj</origin:relative>
+                  <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/WorkingDir/4_Fig/1_Fig/Obj</origin:url>
                 </meta>
               </annotation>
             </fragment>
