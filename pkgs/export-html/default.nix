@@ -12,7 +12,7 @@
 , saxonb
 , html-tidy
 , pipeline
-, nodePackages
+, typescript
 }:
 let
   libs = [
@@ -31,7 +31,7 @@ let
     FONTAWESOME = "${font-awesome_5}/share/fonts/opentype/Font Awesome 5 Free-Solid-900.otf";
 
     nativeBuildInputs = [
-      nodePackages.typescript # only needed for NVim LSP tsserver
+      typescript # only needed for NVim LSP tsserver
     ];
 
     buildInputs = [
