@@ -1,3 +1,5 @@
 #!/bin/sh -eux
 nix run ../..#yarn -- install
 rm -rf ./node_modules
+# update yarnOfflineCache hash in default.nix
+nix run ../..#prefetch-yarn-deps -- yarn.lock
