@@ -9,9 +9,11 @@
 }:
 let
   # store paths differ between builds, keep the name only
+  # git does not keep empty directories
   normalize = ''
     find . -type f -print0 \
     | xargs -0 -r sed -i -E 's,/nix/store/[a-z0-9]{32}-,/nix/store/HASH-,g'
+    find . -mindepth 1 -type d -empty -delete
   '';
 in
 rec {
