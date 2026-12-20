@@ -7,3 +7,5 @@ The workflow `update-golden` runs `nix run .#update-golden` and commits the chan
 It is started manually for a branch or by adding the label `update-golden` to a pull request.
 It refuses to run on the default branch.
 Afterwards it starts `ci` for the new commit.
+
+The workflow `security` is described in the next chapter.

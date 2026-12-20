@@ -82,6 +82,7 @@ To build the full documentation use: `nix build .#docdir.doc.DDColl.pdf`.
 All tests run with `nix flake check`.
 Golden tests compare the output of the examples and importers with the files in `tests/golden`,
 intended changes are recorded with `nix run .#update-golden`.
+Security checks cover the GitHub workflows, credentials in the sources and known vulnerabilities of dependencies.
 Details are described in `doc/DD`, chapter Tests.
 
 ## License
