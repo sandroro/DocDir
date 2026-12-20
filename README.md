@@ -70,6 +70,16 @@ WorkingDir can natively be filled with a **wide range of content types**:
     - PNG
     - JPEG
 
+## Build from a configuration
+
+Documents, templates and schemas of a document repository are described in a `docdir.toml`:
+
+```
+nix run github:sandroro/DocDir -- build --config docdir.toml --out dist
+```
+
+Details are described in `doc/DD`, chapter Configuration.
+
 ## Documentation
 
 DocDir's documentation is self-contained.

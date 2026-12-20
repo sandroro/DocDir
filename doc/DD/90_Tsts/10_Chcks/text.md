@@ -8,5 +8,8 @@ Additional checks:
 * `lib` runs the unit tests of the DocDir Nix library in `lib/tests.nix`.
 * `store-add-item` ensures that the sh and the rust implementation of `docdir--store-add-item` create the same store.
 * `csf2x` and `json2ics` run the converters with their test data.
+* `config` builds the documents of `tests/fixtures/config/docdir.toml` and checks the template, the collection and the outputs.
+  It also checks that invalid configurations are refused.
+* `cli` builds the command line `docdir`, which runs `shellcheck`.
 
 The tests of `nix-prefetch-urls` and `gather-doors` need network access or a DOORS installation and are not part of `checks`.
