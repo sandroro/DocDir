@@ -4,7 +4,7 @@
 , coreutils
 , makeWrapper
 , lib
-, utillinux
+, util-linux
 , writeText
 , shellcheck
 , jing
@@ -14,7 +14,7 @@ let
 
   scripts = [
     { name = "docdir-c14n"; libs = [ ]; }
-    { name = "docdir-gen-name"; libs = [ utillinux ]; }
+    { name = "docdir-gen-name"; libs = [ util-linux ]; }
     { name = "docdir-include"; libs = [ ]; }
     { name = "docdir-name"; libs = [ ]; }
   ];

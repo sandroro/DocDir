@@ -71,8 +71,9 @@ identifierRegister = true
 xslt = []
 ```
 
-- `lib.fromConfig` creates the `pipeline.env` from it, collections included.
-- `docdir build --config docdir.toml --out dist/` runs the build and copies the results with readable names.
+- `docdir.fromConfig` creates the `pipeline.env` from it, collections included (in the overlay, not in `lib`, because it needs the pipeline).
+  Several documents are described with `[documents.<name>]`, the top level holds defaults for all documents.
+- `docdir build --config docdir.toml --out dist/` runs the build and copies the results to `dist/<document>/<output>/`.
 - Tests: parsing of the configuration and an end-to-end build of an example with a custom template.
 
 ## C2 - Cache for downloaded data

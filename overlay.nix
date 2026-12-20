@@ -32,6 +32,7 @@ let
       doors
       external-objects
       export-simple
+      fromConfig
       jira
       json2rnc
       pipeline

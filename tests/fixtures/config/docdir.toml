@@ -1,0 +1,17 @@
+# Configuration of the fromConfig test, see tests/default.nix
+schemas = ["schemas/review.meta.item.rnc"]
+
+[pdf]
+tex = ["templates/labels.tex"]
+
+[documents.Spec]
+src = "docs/Spec"
+outputs = ["pdf", "html"]
+
+[documents.Spec.pdf]
+identifierRegister = true
+
+[documents.Index]
+src = "docs/Index"
+outputs = ["html"]
+deps = ["Spec"]
