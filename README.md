@@ -78,6 +78,7 @@ Documents, templates and schemas of a document repository are described in a `do
 nix run github:sandroro/DocDir -- build --config docdir.toml --out dist
 ```
 
+Data of Jira and DOORS is read from a cache directory, filled with `docdir gather` or provided otherwise.
 Details are described in `doc/DD`, chapter Configuration.
 
 ## Documentation
