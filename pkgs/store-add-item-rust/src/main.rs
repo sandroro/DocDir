@@ -5,7 +5,7 @@ use sha2::Digest;
 
 fn hash(path: &str) -> Result<String, std::io::Error> {
     let file = std::fs::File::open(path)?;
-    let mmap = unsafe { memmap::Mmap::map(&file)? };
+    let mmap = unsafe { memmap2::Mmap::map(&file)? };
     Ok(hex::encode(sha2::Sha256::digest(&mmap[..])))
 }
 
