@@ -40,13 +40,9 @@ jobs:
       - name: Checks
         run: nix flake check --print-build-logs --keep-going
 
-      # docdir build as in a document repository
+      # docdir build and docdir gather as in a document repository
       - name: docdir build
-        run: |
-          nix run .#docdir -- build --config tests/fixtures/config/docdir.toml --out dist -- --print-build-logs
-          test -f dist/Spec/pdf/Spec.pdf
-          test -f dist/Spec/html/Spec.html
-          test -f dist/Index/html/Spec.html
+        run: tests/cli-test.sh
 
       # PDFs of the examples for visual review
       - name: Build example PDFs

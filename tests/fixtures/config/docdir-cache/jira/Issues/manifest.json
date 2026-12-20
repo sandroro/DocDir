@@ -1,0 +1,9 @@
+{
+  "source": "jira",
+  "name": "Issues",
+  "url": "https://jira.example.com",
+  "jql": "project in (DEMO, TOOL)",
+  "gatheredAt": "2026-12-20T00:00:00Z",
+  "docdirVersion": "fixture",
+  "contentHash": "sha256:fixture"
+}

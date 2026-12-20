@@ -91,25 +91,26 @@ mode = "offline"     # offline | refresh-missing | refresh
 name = "MYPROJ"
 url = "https://jira.example/jira"
 jql = "project = MYPROJ"
-mount = "30_Issues"
 
 [[doors]]
 name = "SRS"
-mount = "40_Reqs"
 
-[external-objects]
-enabled = true
+[documents.MyReqSpec]
+src = "doc/MyReqSpec"
+deps = ["MYPROJ", "SRS"]
 ```
+
+- Each source is a document of the configuration, other documents contain it with `deps` (collection) and reference its items.
+  The imported working directories are documents on their own (name, type, build rules), mounting them as a chapter of another document does not fit.
 
 - `offline` (default) only reads the cache.
   The build is reproducible and works without network access.
   A missing entry fails with a clear message.
-- `docdir gather jira|external-objects` fills the cache.
+- `docdir gather jira` fills the cache.
   Credentials are passed by environment or secret file (`NETRC`) and never end up in the cache or the log.
 - DOORS is only imported, not gathered:
   gathering requires wine, the DOORS client, a license and an X server.
   The data is provided by the existing NixOS service or a DOORS export.
-- External objects are added to the Nix store from the cache (`nix-store --add-fixed`), so `requireFile` works without a substituter.
 
 All ways to provide the cache are supported and documented:
 
@@ -119,6 +120,20 @@ All ways to provide the cache are supported and documented:
 - any mounted directory
 
 Tests: `gather-jira` against a local mock server, parsing of the cache configuration, missing cache, document with Jira and DOORS content built from the cache.
+
+## C2b - External objects
+
+External objects need two steps: the export `ext-links` of a document lists the referenced URLs, `docdir gather external-objects` downloads them into the cache.
+
+```toml
+[external-objects]
+enabled = true
+```
+
+- The catalog of each document (`import-external-objects`) is added to its store.
+- The downloaded files are added to the Nix store from the cache with `builtins.path` and their `sha256`.
+  This is the same store path as `requireFile`, so the build works without a substituter and without `nix-store --add-fixed`.
+- Tests: a document referencing an external object, built from the cache.
 
 ## D - Docker image, GitHub Action, Bamboo
 

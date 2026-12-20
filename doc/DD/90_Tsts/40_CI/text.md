@@ -1,7 +1,7 @@
 # GitHub Workflows
 
 The workflow `ci` runs `nix flake check` for each pull request and each push to `main`.
-Afterwards it runs `docdir build` with `tests/fixtures/config/docdir.toml` as in a document repository.
+Afterwards `tests/cli-test.sh` runs `docdir build` and `docdir gather` with `tests/fixtures/config/docdir.toml` and a local Jira as in a document repository.
 The PDFs of the examples are uploaded as artifact `example-pdfs` for visual review.
 
 The workflow `update-golden` runs `nix run .#update-golden` and commits the changed golden files to the branch.

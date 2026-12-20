@@ -1,0 +1,40 @@
+{
+  "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+  "id": "10001",
+  "self": "https://jira.example.com/rest/api/2/issue/10001",
+  "key": "DEMO-1",
+  "fields": {
+    "summary": "Start-up time <= 5 s & no data loss",
+    "issuetype": { "name": "Story" },
+    "status": { "name": "In Progress" },
+    "priority": { "name": "Major" },
+    "components": [ { "name": "Core" }, { "name": "UI" } ],
+    "fixVersions": [ { "name": "1.0" } ],
+    "project": { "id": "10000", "key": "DEMO", "name": "Demo Project" },
+    "reporter": { "name": "jdoe", "displayName": "Jane Doe" },
+    "created": "2023-03-01T09:15:00.000+0100",
+    "updated": "2023-03-05T16:40:00.000+0100",
+    "description": "The system shall start within *5 seconds*.\n\n* measured on the reference hardware\n* without network access\n\n{code}\nstart --cold\n{code}",
+    "comment": {
+      "total": 2,
+      "maxResults": 2,
+      "startAt": 0,
+      "comments": [
+        {
+          "id": "20002",
+          "author": { "name": "mmuster", "displayName": "Max Mustermann" },
+          "body": "Measured: _4.2 s_ on build 17.",
+          "created": "2023-03-05T16:40:00.000+0100",
+          "updated": "2023-03-05T16:40:00.000+0100"
+        },
+        {
+          "id": "20001",
+          "author": { "name": "jdoe", "displayName": "Jane Doe" },
+          "body": "Which hardware is the reference?",
+          "created": "2023-03-02T10:00:00.000+0100",
+          "updated": "2023-03-02T10:05:00.000+0100"
+        }
+      ]
+    }
+  }
+}

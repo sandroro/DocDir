@@ -8,8 +8,10 @@ Additional checks:
 * `lib` runs the unit tests of the DocDir Nix library in `lib/tests.nix`.
 * `store-add-item` ensures that the sh and the rust implementation of `docdir--store-add-item` create the same store.
 * `csf2x` and `json2ics` run the converters with their test data.
-* `config` builds the documents of `tests/fixtures/config/docdir.toml` and checks the template, the collection and the outputs.
+* `config` builds the documents of `tests/fixtures/config/docdir.toml` and checks the template, the collection with a Jira and a DOORS source and the outputs.
   It also checks that invalid configurations are refused.
 * `cli` builds the command line `docdir`, which runs `shellcheck`.
+* `gather-jira` downloads the issues of `tests/fixtures/jira` from a local Jira (`tests/jira-mock.py`) into a cache entry.
+  It checks paging, the manifest, that the credentials are neither in the cache nor in the log and that a failed download keeps the entry.
 
 The tests of `nix-prefetch-urls` and `gather-doors` need network access or a DOORS installation and are not part of `checks`.
