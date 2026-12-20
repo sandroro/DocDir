@@ -42,24 +42,21 @@ fn create(
         }
         yaml::Yaml::Hash(h) => {
             for (k, v) in h {
-                let key = k.as_str().ok_or_else(|| {
-                    quick_xml::Error::Io(io::Error::new(io::ErrorKind::Other, "wrong YAML key"))
-                })?;
+                let key = k
+                    .as_str()
+                    .ok_or_else(|| quick_xml::Error::Io(io::Error::other("wrong YAML key")))?;
                 if key.starts_with('@') {
                     let value = v.as_str().ok_or_else(|| {
-                        quick_xml::Error::Io(io::Error::new(
-                            io::ErrorKind::Other,
-                            "wrong YAML value",
-                        ))
+                        quick_xml::Error::Io(io::Error::other("wrong YAML value"))
                     })?;
                     start_tag.push_attribute((key.get(1..).unwrap(), value));
                 }
             }
             w.write_event(Event::Start(start_tag))?;
             for (k, v) in h {
-                let key = k.as_str().ok_or_else(|| {
-                    quick_xml::Error::Io(io::Error::new(io::ErrorKind::Other, "wrong YAML key"))
-                })?;
+                let key = k
+                    .as_str()
+                    .ok_or_else(|| quick_xml::Error::Io(io::Error::other("wrong YAML key")))?;
                 if !key.starts_with('@') {
                     let name = &Vec::from(key);
                     create(
@@ -72,12 +69,7 @@ fn create(
             }
             w.write_event(Event::End(end_tag))?;
         }
-        _ => {
-            return Err(quick_xml::Error::Io(io::Error::new(
-                io::ErrorKind::Other,
-                "wrong YAML type",
-            )))
-        }
+        _ => return Err(quick_xml::Error::Io(io::Error::other("wrong YAML type"))),
     };
     Ok(())
 }
