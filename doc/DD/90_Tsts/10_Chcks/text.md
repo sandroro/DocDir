@@ -11,7 +11,7 @@ Additional checks:
 * `config` builds the documents of `tests/fixtures/config/docdir.toml` and checks the template, the collection with a Jira and a DOORS source, the external object from the cache and the outputs.
   It also checks that invalid configurations are refused.
 * `cli` builds the command line `docdir`, which runs `shellcheck`.
-* `image-size` fails if the tools of the Docker image exceed 2.5 GiB.
+* `image-size` fails if the tools of the Docker image exceed 1.75 GiB.
 * `gather-jira` downloads the issues of `tests/fixtures/jira` from a local Jira (`tests/jira-mock.py`) into a cache entry.
   It checks paging, the manifest, that the credentials are neither in the cache nor in the log and that a failed download keeps the entry.
 

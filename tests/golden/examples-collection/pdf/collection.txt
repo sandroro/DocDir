@@ -1021,29 +1021,29 @@ S5.0-1.1
                                                                 alias
 
 
-                                                                        has-a
+                                                                      has-a
 
 
-                                                                                Annotations
-                                                      Content                   author
-                                                                                date
+                                                                              Annotations
+                                                      Content                 author
+                                                                              date
 
 
                                                           one-of
 
 
-                             Item
-              meta
-              type : Requirement, Information
+                              Item
+               meta
+               type : Requirement, Information
                                                                 Figure
-              priority : Mandatory, Nice-To-Have
-              content : styled text (xhtml subset)
-              links : to Fragment (URN)
+               priority : Mandatory, Nice-To-Have
+               content : styled text (xhtml subset)
+               links : to Fragment (URN)
 
 
 
 
-                                                                                         Page   35 of 56
+                                                                                       Page   35 of 56
        For internal use only
 
 
@@ -1056,41 +1056,42 @@ F1-1
 
 
                                 Page   36 of 56
-                                                               For internal use only
+                                                         For internal use only
 
 
 
 
-                                                                  Figure 2:   Wide Img
-F2-1                                       25.0
-                                           20.0
-                                           15.0
-                                           10.0
-                                            5.0
-                                            0.0
-                                            -5.0
-        Operational Low Temperature (°C)
-                                           -10.0
-                                           -15.0
-                                           -20.0
-                                           -25.0
-                                           -30.0
-                                           -35.0
-                                           -40.0
-        Proﬁle Runs
-                                                 TP_B                                    TP_FULL
+                                                            Figure 2:   Wide Img
+F2-1
+                                     25.0
+                                     20.0
+                                     15.0
+                                     10.0
+                                      5.0
+                                      0.0
+                                      -5.0
+       Operational Low Temperature (°C)
+                                     -10.0
+                                     -15.0
+                                     -20.0
+                                     -25.0
+                                     -30.0
+                                     -35.0
+                                     -40.0
+       Profile Runs
+                                           TP_B                                    TP_FULL
 
-        FAN operation
-                                           OFF       OFF
+       FAN operation
+                                     OFF       OFF
 
-                                                 0         8                        15     20      25   31
+                                           0         8                        15     20      25   31
          Time
        in hours
 
 
 
 
-                                                                                                             Page   37 of 56
+                                                                                                       Page   37 of 56
                                       For internal use only
 
 
@@ -1147,14 +1148,14 @@ S7.0-2
                Markdown                               HTML+SVG
                                   Formatter
                 Source                                 Output
-                                 (markdown.c)
+                                (markdown.c)
 
 
 
 
                                     Pikchr
                                   Formatter
-                                   (pikchr.c)
+                                  (pikchr.c)
 
 
 

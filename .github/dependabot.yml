@@ -4,6 +4,7 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    target-branch: develop
     schedule:
       interval: weekly
     # new releases wait a week, compromised ones are usually withdrawn by then
@@ -23,6 +24,7 @@ updates:
       - /pkgs/tree2dir
       - /pkgs/yaml2json
       - /pkgs/yaml2xml
+    target-branch: develop
     schedule:
       interval: monthly
     cooldown:

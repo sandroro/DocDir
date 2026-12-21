@@ -4,7 +4,7 @@
 , makeWrapper
 , lib
 , texlive-context
-, inkscape
+, librsvg
 , saxonb
 , getopt
 , dejavu_fonts
@@ -16,7 +16,7 @@
 let
   libs = [
     getopt
-    inkscape # https://wiki.contextgarden.net/SVG#ConTeXt_and_Inkscape
+    librsvg # SVG figures, see preamble.tex
     texlive-context
     saxonb
   ];
