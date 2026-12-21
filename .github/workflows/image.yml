@@ -43,12 +43,14 @@ jobs:
         run: tests/image-test.sh docdir:latest
 
       # main: main, sha-<commit>; vX.Y.Z: vX.Y.Z, vX, sha-<commit>
+      # skopeo compresses the layers, docker push would upload the uncompressed layers of docker load
       - name: Push image
         env:
           TOKEN: ${{ github.token }}
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
         run: |
+          skopeo=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#skopeo)/bin/skopeo
           repository=ghcr.io/${GITHUB_REPOSITORY,,}
           tags=("sha-$GITHUB_SHA")
           if [ "$REF_TYPE" = tag ]; then
@@ -56,9 +58,10 @@ jobs:
           else
             tags+=("${REF_NAME//\//-}")
           fi
-          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          for tag in "${tags[@]}"; do
-            docker tag docdir:latest "$repository:$tag"
-            docker push "$repository:$tag"
+          echo "$TOKEN" | "$skopeo" login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          # no signatures to verify, the source is the image built and tested above
+          "$skopeo" --insecure-policy copy --dest-compress-format gzip docker-daemon:docdir:latest "docker://$repository:${tags[0]}"
+          for tag in "${tags[@]:1}"; do
+            "$skopeo" --insecure-policy copy "docker://$repository:${tags[0]}" "docker://$repository:$tag"
           done
-          docker logout ghcr.io
+          "$skopeo" logout ghcr.io
