@@ -34,8 +34,9 @@ jobs:
       PR_NUMBER: ${{ github.event.pull_request.number }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Refuse default branch
-        if: env.BRANCH == env.DEFAULT_BRANCH
+      # main and develop change by pull requests only
+      - name: Refuse main and develop
+        if: env.BRANCH == 'main' || env.BRANCH == 'develop' || env.BRANCH == env.DEFAULT_BRANCH
         run: |
           echo "update golden files in a pull request, not on ${BRANCH}"
           exit 1

@@ -2,6 +2,27 @@
 
 \enableregime[utf]
 
+% SVG figures are converted with rsvg-convert instead of inkscape, see grph-con.lua of ConTeXt
+\startluacode
+  local runner = sandbox.registerrunner {
+    name     = "svg to pdf with rsvg-convert",
+    program  = "rsvg-convert",
+    template = [[--format=pdf --output=%newname% %oldname%]],
+    checkers = {
+      oldname = "readable",
+      newname = "writable",
+    },
+  }
+  local svgconverter = figures.converters.svg
+  function svgconverter.pdf(oldname, newname)
+    runner {
+      oldname = dir.expandname(oldname),
+      newname = dir.expandname(newname),
+    }
+  end
+  svgconverter.default = svgconverter.pdf
+\stopluacode
+
 \definepapersize[main][A4]
 \definepapersize[extra][A3,landscape]
 
