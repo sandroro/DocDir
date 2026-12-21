@@ -28,3 +28,13 @@ $(nix build --print-out-paths .#docker-image) | docker load
 All documents of `tests/fixtures/config` are built with all outputs while building the image.
 The inputs of their stages are part of the image and registered in its Nix database, other documents are built with the same tools.
 The image uses its own `nix.conf`: no sandbox, no build users and no substituters.
+
+The image is about 1 GB compressed, the tools of the build about 2.3 GiB.
+The check `image-size` keeps the tools below 2.5 GiB, `nix path-info -rSh $(nix build --print-out-paths .#docker-image.buildInputs)` shows their size.
+To keep the image small:
+
+* plantuml, ditaa and jing-trang share one Java runtime (`docdir.jre`), made with `jlink` from the needed modules only.
+  saxonb stays on Java 8, the regular expressions of newer Java versions change the implicit links.
+* ConTeXt is installed without documentation.
+
+The largest remaining parts are pandoc, inkscape with its Python environment and the Java runtimes.
