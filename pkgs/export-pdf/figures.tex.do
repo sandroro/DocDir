@@ -5,7 +5,7 @@ for img in "$ARTWORK"/*.svg; do
   BASE=$(basename "$img")
   NAME=${BASE%%.*}
   PDF="$TMP/$NAME.pdf"
-  inkscape "$img" --export-dpi=600 --export-filename="$PDF"
+  rsvg-convert --format=pdf --output="$PDF" "$img"
   echo -n "local $NAME = mime.unb64(\""
   base64 -w0 "$PDF"
   echo "\")"
