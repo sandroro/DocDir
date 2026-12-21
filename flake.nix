@@ -32,7 +32,7 @@
         tests;
 
       packages = nixpkgs.lib.genAttrs systems (system: rec {
-        docdir = (pkgsFor system).callPackage ./pkgs/cli { inherit ((pkgsFor system).docdir) gather-jira; } { flake = self; };
+        docdir = (pkgsFor system).callPackage ./pkgs/cli { inherit ((pkgsFor system).docdir) gather-jira nix-prefetch-urls; } { flake = self; };
         default = docdir;
       });
 
