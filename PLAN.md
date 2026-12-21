@@ -130,7 +130,8 @@ External objects need two steps: the export `ext-links` of a document lists the 
 enabled = true
 ```
 
-- The catalog of each document (`import-external-objects`) is added to its store.
+- The catalog of each document (`import-external-objects`) is contained like a document of `deps`, the references need their destination in the document.
+  Objects of the catalog of a dependency are not added again.
 - The downloaded files are added to the Nix store from the cache with `builtins.path` and their `sha256`.
   This is the same store path as `requireFile`, so the build works without a substituter and without `nix-store --add-fixed`.
 - Tests: a document referencing an external object, built from the cache.

@@ -41,7 +41,7 @@ The settings of a document replace the settings of the top level.
 * `[html]`, `[html-one]`: `xslt`.
 * `[prep2]`, `[prep3]`, `[prep4]`: `xslt`.
 
-Data of Jira and DOORS is configured with `[cache]`, `[[jira]]` and `[[doors]]`, see the next chapter.
+Data of Jira and DOORS and external objects are configured with `[cache]`, `[[jira]]`, `[[doors]]` and `[external-objects]`, see the next chapter.
 
 Unknown keys, missing files and unknown outputs stop the build with a message naming the key.
 
