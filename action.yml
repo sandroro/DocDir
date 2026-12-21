@@ -1,0 +1,55 @@
+# docdir in the Docker image ghcr.io/sandroro/docdir, see doc/DD, chapter CI Systems
+name: DocDir
+description: Builds the documents of a docdir.toml in the Docker image of DocDir
+author: DocDir
+branding:
+  icon: book
+  color: blue
+
+inputs:
+  command:
+    description: build or gather
+    default: build
+  config:
+    description: configuration, relative to working-directory
+    default: docdir.toml
+  out:
+    description: output directory of build, relative to working-directory
+    default: dist
+  cache-mode:
+    description: offline, refresh-missing or refresh, default cache.mode of the configuration
+    default: ""
+  args:
+    description: further arguments of the command, separated by whitespace, e.g. "jira Issues" for gather
+    default: ""
+  working-directory:
+    description: directory of the workspace in which docdir runs
+    default: .
+  netrc:
+    description: netrc file with the credentials for Jira and the external objects, e.g. from a secret
+    default: ""
+  image:
+    description: Docker image, default the image published for the ref of the action
+    default: ""
+
+outputs:
+  out:
+    description: output directory of build, relative to the workspace
+    value: ${{ steps.docdir.outputs.out }}
+
+runs:
+  using: composite
+  steps:
+    - id: docdir
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_CACHE_MODE: ${{ inputs.cache-mode }}
+        INPUT_ARGS: ${{ inputs.args }}
+        INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        INPUT_NETRC: ${{ inputs.netrc }}
+        INPUT_IMAGE: ${{ inputs.image }}
+      run: '"$ACTION_PATH/action/run.sh"'
