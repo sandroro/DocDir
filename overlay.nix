@@ -41,7 +41,11 @@ let
       user
       wrapDirFrom;
 
-    compile-workdir = callPackage ./pkgs/compile-workdir { store-add-item = docdir.store-add-item-rust; };
+    compile-workdir = callPackage ./pkgs/compile-workdir {
+      store-add-item = docdir.store-add-item-rust;
+      ditaa = final.ditaa.override { inherit (docdir) jre; };
+      jing = final.jing-trang.override { jre_headless = docdir.jre; };
+    };
     core = callPackage ./pkgs/core { };
     docdir-hash = callPackage ./pkgs/docdir-hash { };
     export-html = callPackage ./pkgs/export-html { };
@@ -85,6 +89,11 @@ let
     yaml2xml = callPackage ./pkgs/yaml2xml { };
 
     # 3rd party
+    # one small Java runtime for plantuml, ditaa and jing-trang, instead of two JDKs
+    # saxonb stays on Java 8, regular expressions of Java 21 change the implicit links
+    jre = final.jre_minimal.override {
+      modules = [ "java.base" "java.desktop" "java.logging" "java.management" "java.naming" "java.prefs" "java.scripting" "java.sql" "java.xml" "jdk.unsupported" "jdk.xml.dom" ];
+    };
     html-tidy = callPackage ./pkgs/third-party/html-tidy { inherit (final) html-tidy; };
     ldif2json = callPackage ./pkgs/third-party/ldif2json { };
     redo-apenwarr = final.redo-apenwarr.overrideAttrs (old: {
