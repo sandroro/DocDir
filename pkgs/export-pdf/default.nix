@@ -4,7 +4,7 @@
 , makeWrapper
 , lib
 , texlive-context
-, inkscape
+, librsvg
 , saxonb
 , getopt
 , dejavu_fonts
@@ -16,7 +16,7 @@
 let
   libs = [
     getopt
-    inkscape # https://wiki.contextgarden.net/SVG#ConTeXt_and_Inkscape
+    librsvg # SVG figures, see preamble.tex
     texlive-context
     saxonb
   ];
@@ -66,6 +66,8 @@ let
           runHook preBuild
           cp ${pipeline.includeXslt xsltInputs} project.xslt
           cp ${includeTex texInputs} custom.tex
+          # fontconfig writes its cache to HOME, outside of the build directory without sandbox
+          export HOME=$TMPDIR
           docdir-export-pdf ./. "${buildId}" "${toString deploy}" "${toString withIdentifierRegister}"
           runHook postBuild
         '';

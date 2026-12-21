@@ -11,12 +11,13 @@ The workflows follow these rules, `zizmor` reports violations:
 * The workflow token has no permissions by default, each job requests the permissions it needs, with a comment why.
 * `actions/checkout` does not store the token in `.git/config`.
 * Values of events are passed to scripts as environment variables, not as `${{ }}` expressions.
+* Workflows which publish do not restore caches, the workflow `image` builds without the Nix cache.
 
 The workflow `security` searches the lock files of the Rust and Node packages (`Cargo.lock`, `yarn.lock`) for known vulnerabilities with `osv-scanner`.
 It needs network access and is not part of `checks`.
-It runs for each pull request, each push to `main` and weekly.
+It runs for each pull request, each push to `main` and `develop` and weekly.
 Accepted findings are listed with a reason in `osv-scanner.toml`.
 
-Dependabot proposes updates of the actions weekly and of the Rust dependencies monthly, see `.github/dependabot.yml`.
+Dependabot proposes updates of the actions weekly and of the Rust dependencies monthly as pull requests to `develop`, see `.github/dependabot.yml`.
 New releases wait 7 days before they are proposed.
 Updates of nixpkgs and of the Node packages need new hashes and golden files and are done by hand.
