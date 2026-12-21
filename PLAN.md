@@ -162,3 +162,5 @@ It can replace the image later without changing the interface.
 - ConTeXt LMTX
 - Saxon-HE 12 instead of Saxon-B 8.8
 - image without Nix
+- GitHub Marketplace: a repository `docdir-action` with `action.yml` only, which calls `sandroro/DocDir@vX`.
+  The Marketplace refuses repositories with workflows, the logic, tests and the coupling to the image stay in DocDir.
