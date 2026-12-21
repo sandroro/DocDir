@@ -139,6 +139,8 @@ enabled = true
 ## D - Docker image, GitHub Action, Bamboo
 
 Split into D1 (image, test, publishing) and D2 (composite action `uses: sandroro/DocDir@v1` running the image, selected by `github.action_ref`, a reusable workflow on top, both used by the own CI, documentation for GitHub Actions and Bamboo).
+D2 provides no reusable workflow, it cannot determine its own ref and therefore not the matching image.
+The action derives the ref from `github.action_path`, `github.action_ref` is not reliable in composite actions.
 D1 builds the image with `dockerTools.streamLayeredImage` instead of a `Dockerfile`, the warm-up build is the inputs of all stages of `tests/fixtures/config`.
 
 - `Dockerfile` based on `nixos/nix`:
@@ -160,3 +162,5 @@ It can replace the image later without changing the interface.
 - ConTeXt LMTX
 - Saxon-HE 12 instead of Saxon-B 8.8
 - image without Nix
+- GitHub Marketplace: a repository `docdir-action` with `action.yml` only, which calls `sandroro/DocDir@vX`.
+  The Marketplace refuses repositories with workflows, the logic, tests and the coupling to the image stay in DocDir.

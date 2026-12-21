@@ -87,6 +87,14 @@ The Docker image contains all tools, a build needs no network access:
 docker run --rm --network none -v "$PWD:/work" ghcr.io/sandroro/docdir:main build --out dist
 ```
 
+In GitHub Actions the action runs the image:
+
+```yaml
+- uses: sandroro/DocDir@v1
+  with:
+    config: docdir.toml
+```
+
 ## Documentation
 
 DocDir's documentation is self-contained.

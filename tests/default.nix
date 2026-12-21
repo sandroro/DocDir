@@ -228,13 +228,24 @@ in
       touch "$out"
     '';
 
+    # the action of action.yml, see doc/DD, chapter CI Systems
+    action = runCommandLocal "docdir-action-test" { nativeBuildInputs = [ pkgs.shellcheck ]; } ''
+      cp -r ${../action} action
+      chmod -R u+w action
+      patchShebangs action
+      shellcheck action/*.sh ${./action-test.sh}
+      bash ${./action-test.sh} action
+      touch "$out"
+    '';
+
     # GitHub workflows and Dependabot: syntax (actionlint) and security (zizmor)
     workflows = runCommandLocal "docdir-workflows-test"
       { nativeBuildInputs = with pkgs; [ actionlint shellcheck zizmor ]; } ''
       cp -r ${../.github} .github
+      cp ${../action.yml} action.yml
       chmod -R u+w .github
       actionlint .github/workflows/*.yml
-      HOME="$TMPDIR" zizmor --offline --persona=pedantic --no-progress .github
+      HOME="$TMPDIR" zizmor --offline --persona=pedantic --no-progress .github action.yml
       touch "$out"
     '';
 

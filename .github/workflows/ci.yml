@@ -94,3 +94,24 @@ jobs:
       # docdir build without network in a working directory of the runner user
       - name: Test image
         run: tests/image-test.sh docdir:latest
+
+      # the action of action.yml with the image of this commit, as in a document repository
+      - name: docdir action
+        id: docdir
+        uses: ./ # zizmor: ignore[self-repository] the action of this commit
+        with:
+          image: docdir:latest
+          working-directory: tests/fixtures/config
+          out: dist
+          netrc: machine jira.example.com login reader password unused
+
+      - name: Test action
+        env:
+          OUT: ${{ steps.docdir.outputs.out }}
+        run: |
+          test "$OUT" = tests/fixtures/config/dist
+          test -f "$OUT/Spec/pdf/Spec.pdf"
+          test -f "$OUT/Index/html/Index.html"
+          # the outputs belong to the runner user, the netrc file is removed
+          test -z "$(find "$OUT" ! -user "$(id -u)")"
+          test -z "$(find "$RUNNER_TEMP" -name 'docdir-netrc.*')"
