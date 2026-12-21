@@ -9,7 +9,9 @@
 , requireFile
 }:
 {
-  import-external-objects = { src, filterDname, urn }:
+  # entries: replace the entries of src/<filterDname>.json
+  # objects: files by sha256, e.g. from a cache, otherwise they must be in the store already
+  import-external-objects = { src, filterDname, urn, entries ? null, objects ? { } }:
     let
       dump = n: o: builtins.toFile n (builtins.toJSON o);
 
@@ -17,13 +19,16 @@
         let
           jsonFile = src + "/${filterDname}.json";
         in
-        lib.optionals (builtins.pathExists jsonFile) (lib.importJSON jsonFile);
+        if entries != null then entries
+        else lib.optionals (builtins.pathExists jsonFile) (lib.importJSON jsonFile);
 
       gather = n: o: runCommandLocal n
         rec {
           name = "noname";
-          src = requireFile {
+          src = objects.${o.sha256} or (requireFile {
             name = "noname";
+            # the license of an external object is not known, requireFile marks it as unfree
+            meta.license = lib.licenses.unknown;
             inherit (o) url sha256;
             message = ''
               It is unlikly that your nix daemon can download a prefechted
@@ -31,7 +36,7 @@
               download manually:
               $ nix-prefetch-url --type sha256 --name ${name} "${o.url}"
             '';
-          };
+          });
           nativeBuildInputs = [ jq gather-object-meta ];
         }
         ''

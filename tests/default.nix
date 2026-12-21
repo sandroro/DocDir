@@ -104,6 +104,10 @@ let
     missing-cache-entry = configBase // { cache.dir = "missing-cache"; };
     source-and-document = configBase // { jira = [ (jira // { name = "Spec"; }) ]; };
     source-twice = configBase // { doors = [ (doors // { name = "Issues"; }) ]; };
+    unknown-external-objects-key = configBase // { external-objects.foo = 1; };
+    external-objects-enabled-no-bool = configBase // { external-objects.enabled = "yes"; };
+    # Spec.json without objects/
+    missing-external-object = configBase // { external-objects = { enabled = true; dir = "missing-objects"; }; };
   };
   configFailures =
     lib.mapAttrsToList (n: _: "accepted ${n}")
@@ -121,7 +125,9 @@ let
     ++ lib.optional (map (s: s.name) configured.gatherPlan != [ "Issues" ])
       "gatherPlan contains other sources than [[jira]]"
     ++ lib.optional (!lib.hasSuffix "/tests/fixtures/config/docdir-cache/jira/Issues" (builtins.head configured.gatherPlan).dir)
-      "cache entry of Issues";
+      "cache entry of Issues"
+    ++ lib.optional (!lib.hasSuffix "/tests/fixtures/config/docdir-cache/external-objects" configured.externalObjects.dir)
+      "external objects default to the cache";
 in
 {
   checks = {
@@ -148,6 +154,13 @@ in
         test -f Index/html/Spec.html
         grep -q DEMO-1 Index/html/Reqs.html
         test ! -e Index/pdf
+        # the logo of docs/Spec/2_Logo from the cache, in the catalog of Spec
+        cmp Spec/html/objects/*.svg ${./fixtures/external-objects/logo.svg}
+        grep -q 'href="Spec-external-objects.html#urn:hash:sha256:13589893' Spec/html/Spec.html
+        pdftotext Spec/pdf/Spec.pdf - | grep -q 'External Objects for'
+        # Index uses the catalog of Spec, it has no own catalog for the same objects
+        test -f Index/html/Spec-external-objects.html
+        test ! -e Index/html/Index-external-objects.html
         # sources build no output by default
         test ! -e Issues
         test ! -e Reqs

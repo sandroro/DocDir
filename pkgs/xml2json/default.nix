@@ -4,5 +4,8 @@
   version = "0.0.1";
   src = ./.;
 
-  propagatedBuildInputs = with python3.pkgs; [ xmltodict ];
+  pyproject = true;
+  build-system = with python3.pkgs; [ setuptools ];
+
+  dependencies = with python3.pkgs; [ xmltodict ];
 }

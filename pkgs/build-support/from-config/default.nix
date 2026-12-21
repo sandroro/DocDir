@@ -1,4 +1,4 @@
-{ lib, pipeline, runCommandLocal, import-jira, import-doors, json2rnc }:
+{ lib, pipeline, runCommandLocal, import-jira, import-doors, json2rnc, compile-workdir, external-objects, jq }:
 
 # Documents described by a docdir.toml, see doc/DD/85_Cnfg
 #
@@ -22,8 +22,9 @@ let
     prep4 = [ "xslt" ];
   };
   documentKeys = [ "name" "src" "outputs" "schemas" "deps" ] ++ lib.attrNames templateKeys;
-  topKeys = [ "document" "documents" "schemas" "cache" "jira" "doors" ] ++ lib.attrNames templateKeys;
+  topKeys = [ "document" "documents" "schemas" "cache" "jira" "doors" "external-objects" ] ++ lib.attrNames templateKeys;
   cacheKeys = [ "dir" "mode" ];
+  externalObjectsKeys = [ "enabled" "dir" ];
   cacheModes = [ "offline" "refresh-missing" "refresh" ];
   sourceKeys = {
     jira = [ "name" "url" "jql" "dir" "outputs" ];
@@ -145,6 +146,71 @@ let
       };
     }.${s.type};
 
+  # external objects: <dir>/<document>.json as written by nix-prefetch-urls, the files in <dir>/objects/<sha256>
+  externalObjects =
+    let
+      e = checkKeys "[external-objects]" externalObjectsKeys (cfg.external-objects or { });
+      dir = e.dir or "${cache.dir}/external-objects";
+    in
+    {
+      enabled =
+        if builtins.isBool (e.enabled or false) then e.enabled or false
+        else fail "external-objects.enabled has to be true or false";
+      inherit dir;
+      path = root + "/${dir}";
+    };
+
+  # the external objects of a document or source in the cache
+  externalObjectsEntries = name:
+    let
+      jsonFile = externalObjects.path + "/${name}.json";
+    in
+    lib.optionals (builtins.pathExists jsonFile) (lib.importJSON jsonFile);
+
+  # the external objects in the catalogs of the dependencies, documents use them from there
+  externalObjectsOfDeps = name:
+    let
+      deps = documents.${name}.deps or [ ];
+    in
+    lib.unique (lib.concatMap (n: map (o: o.name) (externalObjectsEntries n) ++ externalObjectsOfDeps n) deps);
+
+  # the catalog of the external objects of a document, added to the document like a dependency
+  externalObjectsCatalog = name:
+    let
+      inherit (externalObjects) dir path;
+      ofDeps = externalObjectsOfDeps name;
+      entries = builtins.filter (o: !builtins.elem o.name ofDeps) (externalObjectsEntries name);
+      # the files of the cache, with the same store path as requireFile would expect
+      object = o:
+        let
+          file = path + "/objects/${o.sha256}";
+        in
+        if builtins.pathExists file then
+          builtins.path { path = file; name = "noname"; inherit (o) sha256; recursive = false; }
+        else fail "external object ${o.url} of ${name} is missing in ${dir}/objects, run `docdir gather external-objects`";
+      catalog = external-objects.import-external-objects {
+        src = path;
+        filterDname = name;
+        urn = "docdir.toml:${name}";
+        inherit entries;
+        objects = lib.listToAttrs (map (o: lib.nameValuePair o.sha256 (object o))
+          (builtins.filter (o: o ? sha256) entries));
+      };
+    in
+    lib.optional (entries != [ ]) {
+      mergedStore = compile-workdir.mkDerivation {
+        dname = "${name}-external-objects";
+        src = catalog;
+      };
+    };
+
+  # variant: externalObjects adds the catalogs, extraOutputs are built in addition
+  collectionOverlay = variant: name: deps:
+    let
+      all = deps ++ lib.optionals variant.externalObjects (externalObjectsCatalog name);
+    in
+    lib.optional (all != [ ]) (pipeline.collectionOverlay all);
+
   # sources to download, used by docdir gather
   gatherPlan = lib.mapAttrsToList
     (name: s: { inherit (s) type name url jql; dir = toString (root + "/${s.dir}"); })
@@ -208,7 +274,7 @@ let
     else fail "${name}.outputs: unknown output ${lib.concatStringsSep ", " unknownOutputs}, known: ${lib.concatStringsSep ", " knownOutputs}";
 
   # a source is a document without templates, by default only its store is built for other documents
-  mkSource = name: s:
+  mkSource = variant: name: s:
     let
       outputs = checkOutputs name (s.outputs or [ ]);
     in
@@ -217,12 +283,12 @@ let
       src = importSource s;
       schemas = lib.optional (s.type == "jira") (json2rnc "jira" import-jira.ddMetaJson);
       pipelineOverlays = [
-        (old: old // { stages = baseStages ++ outputs; })
-      ];
+        (old: old // { stages = baseStages ++ lib.unique (outputs ++ variant.extraOutputs); })
+      ] ++ collectionOverlay variant name [ ];
       passthru.configOutputs = outputs;
     };
 
-  mkDocument = name: d:
+  mkDocument = variant: envs: name: d:
     let
       outputs = checkOutputs name (d.outputs or [ "pdf" "html" ]);
       deps = map
@@ -234,8 +300,8 @@ let
       src = file "${name}.src" (d.src or (fail "${name} needs src"));
       schemas = files "schemas" (cfg.schemas or [ ]) ++ files "${name}.schemas" (d.schemas or [ ]);
       pipelineOverlays = [
-        (old: old // { stages = baseStages ++ outputs; })
-      ] ++ lib.optional (deps != [ ]) (pipeline.collectionOverlay deps) ++ [
+        (old: old // { stages = baseStages ++ lib.unique (outputs ++ variant.extraOutputs); })
+      ] ++ collectionOverlay variant name deps ++ [
         (old: old
           // pdfOverlay name d old
           // xsltOverlay name d "html" old
@@ -247,8 +313,20 @@ let
       passthru.configOutputs = outputs;
     };
 
+  mkEnvs = variant:
+    let
+      envs = lib.mapAttrs (mkDocument variant envs) documents // lib.mapAttrs (mkSource variant) sources;
+    in
+    envs;
+
   # cache.mode is used by docdir build only, but checked for every build
-  envs = builtins.seq cache.mode (lib.mapAttrs mkDocument documents // lib.mapAttrs mkSource sources);
+  envs = builtins.seq cache.mode (mkEnvs { externalObjects = externalObjects.enabled; extraOutputs = [ ]; });
+
+  # the external objects referenced by all documents, without the catalogs, used by docdir gather
+  extLinks = runCommandLocal "docdir-ext-links" { nativeBuildInputs = [ jq ]; } ''
+    jq -s add ${lib.concatMapStringsSep " " (env: "${env.ext-links}/out.json")
+      (lib.attrValues (mkEnvs { externalObjects = false; extraOutputs = [ "ext-links" ]; }))} > "$out"
+  '';
 
   # the outputs of all documents: <document>/<output>/
   dist = runCommandLocal "docdir-dist" { } (''
@@ -265,5 +343,6 @@ let
 in
 {
   documents = envs;
-  inherit dist cache gatherPlan;
+  inherit dist cache gatherPlan extLinks;
+  externalObjects = { inherit (externalObjects) enabled; dir = toString externalObjects.path; };
 }

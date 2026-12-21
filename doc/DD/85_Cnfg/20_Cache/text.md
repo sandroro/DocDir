@@ -72,9 +72,34 @@ DOORS is imported only, not gathered:
 gathering needs wine, the DOORS client, a license and an X server.
 The data is provided by the NixOS service `gather-doors` or a DOORS export.
 
+## External Objects
+
+External objects are images and tables referenced by URL, e.g. `IMG <URL>` in DOORS, see chapter DOORS Import.
+They are downloaded into the cache as well:
+
+```toml
+[external-objects]
+enabled = true                           # default false
+dir = "docdir-cache/external-objects"    # default <cache.dir>/external-objects
+```
+
+`docdir gather external-objects` builds the export `ext-links` of all documents and sources and downloads each URL once.
+The entry contains the files as the NixOS service `gather-external-objects` writes them, plus `manifest.json` with `source`, `gatheredAt`, `docdirVersion` and `contentHash`:
+
+* `<document>.json`: the referenced objects of a document with URL, content type and SHA-256, or the error of the download.
+* `objects/<sha256>`: the downloaded files.
+
+The build adds a catalog of the external objects to each document, which resolves the references.
+The catalog is contained like a document of `deps`, objects of the catalog of a dependency are not added again.
+A missing file stops the build with a message naming the URL.
+An object which failed to download is shown as error in the catalog.
+
+`refresh-missing` downloads the external objects if one referenced by a document is not in the cache, `refresh` always.
+External objects are downloaded after the Jira entries, as Jira and DOORS data may reference them.
+
 ## Credentials
 
-`gather-jira` reads the credentials from the netrc file `NETRC`, default `~/.netrc`:
+`gather-jira` and the download of external objects read the credentials from the netrc file `NETRC`, default `~/.netrc`:
 
 ```
 machine jira.example.com login reader password …
