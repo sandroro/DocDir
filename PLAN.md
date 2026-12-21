@@ -138,6 +138,9 @@ enabled = true
 
 ## D - Docker image, GitHub Action, Bamboo
 
+Split into D1 (image, test, publishing) and D2 (composite action `uses: sandroro/DocDir@v1` running the image, selected by `github.action_ref`, a reusable workflow on top, both used by the own CI, documentation for GitHub Actions and Bamboo).
+D1 builds the image with `dockerTools.streamLayeredImage` instead of a `Dockerfile`, the warm-up build is the inputs of all stages of `tests/fixtures/config`.
+
 - `Dockerfile` based on `nixos/nix`:
   DocDir in `/opt/docdir`, an example document is built while creating the image, so stdenv and all tools are in the store.
   `nix.conf` with `sandbox = false` and no substituters for offline builds.
