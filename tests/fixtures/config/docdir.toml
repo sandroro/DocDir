@@ -26,3 +26,7 @@ jql = "project in (DEMO, TOOL)"
 [[doors]]
 name = "Reqs"
 dir = "../doors/00013b04"
+
+# docdir-cache/external-objects, the logo referenced by docs/Spec/2_Logo
+[external-objects]
+enabled = true
