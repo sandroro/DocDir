@@ -60,7 +60,11 @@ jobs:
           fi
           echo "$TOKEN" | "$skopeo" login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           # no signatures to verify, the source is the image built and tested above
-          "$skopeo" --insecure-policy copy --dest-compress-format gzip docker-daemon:docdir:latest "docker://$repository:${tags[0]}"
+          # compressed before the upload: the registry has uncompressed layers of the same content,
+          # skopeo would reuse them for the uncompressed layers of the Docker daemon
+          "$skopeo" --insecure-policy copy --dest-compress-format gzip docker-daemon:docdir:latest "oci:$RUNNER_TEMP/docdir:latest"
+          "$skopeo" --insecure-policy copy --dest-compress-format gzip --dest-force-compress-format \
+            "oci:$RUNNER_TEMP/docdir:latest" "docker://$repository:${tags[0]}"
           for tag in "${tags[@]:1}"; do
             "$skopeo" --insecure-policy copy "docker://$repository:${tags[0]}" "docker://$repository:$tag"
           done
