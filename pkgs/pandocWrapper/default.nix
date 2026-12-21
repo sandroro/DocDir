@@ -6,7 +6,6 @@
 , export-pdf
 , makeWrapper
 , librsvg
-, inkscape
 , cmd ? "pandoc"
 , plugins ? [ ]
 }:
@@ -28,7 +27,6 @@ let
     nativeBuildInputs = [
       makeWrapper
       # dev env
-      inkscape
       librsvg
       texlive-context
     ];
@@ -49,7 +47,7 @@ let
     makeWrapper ${pandoc}/bin/pandoc $out/bin/pandoc \
       --inherit-argv0 \
       --add-flags '--data-dir "${env}"' \
-      --prefix PATH : "${lib.makeBinPath [ inkscape librsvg texlive-context ]}" \
+      --prefix PATH : "${lib.makeBinPath [ librsvg texlive-context ]}" \
       --set OSFONTDIR "${export-pdf.OSFONTDIR}"
 
     # check
