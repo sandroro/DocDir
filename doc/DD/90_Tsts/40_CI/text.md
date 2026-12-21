@@ -9,6 +9,7 @@ Afterwards `tests/cli-test.sh` runs `docdir build` and `docdir gather` with `tes
 The PDFs of the examples are uploaded as artifact `example-pdfs` for visual review.
 The job `image` builds the Docker image and runs `tests/image-test.sh`:
 it builds `tests/fixtures/config` with changed text in the container without network, the outputs have to belong to the owner of the working directory.
+Afterwards it runs the action of `action.yml` with the same image on `tests/fixtures/config`, as a document repository uses it.
 
 The workflow `image` publishes the Docker image to `ghcr.io` for each push to `main` and each tag `vX.Y.Z`, after the same test.
 

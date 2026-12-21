@@ -19,6 +19,8 @@ Tags:
 * `vX.Y.Z`, `vX`: releases.
 * `sha-<commit>`: each published commit.
 
+A release pushes the tag `vX.Y.Z` and moves the tag `vX`, the action `@vX` uses the image `vX`, see the next chapter.
+
 The image is the package `docker-image` of the flake, built with `dockerTools.streamLayeredImage`:
 
 ```
