@@ -50,7 +50,7 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
         run: |
-          skopeo=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#skopeo)/bin/skopeo
+          skopeo=$(nix build --no-link --print-out-paths --inputs-from . 'nixpkgs#skopeo^out')/bin/skopeo
           repository=ghcr.io/${GITHUB_REPOSITORY,,}
           tags=("sha-$GITHUB_SHA")
           if [ "$REF_TYPE" = tag ]; then
