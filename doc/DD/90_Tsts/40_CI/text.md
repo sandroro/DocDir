@@ -3,6 +3,10 @@
 The workflow `ci` runs `nix flake check` for each pull request and each push to `main`.
 Afterwards `tests/cli-test.sh` runs `docdir build` and `docdir gather` with `tests/fixtures/config/docdir.toml`, a local Jira and a local server for the external objects as in a document repository.
 The PDFs of the examples are uploaded as artifact `example-pdfs` for visual review.
+The job `image` builds the Docker image and runs `tests/image-test.sh`:
+it builds `tests/fixtures/config` with changed text in the container without network, the outputs have to belong to the owner of the working directory.
+
+The workflow `image` publishes the Docker image to `ghcr.io` for each push to `main` and each tag `vX.Y.Z`, after the same test.
 
 The workflow `update-golden` runs `nix run .#update-golden` and commits the changed golden files to the branch.
 It is started manually for a branch or by adding the label `update-golden` to a pull request.

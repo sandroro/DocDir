@@ -1,0 +1,64 @@
+# Publishes the Docker image docdir (packages.docker-image) to ghcr.io for each push to main and each tag vX.Y.Z.
+# The image is tested for each pull request by the workflow ci.
+# Built without the Nix cache of the workflows, a cache can not change a published image.
+name: image
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*.*.*" ]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read # checkout
+      packages: write # push to ghcr.io
+    steps:
+      # the Nix store and the image need more space than the runner has free by default
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
+      - name: Build image
+        run: |
+          image=$(nix build --print-build-logs --no-link --print-out-paths .#docker-image)
+          "$image" | docker load
+
+      - name: Test image
+        run: tests/image-test.sh docdir:latest
+
+      # main: main, sha-<commit>; vX.Y.Z: vX.Y.Z, vX, sha-<commit>
+      - name: Push image
+        env:
+          TOKEN: ${{ github.token }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          repository=ghcr.io/${GITHUB_REPOSITORY,,}
+          tags=("sha-$GITHUB_SHA")
+          if [ "$REF_TYPE" = tag ]; then
+            tags+=("$REF_NAME" "${REF_NAME%%.*}")
+          else
+            tags+=("${REF_NAME//\//-}")
+          fi
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          for tag in "${tags[@]}"; do
+            docker tag docdir:latest "$repository:$tag"
+            docker push "$repository:$tag"
+          done
+          docker logout ghcr.io

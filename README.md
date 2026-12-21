@@ -81,6 +81,12 @@ nix run github:sandroro/DocDir -- build --config docdir.toml --out dist
 Data of Jira and DOORS and external objects are read from a cache directory, filled with `docdir gather` or provided otherwise.
 Details are described in `doc/DD`, chapter Configuration.
 
+The Docker image contains all tools, a build needs no network access:
+
+```
+docker run --rm --network none -v "$PWD:/work" ghcr.io/sandroro/docdir:main build --out dist
+```
+
 ## Documentation
 
 DocDir's documentation is self-contained.
