@@ -28,6 +28,21 @@
         (system: t: t.checks // {
           # shellcheck while building
           cli = self.packages.${system}.docdir;
+          # the tools in the Docker image stay below 2.5 GiB, see doc/DD, chapter Docker Image
+          image-size =
+            let
+              pkgs = pkgsFor system;
+              closure = pkgs.closureInfo { rootPaths = [ self.packages.${system}.docker-image.buildInputs ]; };
+            in
+            pkgs.runCommandLocal "docdir-image-size" { } ''
+              size=$(cat ${closure}/total-nar-size)
+              echo "tools of the image: $((size / 1048576)) MiB"
+              if [ "$size" -gt $((2560 * 1048576)) ]; then
+                echo "the image grew above 2.5 GiB" >&2
+                exit 1
+              fi
+              touch "$out"
+            '';
         })
         tests;
 

@@ -74,6 +74,8 @@ dockerTools.streamLayeredImage {
   name = "docdir";
   inherit tag;
   includeNixDB = true;
+  # nix path-info -rSh $(nix build --print-out-paths .#docker-image.buildInputs)
+  passthru = { inherit buildInputs; };
   contents = [
     entrypoint
     cli
