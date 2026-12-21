@@ -120,8 +120,8 @@ gatherExternalObjects() {
   done
   mkdir "$tmp/objects"
   local entry
-  jq -c '.[] | select(.sha256)' "$tmp/objects.json" | while read -r entry; do
-    cp "$(jq -r .file <<<"$entry")" "$tmp/objects/$(jq -r .sha256 <<<"$entry")"
+  jq -c 'map(select(.sha256)) | unique_by(.sha256) | .[]' "$tmp/objects.json" | while read -r entry; do
+    cp --no-preserve=mode "$(jq -r .file <<<"$entry")" "$tmp/objects/$(jq -r .sha256 <<<"$entry")"
   done
   jq -r '.[] | select(.error) | "docdir gather: \(.url) failed"' "$tmp/objects.json" >&2
   rm "$tmp/objects.json"
