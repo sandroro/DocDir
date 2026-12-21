@@ -28,12 +28,33 @@
         (system: t: t.checks // {
           # shellcheck while building
           cli = self.packages.${system}.docdir;
+          # the tools in the Docker image stay below 1.75 GiB, see doc/DD, chapter Docker Image
+          image-size =
+            let
+              pkgs = pkgsFor system;
+              closure = pkgs.closureInfo { rootPaths = [ self.packages.${system}.docker-image.buildInputs ]; };
+            in
+            pkgs.runCommandLocal "docdir-image-size" { } ''
+              size=$(cat ${closure}/total-nar-size)
+              echo "tools of the image: $((size / 1048576)) MiB"
+              if [ "$size" -gt $((1792 * 1048576)) ]; then
+                echo "the image grew above 1.75 GiB" >&2
+                exit 1
+              fi
+              touch "$out"
+            '';
         })
         tests;
 
       packages = nixpkgs.lib.genAttrs systems (system: rec {
         docdir = (pkgsFor system).callPackage ./pkgs/cli { inherit ((pkgsFor system).docdir) gather-jira nix-prefetch-urls; } { flake = self; };
         default = docdir;
+        # the documents of tests/fixtures/config warm up the image
+        docker-image = (pkgsFor system).callPackage ./pkgs/docker-image { } {
+          cli = docdir;
+          inherit nixpkgs;
+          warmUp = ./tests/fixtures/config;
+        };
       });
 
       apps = nixpkgs.lib.mapAttrs

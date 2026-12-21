@@ -66,6 +66,8 @@ let
           runHook preBuild
           cp ${pipeline.includeXslt xsltInputs} project.xslt
           cp ${includeTex texInputs} custom.tex
+          # fontconfig writes its cache to HOME, outside of the build directory without sandbox
+          export HOME=$TMPDIR
           docdir-export-pdf ./. "${buildId}" "${toString deploy}" "${toString withIdentifierRegister}"
           runHook postBuild
         '';

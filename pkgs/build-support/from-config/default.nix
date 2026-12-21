@@ -343,6 +343,6 @@ let
 in
 {
   documents = envs;
-  inherit dist cache gatherPlan extLinks;
+  inherit dist cache gatherPlan extLinks knownOutputs;
   externalObjects = { inherit (externalObjects) enabled; dir = toString externalObjects.path; };
 }

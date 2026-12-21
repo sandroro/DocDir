@@ -1,6 +1,8 @@
 { texlive, lib }:
 (texlive.combine {
   inherit (texlive) collection-context;
+  # without documentation, the default also adds the documentation of packages with man pages
+  pkgFilter = pkg: pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "core";
 }).overrideAttrs (old: {
   # Patch ConTeXt sources.
   # The files are looked up in TEXMFDIST, a separate read-only store path.

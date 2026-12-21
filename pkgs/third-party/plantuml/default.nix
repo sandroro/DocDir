@@ -15,8 +15,10 @@ stdenv.mkDerivation rec {
     install -Dm644 $src $out/lib/plantuml.jar
 
     mkdir -p $out/bin
+    # docdir.jre, shared by all Java tools
     makeWrapper ${jre}/bin/java $out/bin/plantuml \
       --argv0 plantuml \
+      --add-flags "-Djava.awt.headless=true" \
       --set GRAPHVIZ_DOT ${graphviz}/bin/dot \
       --add-flags "-jar $out/lib/plantuml.jar"
 
