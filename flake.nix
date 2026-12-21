@@ -34,6 +34,12 @@
       packages = nixpkgs.lib.genAttrs systems (system: rec {
         docdir = (pkgsFor system).callPackage ./pkgs/cli { inherit ((pkgsFor system).docdir) gather-jira nix-prefetch-urls; } { flake = self; };
         default = docdir;
+        # the documents of tests/fixtures/config warm up the image
+        docker-image = (pkgsFor system).callPackage ./pkgs/docker-image { } {
+          cli = docdir;
+          inherit nixpkgs;
+          warmUp = ./tests/fixtures/config;
+        };
       });
 
       apps = nixpkgs.lib.mapAttrs
