@@ -5,7 +5,7 @@
 , lib
 , texlive-context
 , librsvg
-, saxonb
+, saxon
 , getopt
 , dejavu_fonts
 , time
@@ -18,7 +18,7 @@ let
     getopt
     librsvg # SVG figures, see preamble.tex
     texlive-context
-    saxonb
+    saxon
   ];
 
   includeTex = files: writeText "custom.tex" ''

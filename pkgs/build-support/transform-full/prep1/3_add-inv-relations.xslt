@@ -6,7 +6,7 @@
   xmlns:dd="http://docdir.esg-gmbh.de"
   xmlns:url-parser="http://url-parser"
   exclude-result-prefixes="url-parser">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="4_auto-bib.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
   <xsl:include href="url-parser.xslt"/>
 
   <xsl:key name="urn" match="dd:relation" use="url-parser:parseURL(text())[2]/path[1]"/>

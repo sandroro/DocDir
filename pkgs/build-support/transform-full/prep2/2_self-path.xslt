@@ -5,7 +5,7 @@
   xmlns:self-path-maker="http://self-path-maker"
   exclude-result-prefixes="self-path-maker"
   version="2.0">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="./3_resolve-urls.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
   <xsl:include href="self-path-maker.xslt"/>
 
   <!-- Identity transform -->

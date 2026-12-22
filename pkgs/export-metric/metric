@@ -3,7 +3,7 @@ set -euxo pipefail
 
 mkdir -p "$2/nix-support"
 
-saxonb -w2 "$1" hierarchy.xslt > "$2/hierarchy.xml"
+saxon -warnings:fatal "$1" hierarchy.xslt > "$2/hierarchy.xml"
 
 xml2json < "$2/hierarchy.xml" \
 | jq --compact-output --from-file cleanupXml.jq > "$2/hierarchy.json"

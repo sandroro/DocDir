@@ -1,5 +1,5 @@
 { stdenvNoCC
-, saxonb
+, saxon
 , bash
 }: stdenvNoCC.mkDerivation {
   name = "xslt-url-parser";
@@ -11,7 +11,7 @@
     ${bash}/bin/bash ./testparseURL testInput.xml testOutputExpc.xml
   '';
 
-  nativeBuildInputs = [ saxonb ];
+  nativeBuildInputs = [ saxon ];
 
   installPhase = ''
     install -D -t $out/lib/xslt url-parser.xslt

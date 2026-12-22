@@ -5,7 +5,7 @@
   xmlns:dd="http://docdir.esg-gmbh.de"
   xmlns:url-parser="http://url-parser"
   exclude-result-prefixes="url-parser">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="./2_self-path.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
   <xsl:include href="url-parser.xslt"/>
 
   <!-- Identity transform -->

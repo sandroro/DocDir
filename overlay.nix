@@ -89,8 +89,7 @@ let
     yaml2xml = callPackage ./pkgs/yaml2xml { };
 
     # 3rd party
-    # one small Java runtime for plantuml, ditaa and jing-trang, instead of two JDKs
-    # saxonb stays on Java 8, regular expressions of Java 21 change the implicit links
+    # one small Java runtime for plantuml, ditaa, jing-trang and saxon
     jre = final.jre_minimal.override {
       modules = [ "java.base" "java.desktop" "java.logging" "java.management" "java.naming" "java.prefs" "java.scripting" "java.sql" "java.xml" "jdk.unsupported" "jdk.xml.dom" ];
     };
@@ -105,7 +104,7 @@ let
       '';
     });
     redo-c = callPackage ./pkgs/third-party/redo-c { inherit (final.pkgsStatic) stdenv; };
-    saxonb = callPackage ./pkgs/third-party/saxon { };
+    saxon = callPackage ./pkgs/third-party/saxon { inherit (docdir) jre; };
     texlive-context = callPackage ./pkgs/third-party/texlive-context { };
     unrtf = callPackage ./pkgs/third-party/unrtf { inherit (final) unrtf; };
   };
