@@ -163,7 +163,7 @@ On a branch `feature/framework-updates`, one pull request each, smallest first:
 
 1. Remaining API changes: `texlive.withPackages`, `runCommand`, unrtf from nixpkgs with the DocDir patches.
 2. jq 1.6 → 1.8, the patches `sha256` and `pretty` ported.
-3. PlantUML 1.2022 → 1.2026 of nixpkgs with `docdir.jre`.
+3. PlantUML 1.2022 → 1.2026, the release jar with `docdir.jre`.
 4. Saxon-B 8.8 → Saxon-HE 12: `saxon:next-in-chain` replaced, Java 21, no Java 8 runtime in the image.
 5. ConTeXt MkIV → LMTX: deferred, see Later.
    The templates avoid what LMTX dropped (memory streams, defaults of `\MPvar`), MkIV stays.
