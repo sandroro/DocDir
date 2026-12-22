@@ -65,7 +65,7 @@ let
     gather-jira = callPackage ./pkgs/gather-jira { };
     gather-object-meta = callPackage ./pkgs/gather-object-meta { };
     gather-user = callPackage ./pkgs/gather-user { };
-    jq = callPackage ./pkgs/third-party/jq { };
+    jq = callPackage ./pkgs/third-party/jq { inherit (final) jq; };
     plantuml = callPackage ./pkgs/third-party/plantuml { };
     jqPkgs = callPackage ./pkgs/jqPkgs { };
     jqWrapper = callPackage ./pkgs/jqWrapper { };

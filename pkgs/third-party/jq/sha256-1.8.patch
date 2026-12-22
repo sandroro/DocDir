@@ -1,0 +1,95 @@
+diff --git a/Makefile.am b/Makefile.am
+index e2321bb..1732156 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -60,7 +60,7 @@ AM_YFLAGS = --warnings=all -Wno-yacc -d
+ 
+ lib_LTLIBRARIES = libjq.la
+ libjq_la_SOURCES = ${LIBJQ_SRC}
+-libjq_la_LIBADD = -lm
++libjq_la_LIBADD = -lm -lcrypto
+ libjq_la_LDFLAGS = $(onig_LDFLAGS) -export-symbols-regex '^j[qv]_' -version-info 1:4:0
+ 
+ if WIN32
+@@ -132,7 +132,7 @@ CLEANFILES = src/version.h .remake-version-h src/builtin.inc src/config_opts.inc
+ 
+ bin_PROGRAMS = jq
+ jq_SOURCES = src/main.c
+-jq_LDADD = libjq.la -lm
++jq_LDADD = libjq.la -lm -lcrypto
+ 
+ if ENABLE_ALL_STATIC
+ jq_LDFLAGS = -all-static
+@@ -140,7 +140,7 @@ endif
+ 
+ ### Tests (make check)
+ 
+-TESTS = tests/mantest tests/jqtest tests/shtest tests/utf8test tests/base64test tests/uritest
++TESTS = tests/mantest tests/jqtest tests/shtest tests/utf8test tests/base64test tests/uritest tests/sha256test
+ if !WIN32
+ TESTS += tests/optionaltest
+ endif
+@@ -237,7 +237,7 @@ EXTRA_DIST = $(DOC_FILES) $(man_MANS) $(TESTS) $(TEST_LOG_COMPILER)     \
+         tests/onig.supp tests/local.supp                                \
+         tests/setup tests/torture/input0.json                           \
+         tests/optional.test tests/man.test tests/manonig.test           \
+-        tests/jq.test tests/onig.test tests/base64.test tests/uri.test  \
++        tests/jq.test tests/onig.test tests/base64.test tests/uri.test tests/sha256.test  \
+         tests/jq-f-test.sh                                              \
+         tests/no-main-program.jq tests/yes-main-program.jq
+ 
+diff --git a/src/builtin.c b/src/builtin.c
+index a3b7a61..4ffa0a5 100644
+--- a/src/builtin.c
++++ b/src/builtin.c
+@@ -39,6 +39,8 @@
+ #include "jv_private.h"
+ #include "util.h"
+ 
++#include <openssl/sha.h>
++
+ 
+ #define BINOP(name) \
+ static jv f_ ## name(jq_state *jq, jv input, jv a, jv b) { \
+@@ -742,6 +744,18 @@ static jv f_format(jq_state *jq, jv input, jv fmt) {
+     free(result);
+     jv_free(input);
+     return line;
++  } else if (!strcmp(fmt_s, "sha256")) {
++    jv_free(fmt);
++    input = f_tostring(jq, input);
++    jv line = jv_string("");
++    const unsigned char* data = (const unsigned char*)jv_string_value(input);
++    int len = jv_string_length_bytes(jv_copy(input));
++    unsigned char* buf = SHA256(data, len, 0);
++    for (int i=0; i < SHA256_DIGEST_LENGTH; i++) {
++      line = jv_string_concat(line, jv_string_fmt("%02x", buf[i]));
++    }
++    jv_free(input);
++    return line;
+   } else if (!strcmp(fmt_s, "sh")) {
+     jv_free(fmt);
+     if (jv_get_kind(input) != JV_KIND_ARRAY)
+diff --git a/tests/sha256.test b/tests/sha256.test
+new file mode 100644
+index 0000000..0b8c2e4
+--- /dev/null
++++ b/tests/sha256.test
+@@ -0,0 +1,6 @@
++# Tests are groups of three lines: program, input, expected output
++# Blank lines and lines starting with # are ignored
++
++@sha256
++"1234567890"
++"c775e7b757ede630cd0aa1113bd102661ab38829ca52a6422ab782862f268646"
+diff --git a/tests/sha256test b/tests/sha256test
+new file mode 100755
+index 0000000..02167f6
+--- /dev/null
++++ b/tests/sha256test
+@@ -0,0 +1,5 @@
++#!/bin/sh
++
++. "${0%/*}/setup" "$@"
++
++$VALGRIND $Q $JQ -L "$mods" --run-tests $JQTESTDIR/sha256.test
