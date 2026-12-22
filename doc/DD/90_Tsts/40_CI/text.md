@@ -9,10 +9,12 @@ Afterwards `tests/cli-test.sh` runs `docdir build` and `docdir gather` with `tes
 The PDFs of the examples are uploaded as artifact `example-pdfs` for visual review.
 The job `image` builds the Docker image and runs `tests/image-test.sh`:
 it builds `tests/fixtures/config` with changed text in the container without network, the outputs have to belong to the owner of the working directory.
-Afterwards it runs the action of `action.yml` with the same image on `tests/fixtures/config`, as a document repository uses it.
+Afterwards `tests/image-push-test.sh` publishes the image with `pkgs/docker-image/push.sh` to a local registry, which already holds the uncompressed image of the same content as `ghcr.io` holds the first published image:
+all tags have to exist with compressed layers only, no layer of the uncompressed image is reused, and the image pulled from the registry runs.
+Then the job runs the action of `action.yml` with the same image on `tests/fixtures/config`, as a document repository uses it.
 
 The workflow `image` publishes the Docker image to `ghcr.io` for each push to `main` and each tag `vX.Y.Z`, after the same test.
-It pushes with `skopeo`, which compresses the layers, `docker push` would upload the uncompressed layers of `docker load`.
+It pushes with `pkgs/docker-image/push.sh` and `skopeo`, which compresses the layers, `docker push` would upload the uncompressed layers of `docker load`.
 The layers are compressed into an OCI directory before the upload, otherwise `skopeo` reuses uncompressed layers of the same content in the registry.
 
 The workflow `update-golden` runs `nix run .#update-golden` and commits the changed golden files to the branch.
