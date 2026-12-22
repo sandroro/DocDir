@@ -68,11 +68,7 @@ command time \
   -a -o metrics \
   saxonb -w2 fragment.full.xml document.xslt "${args[@]}" > document.tex
 
-# the templates need ConTeXt MkIV, LMTX is the default since TeX Live 2023
 engine=()
-if command -v luametatex > /dev/null; then
-  engine=(--luatex)
-fi
 
 ulimit -Sv "$(numfmt --from=iec-i --to-unit=Ki 3Gi)"
 command time \

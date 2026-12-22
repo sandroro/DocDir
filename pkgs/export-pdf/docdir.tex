@@ -27,7 +27,7 @@
   \startpagemakeup[align=center,pagestate=start]
     \bfc%
     ~~\\
-    \externalfigure[memstream:///docdir][width=70mm]%
+    \externalfigure[docdir.pdf][width=70mm]%
     \blank[30mm]%
     #1
   \stoppagemakeup
@@ -71,7 +71,8 @@
     identifier = named_values['identifier']
     prelim = named_values['prelim'] or 'yes'
 
-    context('\\setMPpositiongraphic{POS-'..urn..'}{ddMargin}%%')
+    -- LMTX has no default for MPvar
+    context('\\setMPpositiongraphic{POS-'..urn..'}{ddMargin}{yoffset=0mm}%%')
     context('\\myMargin{ddMargin}{\\tf\\switchtobodyfont[8pt]%s}{\\tf\\switchtobodyfont[8pt]%s}{\\tf\\switchtobodyfont[8pt]%s}{\\tf\\switchtobodyfont[8pt]%s}%%',
       named_values['ltmargin'] or '', named_values['lbmargin'] or '', named_values['rtmargin'] or '', named_values['rbmargin'] or '')
     context('\\identifier{'..identifier..'}')
@@ -101,7 +102,7 @@
     % in case of non-text content start below the \blank[none] instead of aligning baselines
     \setMPpositiongraphic{POS-\getvariable{docdir:#1}{urn}}{ddMargin}{yoffset=2.7mm}%
   }{%
-    \setMPpositiongraphic{POS-\getvariable{docdir:#1}{urn}}{ddMargin}%
+    \setMPpositiongraphic{POS-\getvariable{docdir:#1}{urn}}{ddMargin}{yoffset=0mm}%
   }%
   \myMargin{ddMargin}%
     {\tf\switchtobodyfont[8pt]\getvariable{docdir:#1}{ltmargin}}%
