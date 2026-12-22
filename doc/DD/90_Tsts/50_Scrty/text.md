@@ -2,7 +2,7 @@
 
 The checks `workflows` and `secrets` are part of `checks`:
 
-* `workflows` checks the GitHub workflows with `actionlint` and the workflows and the Dependabot configuration with `zizmor` (persona `pedantic`).
+* `workflows` checks the GitHub workflows with `actionlint`, the workflows and the Dependabot configuration with `zizmor` (persona `pedantic`) and the scripts of the image workflows with `shellcheck`.
 * `secrets` searches the sources for credentials with `gitleaks`.
 
 The workflows follow these rules, `zizmor` reports violations:
