@@ -6,7 +6,7 @@
   xmlns:saxon="http://saxon.sf.net/"
   exclude-result-prefixes="saxon"
   version="2.0">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="2_handle-txt-links.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
   <!-- dd:urn:uuid:9ee5feff-d175-4c69-842f-2a1567e969f5?rel=implement -->
 
   <xsl:function name="dd:language" as="xs:string">

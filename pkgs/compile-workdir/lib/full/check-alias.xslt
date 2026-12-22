@@ -7,7 +7,7 @@
   xmlns:log="http://docdir.esg-gmbh.de/annotation/log"
   xmlns:saxon="http://saxon.sf.net/"
   version="2.0">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="./check-uniqueID.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
 
   <!-- dd:urn:uuid:a56f75c0-4278-4499-8c01-c506d2cf1b6f?rel=implement -->
 

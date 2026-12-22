@@ -66,7 +66,7 @@ fi
 command time \
   -f "xslt_real %e s\nxslt_user %U s\nxslt_system %S s\nxslt_max_res %M KiB" \
   -a -o metrics \
-  saxonb -w2 fragment.full.xml document.xslt "${args[@]}" > document.tex
+  saxon -warnings:fatal fragment.full.xml document.xslt "${args[@]}" > document.tex
 
 # the templates need ConTeXt MkIV, LMTX is the default since TeX Live 2023
 engine=()

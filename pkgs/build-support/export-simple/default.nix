@@ -5,7 +5,7 @@
 , jqPkgs
 , makeWrapper
 , lib
-, saxonb
+, saxon
 , csf2x
 , xml2json
 , json2lua
@@ -34,7 +34,7 @@ in
   list = src: ''
     # dd:urn:uuid:918bc091-2da7-4719-bbb5-1f2ef845e664?rel=implement
     mkdir -p $out/nix-support
-    ${saxonb}/bin/saxonb -w2 ${src} ${./list.xslt} \
+    ${saxon}/bin/saxon -warnings:fatal ${src} ${./list.xslt} \
     | ${xml2json}/bin/xml2json \
     | ${jqDd}/bin/jq -f ${./list.jq} - \
     | ${csf2x}/bin/csf2x $out/out.csv $out/out.xlsx
@@ -44,7 +44,7 @@ in
   log-annotations = src: ''
     # dd:urn:uuid:a6e8fc8e-6f72-46eb-8d9f-b5465233fa03
     mkdir -p $out/nix-support
-    ${saxonb}/bin/saxonb -w2 ${src} ${./log-annotations.xslt} \
+    ${saxon}/bin/saxon -warnings:fatal ${src} ${./log-annotations.xslt} \
     | ${xml2json}/bin/xml2json \
     | ${jqDd}/bin/jq -f ${./log-annotations.jq} - \
     | ${csf2x}/bin/csf2x $out/out.csv $out/out.xlsx
@@ -53,7 +53,7 @@ in
   '';
   todos = src: ''
     mkdir -p $out/nix-support
-    ${saxonb}/bin/saxonb -w2 ${src} ${./todo.xslt} \
+    ${saxon}/bin/saxon -warnings:fatal ${src} ${./todo.xslt} \
     | ${xml2json}/bin/xml2json \
     | ${jq}/bin/jq '.todos.todo | { "todos": [ (first | keys_unsorted), (.[] | [.[]]) ] }' - \
     | ${csf2x}/bin/csf2x $out/out.csv $out/out.xlsx
@@ -63,20 +63,20 @@ in
   code-insights = src: ''
     mkdir -p $out/nix-support
     cd $out/nix-support
-    ${saxonb}/bin/saxonb -w2 ${src} ${./code-insights.xslt} \
+    ${saxon}/bin/saxon -warnings:fatal ${src} ${./code-insights.xslt} \
     | ${xml2json}/bin/xml2json \
     | ${jq}/bin/jq -f ${./code-insights.jq} \
     | ${tree2dir}/bin/tree2dir
   '';
   gexf = src: ''
     mkdir -p "$out/nix-support"
-    ${saxonb}/bin/saxonb -w2 "${src}" "${./gexf.xslt}" > "$out/out.gexf"
+    ${saxon}/bin/saxon -warnings:fatal "${src}" "${./gexf.xslt}" > "$out/out.gexf"
     echo "doc out $out/out.gexf" > "$out/nix-support/hydra-build-products"
   '';
   glossary = src: ''
     # dd:urn:uuid:b4c8b510-f122-4ec2-b4b6-6404ac31fa83?rel=implement
     mkdir -p $out/nix-support
-    ${saxonb}/bin/saxonb -w2 ${src} ${./glossary.xslt} \
+    ${saxon}/bin/saxon -warnings:fatal ${src} ${./glossary.xslt} \
     | ${xml2json}/bin/xml2json \
     | ${jqDd}/bin/jq -f ${./glossary.jq} - \
     | ${csf2x}/bin/csf2x $out/out.csv $out/out.xlsx
@@ -86,11 +86,11 @@ in
 }) // {
   ext-links = src: runCommand "dd-ext-links-${src.dname}"
     {
-      nativeBuildInputs = [ saxonb xml2json jqDd ];
+      nativeBuildInputs = [ saxon xml2json jqDd ];
     } ''
     # dd:urn:uuid:d8cd234f-ffa4-4bbe-a0ef-9cb35d2f97f7
     mkdir -p $out/nix-support
-    saxonb -w2 ${src}/fragment.full.xml ${./ext-links.xslt} \
+    saxon -warnings:fatal ${src}/fragment.full.xml ${./ext-links.xslt} \
     | xml2json \
     | jq --arg dname ${src.dname} -f ${./ext-links.jq} - \
     > $out/out.json
@@ -99,10 +99,10 @@ in
 
   summary = src: runCommand "dd-summary-${src.dname}"
     {
-      nativeBuildInputs = [ saxonb xml2json jq json2lua ];
+      nativeBuildInputs = [ saxon xml2json jq json2lua ];
     } ''
     mkdir -p $out/nix-support
-    saxonb -w2 ${src}/fragment.full.xml ${./summary.xslt} \
+    saxon -warnings:fatal ${src}/fragment.full.xml ${./summary.xslt} \
     | xml2json \
     | jq --compact-output '.summaries.summary' \
     | tee $out/out.json \

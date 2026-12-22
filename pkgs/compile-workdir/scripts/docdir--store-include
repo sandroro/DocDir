@@ -19,7 +19,7 @@ EOF
 }
 
 function docdir--store-include() {
-  exec saxonb "$1" $LIB/include.xslt "+entities=$2" "+annotations=$3" "+tgts=$4"
+  exec saxon "$1" $LIB/include.xslt "+entities=$2" "+annotations=$3" "+tgts=$4"
 }
 
 case "${1:-}" in

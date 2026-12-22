@@ -1,14 +1,14 @@
 { runCommand
 , html-tidy
 , jq
-, saxonb
+, saxon
 , xml2json
 }: input: runCommand "dd-metric-${input.dname}"
 {
   nativeBuildInputs = [
     html-tidy
     jq
-    saxonb
+    saxon
     xml2json
   ];
   meta.schedulingPriority = input.meta.schedulingPriority - 1;

@@ -3,7 +3,7 @@
   xmlns:saxon="http://saxon.sf.net/"
   xmlns:dd="http://docdir.esg-gmbh.de"
   version="2.0">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="./3_unpack-ref.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
   <!-- dd:urn:uuid:4b8a6a09-eb39-4f29-8c2d-469ea3622bd0?rel=implement -->
 
   <!-- Identity transform -->
