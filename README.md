@@ -108,6 +108,7 @@ All tests run with `nix flake check`.
 Golden tests compare the output of the examples and importers with the files in `tests/golden`,
 intended changes are recorded with `nix run .#update-golden`.
 Security checks cover the GitHub workflows, credentials in the sources and known vulnerabilities of dependencies.
+Published Docker images have a signed attestation of their origin.
 Details are described in `doc/DD`, chapter Tests.
 
 ## License

@@ -16,6 +16,7 @@ Then the job runs the action of `action.yml` with the same image on `tests/fixtu
 The workflow `image` publishes the Docker image to `ghcr.io` for each push to `main` and each tag `vX.Y.Z`, after the same test.
 It pushes with `pkgs/docker-image/push.sh` and `skopeo`, which compresses the layers, `docker push` would upload the uncompressed layers of `docker load`.
 The layers are compressed into an OCI directory before the upload, otherwise `skopeo` reuses uncompressed layers of the same content in the registry.
+Afterwards the job `attest` signs an attestation for the digest of the image, see chapter Docker Image.
 
 The workflow `update-golden` runs `nix run .#update-golden` and commits the changed golden files to the branch.
 It is started manually for a branch or by adding the label `update-golden` to a pull request.

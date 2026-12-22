@@ -1,6 +1,7 @@
 # Publishes the Docker image docdir (packages.docker-image) to ghcr.io for each push to main and each tag vX.Y.Z.
 # The image is tested for each pull request by the workflow ci.
 # Built without the Nix cache of the workflows, a cache can not change a published image.
+# The attestation proves which commit and workflow the image comes from, see doc/DD, chapter Docker Image.
 name: image
 
 on:
@@ -23,6 +24,8 @@ jobs:
     permissions:
       contents: read # checkout
       packages: write # push to ghcr.io
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     steps:
       # the Nix store and the image need more space than the runner has free by default
       - name: Free disk space
@@ -45,13 +48,34 @@ jobs:
       # main: main, sha-<commit>; vX.Y.Z: vX.Y.Z, vX, sha-<commit>
       # skopeo compresses the layers, docker push would upload the uncompressed layers of docker load, see push.sh
       - name: Push image
+        id: push
         env:
           TOKEN: ${{ github.token }}
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
         run: |
           SKOPEO=$(nix build --no-link --print-out-paths --inputs-from . 'nixpkgs#skopeo^out')/bin/skopeo
-          export SKOPEO
+          export SKOPEO DIGEST_FILE=$RUNNER_TEMP/digest
           echo "$TOKEN" | "$SKOPEO" login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           pkgs/docker-image/push.sh "ghcr.io/${GITHUB_REPOSITORY,,}" "$REF_TYPE" "$REF_NAME" "$GITHUB_SHA"
           "$SKOPEO" logout ghcr.io
+          echo "digest=$(cat "$DIGEST_FILE")" >> "$GITHUB_OUTPUT"
+
+  # a job of its own: the code of the build can not sign anything
+  attest:
+    name: attest
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # identity of this workflow for the signature
+      attestations: write # store the attestation
+    steps:
+      - name: Image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.image.outputs.name }}
+          subject-digest: ${{ needs.publish.outputs.digest }}

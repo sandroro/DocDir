@@ -56,10 +56,14 @@ check sha-0123abc
 check main
 
 echo "push: tag v1.2.3"
-"$repo/pkgs/docker-image/push.sh" "$repository" tag v1.2.3 4567def > "$tmp/pushed"
+DIGEST_FILE=$tmp/digest "$repo/pkgs/docker-image/push.sh" "$repository" tag v1.2.3 4567def > "$tmp/pushed"
 diff <(printf '%s\n' "$repository:sha-4567def" "$repository:v1.2.3" "$repository:v1") "$tmp/pushed" || fail "tags of v1.2.3"
 check v1.2.3
 check v1
+# the digest belongs to the image of every tag
+for tag in sha-4567def v1.2.3 v1; do
+  [ "sha256:$(manifest "$tag" | sha256sum | cut -d' ' -f1)" = "$(cat "$tmp/digest")" ] || fail "digest of $tag"
+done
 
 echo "pull: the published image runs"
 docker pull -q "$repository:v1" > /dev/null
