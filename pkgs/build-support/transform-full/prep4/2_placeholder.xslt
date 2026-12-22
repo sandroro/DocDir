@@ -6,7 +6,7 @@
   xmlns:saxon="http://saxon.sf.net/"
   exclude-result-prefixes="saxon"
   version="2.0">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes"  saxon:next-in-chain="./8_mk-label.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
   <xsl:include href="project.xslt"/>
 
   <xsl:variable name="root" select="/"/>

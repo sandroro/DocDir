@@ -69,7 +69,7 @@ fi
 # allow custom project.xslt to be placed here
 cp "$DOCDIR_EXPORT_HTML"/lib/browser.xslt .
 
-saxonb -w2 "$1/fragment.full.xml" "browser.xslt" "${args[@]}"
+saxon -warnings:fatal "$1/fragment.full.xml" "browser.xslt" "${args[@]}"
 
 for f in "$DEST"/*.xml ; do
   o="${f%%.xml}.html"

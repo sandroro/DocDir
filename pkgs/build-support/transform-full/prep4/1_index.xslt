@@ -6,7 +6,7 @@
   xmlns:saxon="http://saxon.sf.net/"
   xmlns:dd="http://docdir.esg-gmbh.de"
   version="2.0">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="./2_placeholder.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
   <!-- dd:urn:uuid:05f412df-b117-4e1c-a3e3-7dec68c52945?rel=implement  -->
 
   <!-- Identity transform -->

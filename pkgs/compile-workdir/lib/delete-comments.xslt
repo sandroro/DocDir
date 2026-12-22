@@ -12,4 +12,8 @@
 
   <xsl:template match="comment()" />
 
+  <!-- the version of PlantUML: before the root element the SVG is not recognized by "file",
+       and the objects would change with each update of PlantUML -->
+  <xsl:template match="processing-instruction('plantuml')" />
+
 </xsl:stylesheet>

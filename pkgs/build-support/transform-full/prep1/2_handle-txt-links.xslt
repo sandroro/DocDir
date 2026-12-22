@@ -4,7 +4,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
   xmlns:saxon="http://saxon.sf.net/"
   xmlns:dd="http://docdir.esg-gmbh.de">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="3_add-inv-relations.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
 
   <xsl:key name="textLink" match="xhtml:a" use="@href"/>
 

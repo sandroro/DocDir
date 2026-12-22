@@ -10,7 +10,7 @@
   xmlns:url-parser="http://url-parser"
   exclude-result-prefixes="url-parser lnk-label-maker"
   xmlns:lnk-label-maker="http://lnk-label-maker">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="./9_markdown.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
   <xsl:include href="url-parser.xslt"/>
   <xsl:include href="lnk-label-maker.xslt"/>
 

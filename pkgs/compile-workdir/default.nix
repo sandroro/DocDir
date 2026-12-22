@@ -28,7 +28,7 @@
 , core
 , store-add-item
 , findutils
-, saxonb
+, saxon
 , getopt
 , rnv
 }:
@@ -40,8 +40,8 @@ let
 
   scripts = [
     { name = "docdir-install"; libs = [ ]; }
-    { name = "docdir-store-dump"; libs = [ getopt findutils core saxonb ]; }
-    { name = "docdir--store-include"; libs = [ saxonb ]; }
+    { name = "docdir-store-dump"; libs = [ getopt findutils core saxon ]; }
+    { name = "docdir--store-include"; libs = [ saxon ]; }
   ];
 
   redos = [
@@ -198,7 +198,8 @@ let
         buildPhase = ''
           runHook preBuild
           docdir-store-dump "${src}" > 1.xml
-          time ${saxonb}/bin/saxonb  1.xml "${./lib/full}/check-alias.xslt" | ${core}/bin/docdir-c14n > fragment.full.xml
+          time ${saxon}/bin/saxon-chain 1.xml "${./lib/full}/check-alias.xslt" "${./lib/full}/check-uniqueID.xslt" \
+          | ${core}/bin/docdir-c14n > fragment.full.xml
 
           runHook postBuild
         '';
@@ -221,7 +222,7 @@ let
             xml-diff fragment.full.xml  1.xml
 
             echo "checking inverse"
-            ${saxonb}/bin/saxonb  fragment.full.xml "${./lib/full/inverse-check.xslt}" | ${core}/bin/docdir-c14n  > inv.xml
+            ${saxon}/bin/saxon  fragment.full.xml "${./lib/full/inverse-check.xslt}" | ${core}/bin/docdir-c14n  > inv.xml
             xml-diff 1.xml inv.xml
             ${rnv}/bin/rnv -q '${all}' fragment.full.xml
             runHook postCheck

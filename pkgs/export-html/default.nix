@@ -9,7 +9,7 @@
 , getopt
 , libxml2
 , gnused
-, saxonb
+, saxon
 , html-tidy
 , pipeline
 , typescript
@@ -18,7 +18,7 @@ let
   libs = [
     getopt
     libxslt
-    saxonb
+    saxon
     html-tidy
   ];
 

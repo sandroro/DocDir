@@ -1,39 +1,59 @@
-{ stdenv, fetchurl, unzip, jre8_headless, lib }:
-let
-  jar = "saxon8";
-in
-stdenv.mkDerivation rec {
-  pname = "saxonb";
-  version = "8.8";
+# Saxon-HE of nixpkgs on docdir.jre, with the commands saxon and saxon-chain for DocDir
+{ saxon-he
+, jre
+, lib
+, zip
+}:
+(saxon-he.override { inherit jre; }).overrideAttrs (old: {
+  nativeBuildInputs = old.nativeBuildInputs ++ [ zip ];
+  postInstall = (old.postInstall or "") + ''
+    # the test and XQJ jars and the documentation are not used
+    rm $out/share/java/saxon-he-test-*.jar $out/share/java/saxon-he-xqj-*.jar
+    rm -r $out/share/doc
 
-  src = fetchurl {
-    url = mirror://sourceforge/saxon/saxonb8-8j.zip;
-    sha256 = "15bzrfyd2f1045rsp9dp4znyhmizh1pm97q8ji2bc0b43q23xsb8";
-  };
+    # Each stage starts Saxon several times, the start dominates small documents.
+    # Without the signature the JVM neither verifies the jar nor skips it for class data sharing (CDS).
+    jar=$out/share/java/saxon-he-${old.version}.jar
+    chmod u+w $jar
+    zip -q -d $jar 'META-INF/*.SF' 'META-INF/*.RSA'
+    chmod a-w $jar
+    # CDS checks the time of the jars, the store sets it to 1
+    find $out/share/java -name '*.jar' -exec touch --date=@1 {} +
+    # a static archive of the classes loaded by typical stylesheets, of the JDK as well:
+    # docdir.jre has no archive of its own, the classpath must be the same at run time
+    jsa=$out/share/java/saxon.jsa
+    ${jre}/bin/java -XX:DumpLoadedClassList=classes.lst -jar $jar -warnings:fatal \
+      ${./train/in.xml} ${./chain.xslt} chain="file://${./train/a.xslt} file://${./train/b.xslt}" > /dev/null
+    ${jre}/bin/java -Xshare:dump -XX:SharedClassListFile=classes.lst -XX:SharedArchiveFile=$jsa \
+      -Xlog:cds=warning:file=cds.log -jar $jar > /dev/null \
+      || { grep -v 'Skipping' cds.log; exit 1; }
 
-  nativeBuildInputs = [ unzip ];
+    # warnings of the JVM go to stdout by default, into the result
+    makeWrapper ${jre}/bin/java $out/bin/saxon \
+      --add-flags "-Xmx3g -XX:SharedArchiveFile=$jsa -Xlog:all=warning:stderr -jar $jar"
 
-  buildCommand = ''
-    unzip $src -d $out
-    mkdir -p $out/bin $out/share $out/share/java
-    cp -s "$out"/*.jar "$out/share/java/"
-    rm -rf $out/notices
-    mv $out/doc $out/share
-    cat > $out/bin/${pname} <<EOF
-    #! $shell
-    export JAVA_HOME=${jre8_headless}
-    exec ${jre8_headless}/bin/java -Xmx3g -jar $out/${jar}.jar "\$@"
+    # saxon-chain INPUT XSLT... runs the stylesheets one after another in one Java process
+    install -Dm444 ${./chain.xslt} $out/share/xslt/chain.xslt
+    cat > $out/bin/saxon-chain <<EOF
+    #!$SHELL
+    set -eu
+    in=\$1
+    shift
+    chain=
+    for xslt in "\$@"; do
+      chain="\$chain file://\$(realpath "\$xslt")"
+    done
+    exec $out/bin/saxon -warnings:fatal "\$in" $out/share/xslt/chain.xslt chain="\$chain"
     EOF
-    chmod a+x $out/bin/${pname}
+    chmod +x $out/bin/saxon-chain
   '';
-
-  # COPY: https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/development/libraries/java/saxon/default.nix#L29
-  meta = with lib; {
-    description = "Complete and conformant processor of XSLT 2.0, XQuery 1.0, and XPath 2.0";
-    license = licenses.mpl20;
-    homepage = "https://saxon.sourceforge.net/";
-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-    maintainers = with maintainers; [ rvl ];
-    platforms = platforms.all;
-  };
-}
+  doInstallCheck = true;
+  installCheckPhase = ''
+    echo '<a/>' > in.xml
+    echo '<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0"><xsl:template match="/"><b/></xsl:template></xsl:stylesheet>' > in.xslt
+    $out/bin/saxon -warnings:fatal in.xml in.xslt | grep -q '<b/>'
+    echo '<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0"><xsl:template match="b"><c/></xsl:template></xsl:stylesheet>' > in2.xslt
+    test "$($out/bin/saxon-chain in.xml in.xslt in2.xslt)" = '<c/>'
+  '';
+  meta = old.meta // { mainProgram = "saxon"; };
+})

@@ -238,13 +238,14 @@ in
       touch "$out"
     '';
 
-    # GitHub workflows and Dependabot: syntax (actionlint) and security (zizmor)
+    # GitHub workflows and Dependabot: syntax (actionlint) and security (zizmor), scripts of the image workflows (shellcheck)
     workflows = runCommandLocal "docdir-workflows-test"
       { nativeBuildInputs = with pkgs; [ actionlint shellcheck zizmor ]; } ''
       cp -r ${../.github} .github
       cp ${../action.yml} action.yml
       chmod -R u+w .github
       actionlint .github/workflows/*.yml
+      shellcheck ${../pkgs/docker-image/push.sh} ${./image-test.sh} ${./image-push-test.sh}
       HOME="$TMPDIR" zizmor --offline --persona=pedantic --no-progress .github action.yml
       touch "$out"
     '';
