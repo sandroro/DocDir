@@ -1,12 +1,14 @@
 { lib, stdenv, fetchurl, makeWrapper, jre, graphviz }:
 
 stdenv.mkDerivation rec {
-  version = "1.2022.12";
+  version = "1.2026.10";
   pname = "plantuml";
 
   src = fetchurl {
-    url = "https://github.com/plantuml/plantuml/releases/download/v${version}/plantuml-pdf-${version}.jar";
-    sha256 = "sha256-smxdHluEVJxga03aAu4WmTtbPsAKTckHsHn+aUNrtcg=";
+    # the release jar, plantuml of nixpkgs is built with a full JDK as runtime
+    # DocDir does not render PDF with PlantUML, the variant plantuml-pdf is not needed
+    url = "https://github.com/plantuml/plantuml/releases/download/v${version}/plantuml-${version}.jar";
+    hash = "sha256-6byeay63FejAySnz3LX8GSO+E/N1mbCcKTxm01TohoY=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
