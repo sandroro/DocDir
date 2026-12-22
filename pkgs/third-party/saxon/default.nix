@@ -21,9 +21,9 @@
     find $out/share/java -name '*.jar' -exec touch --date=@1 {} +
     # the archive of the classes loaded by typical stylesheets, the classpath must be the same at run time
     jsa=$out/share/java/saxon.jsa
-    ${jre}/bin/java -XX:ArchiveClassesAtExit=$jsa -jar $jar -warnings:fatal \
+    ${jre}/bin/java -XX:ArchiveClassesAtExit=$jsa -Xlog:cds=info:file=cds.log -jar $jar -warnings:fatal \
       ${./train/in.xml} ${./chain.xslt} chain="file://${./train/a.xslt} file://${./train/b.xslt}" > /dev/null
-    test -s $jsa
+    test -s $jsa || { grep -v 'Skipping' cds.log; exit 1; }
 
     # warnings of the JVM go to stdout by default, into the result
     makeWrapper ${jre}/bin/java $out/bin/saxon \
