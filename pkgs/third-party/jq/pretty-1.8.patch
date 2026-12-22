@@ -1,8 +1,8 @@
 diff --git a/src/builtin.c b/src/builtin.c
-index c6c8c2e..e4e6488 100644
+index 4ffa0a5..7b55a58 100644
 --- a/src/builtin.c
 +++ b/src/builtin.c
-@@ -406,6 +406,13 @@ static jv f_dump(jq_state *jq, jv input) {
+@@ -452,6 +452,13 @@ static jv f_dump(jq_state *jq, jv input) {
    return jv_dump_string(input, 0);
  }
  
@@ -16,19 +16,19 @@ index c6c8c2e..e4e6488 100644
  static jv f_json_parse(jq_state *jq, jv input) {
    if (jv_get_kind(input) != JV_KIND_STRING)
      return type_error(input, "only strings can be parsed");
-@@ -1591,6 +1598,7 @@ static const struct cfunction function_list[] = {
-   {(cfunction_ptr)f_divide, "_divide", 3},
-   {(cfunction_ptr)f_mod, "_mod", 3},
-   {(cfunction_ptr)f_dump, "tojson", 1},
-+  {(cfunction_ptr)f_dump2, "tojson2", 2},
-   {(cfunction_ptr)f_json_parse, "fromjson", 1},
-   {(cfunction_ptr)f_tonumber, "tonumber", 1},
-   {(cfunction_ptr)f_tostring, "tostring", 1},
+@@ -1992,6 +1999,7 @@ static const struct cfunction function_list[] = {
+ BINOPS
+ #undef BINOP
+   CFUNC(f_dump, "tojson", 1),
++  CFUNC(f_dump2, "tojson2", 2),
+   CFUNC(f_json_parse, "fromjson", 1),
+   CFUNC(f_tonumber, "tonumber", 1),
+   CFUNC(f_toboolean, "toboolean", 1),
 diff --git a/tests/jq.test b/tests/jq.test
-index 7e2dd43..b87e740 100644
+index 929c721..d61a683 100644
 --- a/tests/jq.test
 +++ b/tests/jq.test
-@@ -94,6 +94,10 @@ null
+@@ -107,6 +107,10 @@ null
  ["foo", 1, ["a", 1, "b", 2, {"foo":"bar"}]]
  ["foo",1,["a",1,"b",2,{"foo":"bar"}]]
  
