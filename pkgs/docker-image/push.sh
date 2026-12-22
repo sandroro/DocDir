@@ -3,6 +3,7 @@
 # usage: push.sh REPOSITORY REF_TYPE REF_NAME COMMIT, prints the pushed images
 # branch main: sha-<commit>, main; tag vX.Y.Z: sha-<commit>, vX.Y.Z, vX
 # SKOPEO: skopeo binary, default skopeo; the registry login is done before
+# DIGEST_FILE: file for the digest of the image, e.g. for its attestation
 set -euo pipefail
 
 repository=${1:?usage: push.sh REPOSITORY REF_TYPE REF_NAME COMMIT}
@@ -23,8 +24,9 @@ trap 'rm -rf "$oci"' EXIT
 # e.g. of an image pushed by docker push, would be reused for the uncompressed layers of the Docker daemon
 "$skopeo" --insecure-policy copy --dest-compress-format gzip docker-daemon:docdir:latest "oci:$oci:latest" >&2
 "$skopeo" --insecure-policy copy --dest-compress-format gzip --dest-force-compress-format \
-  "oci:$oci:latest" "docker://$repository:${tags[0]}" >&2
+  --digestfile "$oci/digest" "oci:$oci:latest" "docker://$repository:${tags[0]}" >&2
 for tag in "${tags[@]:1}"; do
-  "$skopeo" --insecure-policy copy "docker://$repository:${tags[0]}" "docker://$repository:$tag" >&2
+  "$skopeo" --insecure-policy copy "docker://$repository@$(cat "$oci/digest")" "docker://$repository:$tag" >&2
 done
+[ -z "${DIGEST_FILE:-}" ] || cp "$oci/digest" "$DIGEST_FILE"
 printf '%s\n' "${tags[@]/#/$repository:}"
