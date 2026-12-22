@@ -68,6 +68,9 @@ let
           cp ${includeTex texInputs} custom.tex
           # fontconfig writes its cache to HOME, outside of the build directory without sandbox
           export HOME=$TMPDIR
+          # ConTeXt writes its font cache there as well, the format is read from the package;
+          # without sandbox the store is writable, parallel builds would share the cache
+          export TEXMFCACHE="$TMPDIR/texmf-cache;${texlive-context}/share/texmf-var"
           docdir-export-pdf ./. "${buildId}" "${toString deploy}" "${toString withIdentifierRegister}"
           runHook postBuild
         '';
