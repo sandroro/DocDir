@@ -3,7 +3,7 @@
   xmlns:dd="http://docdir.esg-gmbh.de"
   xmlns:saxon="http://saxon.sf.net/"
   version="2.0">
-  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" saxon:next-in-chain="1_auto-link-glo.xslt" />
+  <xsl:output method="xml" indent="no" omit-xml-declaration="yes" />
 
   <xsl:variable name="root" select="/"/>
   <xsl:key name="shortName" match="dd:item" use="dd:meta/dd:shortName"/>

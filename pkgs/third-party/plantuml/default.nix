@@ -1,12 +1,15 @@
 { lib, stdenv, fetchurl, makeWrapper, jre, graphviz }:
 
 stdenv.mkDerivation rec {
-  version = "1.2022.12";
+  # 1.2026.2 up to 1.2026.10 do not parse the SDL shapes of activity diagrams (:text]), see the check below
+  version = "1.2026.1";
   pname = "plantuml";
 
   src = fetchurl {
-    url = "https://github.com/plantuml/plantuml/releases/download/v${version}/plantuml-pdf-${version}.jar";
-    sha256 = "sha256-smxdHluEVJxga03aAu4WmTtbPsAKTckHsHn+aUNrtcg=";
+    # the release jar, plantuml of nixpkgs is built with a full JDK as runtime
+    # DocDir does not render PDF with PlantUML, the variant plantuml-pdf is not needed
+    url = "https://github.com/plantuml/plantuml/releases/download/v${version}/plantuml-${version}.jar";
+    hash = "sha256-icEWFooqD3z1KS4RYXuiKr10P4kZFPH+xbycfSV7MJI=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -23,6 +26,12 @@ stdenv.mkDerivation rec {
       --add-flags "-jar $out/lib/plantuml.jar"
 
     $out/bin/plantuml -help
+
+    # an SDL shape ends the activity, also at the end of a fork (doc/DD, chapter Pipeline)
+    printf '%s\n' @startuml start fork ':a;' 'fork again' ':b]' endfork ':c;' stop @enduml \
+      | $out/bin/plantuml -pipe -tsvg > sdl.svg
+    grep -q '>b<' sdl.svg
+    grep -q '>c<' sdl.svg
   '';
 
   meta = with lib; {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -eu
 
-saxonb testInput.xml parse-url.xslt >out.xml
+saxon testInput.xml parse-url.xslt >out.xml
 diff out.xml testOutputExpc.xml
 rm out.xml

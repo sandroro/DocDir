@@ -43,7 +43,7 @@
       </xsl:if>
       <xsl:apply-templates select="." mode="relation-check-msg" />
     </xsl:variable>
-    <xsl:if test="count(exsl:node-set($msg)/*) &gt; 0" >
+    <xsl:if test="count($msg/*) &gt; 0" >
       <xsl:apply-templates select="." mode="annotation">
         <xsl:with-param name="text">
           <xsl:copy-of select="$msg" />

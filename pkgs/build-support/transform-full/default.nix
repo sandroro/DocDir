@@ -4,7 +4,7 @@
 , pipeline
 , rnv
 , lib
-, saxonb
+, saxon
 , libxml2
 , xslt-url-parser
 , time
@@ -21,6 +21,7 @@ let
       cp ${xslt-url-parser}/lib/xslt/url-parser.xslt .
       cp ${./. + "/${name}"}/* ${./lib}/* .
       mkdir -p $out/nix-support
+      # saxon INPUT XSLT... runs the stylesheets one after another in one Java process, each on the output of the previous one
       saxon() {
         local IN_SIZE
         IN_SIZE=$(stat -c %s "$1")
@@ -28,7 +29,7 @@ let
         ${time}/bin/time \
           -f "real %e s\nuser %U s\nsystem %S s\nmax_res %M KiB" \
           -a -o $out/nix-support/"$2".metrics \
-          ${saxonb}/bin/saxonb -w2 "$@"
+          ${saxon}/bin/saxon-chain "$@"
       }
       c14n() {
         ${core}/bin/docdir-c14n
@@ -72,7 +73,7 @@ in
       buildPhase = ''
         runHook preBuild
         # modifies the document content (visible changes)
-        saxon ${src}/fragment.full.xml 1_auto-link-shortNames.xslt \
+        saxon ${src}/fragment.full.xml 1_auto-link-shortNames.xslt 1_auto-link-glo.xslt 2_handle-txt-links.xslt 3_add-inv-relations.xslt 4_auto-bib.xslt \
         | c14n > $out/fragment.full.xml
         runHook postBuild
       '';
@@ -110,7 +111,7 @@ in
         runHook preBuild
         cp ${pipeline.includeXslt xsltInputs'} project.xslt
         # performs pre-calculations (datastructure) for better processing
-        saxon ${src}/fragment.full.xml 1_parse-url.xslt \
+        saxon ${src}/fragment.full.xml 1_parse-url.xslt 2_self-path.xslt 3_resolve-urls.xslt \
         | c14n > $out/fragment.full.xml
         runHook postBuild
       '';
@@ -164,7 +165,7 @@ in
         runHook preBuild
         cp ${pipeline.includeXslt xsltInputs} project.xslt
         # adds annotations
-        saxon ${src}/fragment.full.xml 1_index.xslt \
+        saxon ${src}/fragment.full.xml 1_index.xslt 2_placeholder.xslt 8_mk-label.xslt 9_markdown.xslt \
         | c14n > $out/fragment.full.xml
         runHook postBuild
       '';
@@ -191,7 +192,7 @@ in
         meta;
       buildPhase = ''
         runHook preBuild
-        saxon ${src}/fragment.full.xml 1_dereference.xslt > 1.xml
+        saxon ${src}/fragment.full.xml 1_dereference.xslt 2_filter-view.xslt 3_unpack-ref.xslt > 1.xml
         ${libxslt}/bin/xsltproc --stringparam urn "${urns}" select-fragment.xslt 1.xml \
         | c14n > $out/fragment.full.xml
         runHook postBuild

@@ -48,7 +48,7 @@ echo -n "</tgts>" >> "$ANNOS"
 
 # create lookup xml for annotations
 TGTS=$(mktemp)
-saxonb "$ANNOS" "$DOCDIR_COMPILE_WORKDIR_LIB/annotations.xslt" "+annotations=$DIR/annotations" > "$TGTS"
+saxon "$ANNOS" "$DOCDIR_COMPILE_WORKDIR_LIB/annotations.xslt" "+annotations=$DIR/annotations" > "$TGTS"
 
 docdir-include "$DIR/HEAD" \
 | docdir--store-include - "$DIR/entities" "$DIR/annotations" "$TGTS" \

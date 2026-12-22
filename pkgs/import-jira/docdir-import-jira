@@ -47,5 +47,6 @@ URL="$1"
 shift
 
 set -o xtrace
-jq --arg jql "$JQL" --arg jiraurl "$URL" --argfile metaAttr "$META_ATTR" -f "${JQFILTER:-./issue2fragment.jq}" -s "$@" \
+# --argfile was removed in jq 1.7, meta.json is one small value
+jq --arg jql "$JQL" --arg jiraurl "$URL" --argjson metaAttr "$(cat "$META_ATTR")" -f "${JQFILTER:-./issue2fragment.jq}" -s "$@" \
   | tree2dir

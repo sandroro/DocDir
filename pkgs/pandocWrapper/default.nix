@@ -1,5 +1,5 @@
 { pandoc
-, runCommandNoCC
+, runCommand
 , buildEnv
 , texlive-context
 , lib
@@ -10,7 +10,7 @@
 , plugins ? [ ]
 }:
 let
-  data = runCommandNoCC "pandoc-docdir" {} ''
+  data = runCommand "pandoc-docdir" {} ''
     mkdir -p $out
     cp -r ${./data}/* $out/.
     substituteInPlace $out/defaults/docdir-pdf.yaml \
@@ -23,7 +23,7 @@ let
     ] ++ plugins;
   };
 
-  self = runCommandNoCC cmd {
+  self = runCommand cmd {
     nativeBuildInputs = [
       makeWrapper
       # dev env
@@ -32,7 +32,7 @@ let
     ];
     passthru.defaults = lib.importJSON ./data/defaults/docdir-pdf.yaml;
     passthru.mkDerivation = lib.makeOverridable ({ src, input ? "main.md", output ? "document.pdf", extraArgs ? [ "-d docdir-pdf" ], buildInputs ? []}:
-      runCommandNoCC "pandoc-${output}" {
+      runCommand "pandoc-${output}" {
         buildInputs = [
           self
         ] ++ buildInputs;
