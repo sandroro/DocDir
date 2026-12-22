@@ -21,6 +21,18 @@ Tags:
 
 A release pushes the tag `vX.Y.Z` and moves the tag `vX`, the action `@vX` uses the image `vX`, see the next chapter.
 
+Tags can be moved, a digest can not.
+The workflow which publishes an image signs an attestation for its digest, which names the repository, the commit and the workflow.
+It is checked with the GitHub CLI before a digest is used, e.g. for release `v1.2.3`:
+
+```
+gh attestation verify oci://ghcr.io/sandroro/docdir@sha256:<digest> --repo sandroro/DocDir \
+  --signer-workflow sandroro/DocDir/.github/workflows/image.yml \
+  --source-ref refs/tags/v1.2.3 --source-digest <commit> --deny-self-hosted-runners
+```
+
+Release `v1.0.0` has no attestation.
+
 The image is the package `docker-image` of the flake, built with `dockerTools.streamLayeredImage`:
 
 ```

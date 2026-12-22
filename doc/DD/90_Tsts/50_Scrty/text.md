@@ -2,7 +2,7 @@
 
 The checks `workflows` and `secrets` are part of `checks`:
 
-* `workflows` checks the GitHub workflows with `actionlint` and the workflows and the Dependabot configuration with `zizmor` (persona `pedantic`).
+* `workflows` checks the GitHub workflows with `actionlint`, the workflows and the Dependabot configuration with `zizmor` (persona `pedantic`) and the scripts of the image workflows with `shellcheck`.
 * `secrets` searches the sources for credentials with `gitleaks`.
 
 The workflows follow these rules, `zizmor` reports violations:
@@ -11,6 +11,7 @@ The workflows follow these rules, `zizmor` reports violations:
 * The workflow token has no permissions by default, each job requests the permissions it needs, with a comment why.
 * `actions/checkout` does not store the token in `.git/config`.
 * Values of events are passed to scripts as environment variables, not as `${{ }}` expressions.
+* Signing is a job of its own, the job which builds has no permission for it.
 * Workflows which publish do not restore caches, the workflow `image` builds without the Nix cache.
 
 The workflow `security` searches the lock files of the Rust and Node packages (`Cargo.lock`, `yarn.lock`) for known vulnerabilities with `osv-scanner`.
