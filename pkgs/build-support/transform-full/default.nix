@@ -21,7 +21,7 @@ let
       cp ${xslt-url-parser}/lib/xslt/url-parser.xslt .
       cp ${./. + "/${name}"}/* ${./lib}/* .
       mkdir -p $out/nix-support
-      # saxon INPUT XSLT... runs the stylesheets one after another, each on the output of the previous one
+      # saxon INPUT XSLT... runs the stylesheets one after another in one Java process, each on the output of the previous one
       saxon() {
         local IN_SIZE
         IN_SIZE=$(stat -c %s "$1")
@@ -29,16 +29,7 @@ let
         ${time}/bin/time \
           -f "real %e s\nuser %U s\nsystem %S s\nmax_res %M KiB" \
           -a -o $out/nix-support/"$2".metrics \
-          $SHELL -euc '
-            in=$1
-            shift
-            while [ $# -gt 1 ]; do
-              ${saxon}/bin/saxon -warnings:fatal "$in" "$1" > "chain-$1.xml"
-              in=chain-$1.xml
-              shift
-            done
-            exec ${saxon}/bin/saxon -warnings:fatal "$in" "$1"
-          ' saxon "$@"
+          ${saxon}/bin/saxon-chain "$@"
       }
       c14n() {
         ${core}/bin/docdir-c14n

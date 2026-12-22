@@ -28,6 +28,16 @@
         (system: t: t.checks // {
           # shellcheck while building
           cli = self.packages.${system}.docdir;
+          # Saxon uses its class data sharing archive: the JVM warns if a jar differs from the archive
+          saxon-cds =
+            let pkgs = pkgsFor system; in
+            pkgs.runCommandLocal "saxon-cds" { } ''
+              echo '<a/>' > in.xml
+              echo '<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0"><xsl:template match="/"><b/></xsl:template></xsl:stylesheet>' > in.xslt
+              ${pkgs.docdir.saxon}/bin/saxon in.xml in.xslt 2> warnings | grep -q '<b/>'
+              if [ -s warnings ]; then cat warnings; exit 1; fi
+              touch "$out"
+            '';
           # the tools in the Docker image stay below 1.75 GiB, see doc/DD, chapter Docker Image
           image-size =
             let
