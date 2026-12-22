@@ -6,7 +6,7 @@ Test your layout with `test.tex`.
 
 - allow the directory environment with local environment variables: `direnv allow`
 - `setup[your format you want to test]` in test.tex
-- redo figures.tex if necessary
+- convert the artwork if necessary: `rsvg-convert --format=pdf --output=docdir.pdf "$ARTWORK"/docdir.svg`
 - symbolically link your `setup_<>.tex` file from the subfolders into this folder
 - build test.tex via `context test.tex`
 - open `test.pdf` with an pdf viewer
