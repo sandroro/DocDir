@@ -51,6 +51,12 @@
     HOME="$TMPDIR" "$out"/bin/context "''${engine[@]}" --make en > "$TMPDIR"/make-format.log \
       || { cat "$TMPDIR"/make-format.log; exit 1; }
     find "$out"/share/texmf-var/luatex-cache -path '*/formats/luatex/cont-en.fmt' | grep -q .
+
+    # the font database, otherwise each run of the PDF export scans the fonts: a lookup by name makes it
+    (cd "$TMPDIR" && echo '\starttext \definedfont[name:lmroman10regular] x \stoptext' > names.tex \
+      && HOME="$TMPDIR" "$out"/bin/context "''${engine[@]}" --batchmode names > names.log) \
+      || { cat "$TMPDIR"/names.log; exit 1; }
+    find "$out"/share/texmf-var/luatex-cache -path '*/fonts/data/names.tmc' | grep -q .
   '';
 
   meta = {
