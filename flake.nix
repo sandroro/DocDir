@@ -38,6 +38,10 @@
               if [ -s warnings ]; then cat warnings; exit 1; fi
               touch "$out"
             '';
+          # the documentation of DocDir uses more features than the golden examples, e.g. PlantUML activity diagrams
+          doc-DD = (pkgsFor system).linkFarm "doc-DD" (map
+            (output: { name = output; path = (pkgsFor system).docdir.doc.DD.${output}; })
+            [ "pdf" "html" ]);
           # the tools in the Docker image stay below 1.75 GiB, see doc/DD, chapter Docker Image
           image-size =
             let

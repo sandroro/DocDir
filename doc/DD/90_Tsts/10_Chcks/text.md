@@ -14,9 +14,12 @@ Additional checks:
 * `action` runs the scripts of `action.yml` with a `docker` which records its arguments, see `tests/action-test.sh`:
   the image of each kind of ref, the arguments of each input and that the netrc file is removed.
 * `image-size` fails if the tools of the Docker image exceed 1.75 GiB.
+* `doc-DD` builds PDF and HTML of this documentation, which uses more than the golden examples, e.g. activity diagrams of PlantUML.
 * `saxon-cds` fails if the JVM of Saxon warns, e.g. because its class data sharing archive does not match the jars.
 * `gather-jira` downloads the issues of `tests/fixtures/jira` from a local Jira (`tests/jira-mock.py`) into a cache entry.
   It checks paging, the manifest, that the credentials are neither in the cache nor in the log and that a failed download keeps the entry.
 
 The tests of `nix-prefetch-urls` and `gather-doors` need network access or a DOORS installation and are not part of `checks`.
 
+`tests/bench.sh [DOC...]` measures the stages of documents, e.g. `tests/bench.sh examples.WorkingDir DD`.
+It builds each stage again and prints its time, the stages record their run times in `nix-support` as well.

@@ -169,6 +169,7 @@ On a branch `feature/framework-updates`, one pull request each, smallest first:
    The templates avoid what LMTX dropped (memory streams, defaults of `\MPvar`), MkIV stays.
 6. Performance: Saxon-HE starts slower than Saxon-B.
    A chain of stylesheets runs in one Java process (`saxon-chain`), the classes come from a class data sharing archive.
+   `tests/bench.sh` measures the stages, `doc-DD` checks the documentation of DocDir.
 
 Changes of golden files are reviewed and explained per pull request.
 
