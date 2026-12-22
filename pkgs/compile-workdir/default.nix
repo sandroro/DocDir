@@ -198,10 +198,8 @@ let
         buildPhase = ''
           runHook preBuild
           docdir-store-dump "${src}" > 1.xml
-          time {
-            ${saxon}/bin/saxon 1.xml "${./lib/full}/check-alias.xslt" > 2.xml
-            ${saxon}/bin/saxon 2.xml "${./lib/full}/check-uniqueID.xslt"
-          } | ${core}/bin/docdir-c14n > fragment.full.xml
+          time ${saxon}/bin/saxon-chain 1.xml "${./lib/full}/check-alias.xslt" "${./lib/full}/check-uniqueID.xslt" \
+          | ${core}/bin/docdir-c14n > fragment.full.xml
 
           runHook postBuild
         '';

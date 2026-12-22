@@ -167,6 +167,9 @@ On a branch `feature/framework-updates`, one pull request each, smallest first:
 4. Saxon-B 8.8 → Saxon-HE 12: `saxon:next-in-chain` replaced, Java 21, no Java 8 runtime in the image.
 5. ConTeXt MkIV → LMTX: deferred, see Later.
    The templates avoid what LMTX dropped (memory streams, defaults of `\MPvar`), MkIV stays.
+6. Performance: Saxon-HE starts slower than Saxon-B.
+   A chain of stylesheets runs in one Java process (`saxon-chain`), the classes come from a class data sharing archive.
+   `tests/bench.sh` measures the stages, `doc-DD` checks the documentation of DocDir.
 
 Changes of golden files are reviewed and explained per pull request.
 
