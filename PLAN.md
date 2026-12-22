@@ -157,10 +157,23 @@ Alternative considered: an image without Nix, running the stage scripts directly
 Smaller, but duplicates the build logic of all stages.
 It can replace the image later without changing the interface.
 
+## E - Framework updates
+
+On a branch `feature/framework-updates`, one pull request each, smallest first:
+
+1. Remaining API changes: `texlive.withPackages`, `runCommand`, unrtf from nixpkgs with the DocDir patches.
+2. jq 1.6 → 1.8, the patches `sha256` and `pretty` ported.
+3. PlantUML 1.2022 → 1.2026, the release jar with `docdir.jre`.
+4. Saxon-B 8.8 → Saxon-HE 12: `saxon:next-in-chain` replaced, Java 21, no Java 8 runtime in the image.
+5. ConTeXt MkIV → LMTX: deferred, see Later.
+   The templates avoid what LMTX dropped (memory streams, defaults of `\MPvar`), MkIV stays.
+
+Changes of golden files are reviewed and explained per pull request.
+
 ## Later
 
-- ConTeXt LMTX
-- Saxon-HE 12 instead of Saxon-B 8.8
+- ConTeXt LMTX: the version of TeX Live 2025 (2026.02.19) counts one page too many in `\totalnumberofpages`, even in a minimal document.
+  Templates of projects are MkIV code and may break.
 - image without Nix
 - GitHub Marketplace: a repository `docdir-action` with `action.yml` only, which calls `sandroro/DocDir@vX`.
   The Marketplace refuses repositories with workflows, the logic, tests and the coupling to the image stay in DocDir.
