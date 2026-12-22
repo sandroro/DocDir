@@ -19,11 +19,14 @@
     chmod a-w $jar
     # CDS checks the time of the jars, the store sets it to 1
     find $out/share/java -name '*.jar' -exec touch --date=@1 {} +
-    # the archive of the classes loaded by typical stylesheets, the classpath must be the same at run time
+    # a static archive of the classes loaded by typical stylesheets, of the JDK as well:
+    # docdir.jre has no archive of its own, the classpath must be the same at run time
     jsa=$out/share/java/saxon.jsa
-    ${jre}/bin/java -XX:ArchiveClassesAtExit=$jsa -Xlog:cds=info:file=cds.log -jar $jar -warnings:fatal \
+    ${jre}/bin/java -XX:DumpLoadedClassList=classes.lst -jar $jar -warnings:fatal \
       ${./train/in.xml} ${./chain.xslt} chain="file://${./train/a.xslt} file://${./train/b.xslt}" > /dev/null
-    test -s $jsa || { grep -v 'Skipping' cds.log; exit 1; }
+    ${jre}/bin/java -Xshare:dump -XX:SharedClassListFile=classes.lst -XX:SharedArchiveFile=$jsa \
+      -Xlog:cds=warning:file=cds.log -jar $jar > /dev/null \
+      || { grep -v 'Skipping' cds.log; exit 1; }
 
     # warnings of the JVM go to stdout by default, into the result
     makeWrapper ${jre}/bin/java $out/bin/saxon \
