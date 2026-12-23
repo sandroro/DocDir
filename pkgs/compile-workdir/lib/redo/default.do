@@ -29,6 +29,7 @@ function object {
     redo-ifchange "$2.dot"
     dot -Tsvg "$2.dot" -o "$3"
   elif [ -f "$2.pikchr" ]; then
+    redo-ifchange "$2.pikchr"
     pikchr --svg-only "$2.pikchr" \
     | docdir-c14n > "$3"
   elif [ -f "$2.mermaid" ]; then

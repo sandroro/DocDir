@@ -10,3 +10,4 @@ The following object files can be included to DocDir:
 * *object.mermaid*
 * *object.pikchr*
 * *object.ditaa*
+* *object.dot*
