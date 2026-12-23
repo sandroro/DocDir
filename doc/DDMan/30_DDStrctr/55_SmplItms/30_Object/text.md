@@ -7,5 +7,6 @@ The following object files can be included to DocDir:
 
 * *object.jpeg*
 * *object.plantuml*
+* *object.mermaid*
 * *object.pikchr*
 * *object.ditaa*

@@ -39,6 +39,8 @@ let
     handDrawnSeed = 1;
     # the font of the PDF export, the layout depends on it
     fontFamily = "DejaVu Sans";
+    # the background is translucent by default, the edge would cross out its text
+    themeCSS = ".edgeLabel rect { opacity: 1; }";
     # can not be changed by a diagram: the defaults of Mermaid and the settings above, which the export relies on
     secure = [ "secure" "securityLevel" "startOnLoad" "maxTextSize" "suppressErrorRendering" "maxEdges" ]
       ++ [ "htmlLabels" "deterministicIds" "handDrawnSeed" ];

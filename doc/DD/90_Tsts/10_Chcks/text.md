@@ -13,7 +13,7 @@ Additional checks:
 * `cli` builds the command line `docdir`, which runs `shellcheck`.
 * `action` runs the scripts of `action.yml` with a `docker` which records its arguments, see `tests/action-test.sh`:
   the image of each kind of ref, the arguments of each input and that the netrc file is removed.
-* `image-size` fails if the tools of the Docker image exceed 1.75 GiB.
+* `image-size` fails if the tools of the Docker image exceed 2.5 GiB.
 * `doc-DD` builds PDF and HTML of this documentation, which uses more than the golden examples, e.g. activity diagrams of PlantUML.
 * `saxon-cds` fails if the JVM of Saxon warns, e.g. because its class data sharing archive does not match the jars.
 * `gather-jira` downloads the issues of `tests/fixtures/jira` from a local Jira (`tests/jira-mock.py`) into a cache entry.

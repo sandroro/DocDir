@@ -18,3 +18,6 @@ if redo Syntax/object 2> syntax.log; then exit 1; fi
 grep 'Parse error' syntax.log
 if redo Formula/object 2> formula.log; then exit 1; fi
 grep 'formulas are not supported' formula.log
+echo '<svg xmlns="http://www.w3.org/2000/svg"><foreignObject>text</foreignObject></svg>' > html.svg
+if xsltproc "$out"/lib/docdir-compile-workdir/mermaid.xslt html.svg 2> html.log; then exit 1; fi
+grep 'contains HTML' html.log

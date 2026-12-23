@@ -19,6 +19,9 @@ cp -r "$repo/tests/fixtures/config" "$work/doc"
 cp -r "$repo/tests/fixtures/doors" "$work/doors"
 # a text which is not built in the image, all stages of Spec are built in the container
 echo "Built in the container." >> "$work/doc/docs/Spec/1_Intro/text.md"
+# a Mermaid diagram, its browser runs as root and without the sandbox of Nix
+mermaid="$repo/pkgs/compile-workdir"
+cp -r "$mermaid/test/Mermaid" "$work/doc/docs/Spec/3_Mermaid"
 # two PDFs are built in parallel
 sed -i '/^src = "docs\/Index"$/{n;s/.*/outputs = ["pdf", "html"]/}' "$work/doc/docdir.toml"
 grep -A 2 '^\[documents.Index\]' "$work/doc/docdir.toml" | grep -q '"pdf"'
@@ -39,7 +42,11 @@ if grep -a 'make luatex format' "$work/build.log"; then
 fi
 grep -q 'Built in the container.' "$work/doc/dist/Spec/html/Spec.html"
 grep -q DEMO-1 "$work/doc/dist/Index/html/Reqs.html"
-cmp "$work"/doc/dist/Spec/html/objects/*.svg "$repo/tests/fixtures/external-objects/logo.svg"
+objects="$work/doc/dist/Spec/html/objects"
+cmp "$objects/$(sha256sum < "$repo/tests/fixtures/external-objects/logo.svg" | cut -d ' ' -f 1).svg" \
+  "$repo/tests/fixtures/external-objects/logo.svg"
+echo "build: the diagram is the same as in the sandbox of Nix"
+cmp "$objects/$(sha256sum < "$mermaid/fixtures/Mermaid/object" | cut -d ' ' -f 1).svg" "$mermaid/fixtures/Mermaid/object"
 
 echo "build: the outputs belong to the owner of the working directory"
 if find "$work/doc" ! -user "${owner%:*}" | grep .; then
