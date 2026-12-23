@@ -67,6 +67,7 @@ let
     gather-user = callPackage ./pkgs/gather-user { };
     jq = callPackage ./pkgs/third-party/jq { inherit (final) jq; };
     plantuml = callPackage ./pkgs/third-party/plantuml { };
+    mermaid = callPackage ./pkgs/third-party/mermaid { };
     jqPkgs = callPackage ./pkgs/jqPkgs { };
     jqWrapper = callPackage ./pkgs/jqWrapper { };
     json2ics = callPackage ./pkgs/json2ics { };

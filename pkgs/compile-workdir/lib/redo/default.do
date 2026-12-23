@@ -31,6 +31,11 @@ function object {
   elif [ -f "$2.pikchr" ]; then
     pikchr --svg-only "$2.pikchr" \
     | docdir-c14n > "$3"
+  elif [ -f "$2.mermaid" ]; then
+    redo-ifchange "$2.mermaid"
+    # stops at syntax errors, the stylesheet at content which would get lost in the PDF
+    mmdc --input "$2.mermaid" --output - --outputFormat svg \
+    | xsltproc "$DOCDIR_COMPILE_WORKDIR_LIB"/mermaid.xslt - > "$3"
   elif [ -f "$2.svg" ]; then
     cp --reflink=auto "$2.svg" "$3"
   elif [ -f "$2.jpeg" ]; then

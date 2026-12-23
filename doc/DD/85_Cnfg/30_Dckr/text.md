@@ -43,12 +43,14 @@ All documents of `tests/fixtures/config` are built with all outputs while buildi
 The inputs of their stages are part of the image and registered in its Nix database, other documents are built with the same tools.
 The image uses its own `nix.conf`: no sandbox, no build users and no substituters.
 
-The image is about 0.7 GB compressed, the tools of the build about 1.5 GiB.
-The check `image-size` keeps the tools below 1.75 GiB, `nix path-info -rSh $(nix build --print-out-paths .#docker-image.buildInputs)` shows their size.
+The image is about 1 GB compressed, the tools of the build about 2 GiB.
+The check `image-size` keeps the tools below 2.5 GiB, `nix path-info -rSh $(nix build --print-out-paths .#docker-image.buildInputs)` shows their size.
 To keep the image small:
 
 * Saxon-HE, plantuml, ditaa and jing-trang share one Java runtime (`docdir.jre`), made with `jlink` from the needed modules only.
+* Mermaid needs a browser, the headless shell of Chromium is used instead of the complete Chromium.
+  Unused modules of `mermaid-cli` are removed.
 * ConTeXt is installed without documentation.
 * SVG figures are converted with `rsvg-convert` instead of Inkscape, see chapter PDF Export.
 
-The largest remaining parts are pandoc, ConTeXt, Python and the Java runtime.
+The largest remaining parts are Mermaid with its browser (about 0.7 GiB), pandoc, ConTeXt, Python and the Java runtime.
