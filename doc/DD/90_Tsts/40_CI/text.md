@@ -18,6 +18,15 @@ It pushes with `pkgs/docker-image/push.sh` and `skopeo`, which compresses the la
 The layers are compressed into an OCI directory before the upload, otherwise `skopeo` reuses uncompressed layers of the same content in the registry.
 Afterwards the job `attest` signs an attestation for the digest of the image, see chapter Docker Image.
 
+The workflow `release` publishes a release of the latest commit of `main`.
+It is started manually with the version `X.Y.Z` after `develop` is merged into `main` and `ci` succeeded for the merge commit:
+
+1. It checks the version, that no newer version `vX.*` exists and the result of `ci`.
+2. It creates the tag `vX.Y.Z` and starts the workflow `image` for it, tags created by a workflow do not start other workflows.
+3. After the image is published it moves the tag `vX` and creates the GitHub release with the description of the pull request merged into `main`.
+
+If it fails it can be started again with the same version, as long as `main` did not change.
+
 The workflow `update-golden` runs `nix run .#update-golden` and commits the changed golden files to the branch.
 It is started manually for a branch or by adding the label `update-golden` to a pull request.
 It refuses to run on `main` and `develop`.

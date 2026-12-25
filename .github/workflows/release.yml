@@ -1,0 +1,146 @@
+# Releases the latest commit of main as vX.Y.Z: tag, Docker image, tag vX and GitHub release.
+# Start it manually after develop is merged into main and ci succeeded, see doc/DD, chapter GitHub Workflows.
+# After a failure it can be started again with the same version, as long as main did not change.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without v, e.g. 1.2.0
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    # longer than the workflow image
+    timeout-minutes: 240
+    permissions:
+      contents: write # create the tags and the release
+      actions: write # read the result of ci, start image
+      pull-requests: read # description of the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      # nothing is changed before all checks succeeded
+      - name: Check
+        id: check
+        run: |
+          if ! [[ $VERSION =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::the version has to be X.Y.Z, e.g. 1.2.0"
+            exit 1
+          fi
+          tag=v$VERSION
+          major=${tag%%.*}
+          commit=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+
+          tags=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/$major." --jq '.[].ref | ltrimstr("refs/tags/")')
+          exists=false
+          if grep -qxF "$tag" <<< "$tags"; then
+            exists=true
+            # the commit API resolves annotated tags
+            if [ "$(gh api "repos/$GH_REPO/commits/refs%2Ftags%2F$tag" --jq .sha)" != "$commit" ]; then
+              echo "::error::$tag exists already for another commit than main"
+              exit 1
+            fi
+          fi
+          # vX would move to an older version
+          newest=$(printf '%s\n' "$tags" "$tag" | sort -V | tail -n 1)
+          if [ "$newest" != "$tag" ]; then
+            echo "::error::$newest is newer than $tag"
+            exit 1
+          fi
+
+          ci=$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?branch=main&head_sha=$commit" \
+            --jq '.workflow_runs[0].conclusion // "not finished"')
+          if [ "$ci" != success ]; then
+            echo "::error::ci of $commit on main: $ci"
+            exit 1
+          fi
+
+          {
+            echo "tag=$tag"
+            echo "major=$major"
+            echo "commit=$commit"
+            echo "exists=$exists"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create tag
+        if: steps.check.outputs.exists == 'false'
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+          COMMIT: ${{ steps.check.outputs.commit }}
+        run: |
+          object=$(gh api "repos/$GH_REPO/git/tags" -f tag="$TAG" -f message="DocDir $VERSION" \
+            -f object="$COMMIT" -f type=commit --jq .sha)
+          gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$object" --silent
+
+      # tags created with the workflow token do not start other workflows
+      - name: Publish image
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          runs() {
+            gh api "repos/$GH_REPO/actions/workflows/image.yml/runs?branch=$TAG&event=workflow_dispatch" \
+              --jq '.workflow_runs[0].id // 0'
+          }
+          previous=$(runs)
+          gh workflow run image.yml --ref "refs/tags/$TAG"
+          run=$previous
+          for _ in {1..30}; do
+            sleep 5
+            run=$(runs)
+            [ "$run" = "$previous" ] || break
+          done
+          if [ "$run" = "$previous" ]; then
+            echo "::error::the workflow image did not start"
+            exit 1
+          fi
+          echo "https://github.com/$GH_REPO/actions/runs/$run"
+          # a failed request is repeated, the timeout of the job ends the loop
+          conclusion=
+          until [ -n "$conclusion" ]; do
+            sleep 60
+            conclusion=$(gh api "repos/$GH_REPO/actions/runs/$run" --jq '.conclusion // ""') || conclusion=
+          done
+          if [ "$conclusion" != success ]; then
+            echo "::error::the workflow image ended with $conclusion"
+            exit 1
+          fi
+
+      # after the image: the action @vX uses the image vX
+      - name: Move major tag
+        env:
+          MAJOR: ${{ steps.check.outputs.major }}
+          COMMIT: ${{ steps.check.outputs.commit }}
+        run: |
+          ref=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$MAJOR" --jq ".[].ref | select(. == \"refs/tags/$MAJOR\")")
+          if [ -n "$ref" ]; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$MAJOR" -f sha="$COMMIT" -F force=true --silent
+          else
+            gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$MAJOR" -f sha="$COMMIT" --silent
+          fi
+
+      # the description of the pull request merged into main, followed by the list of changes
+      - name: Create release
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+          COMMIT: ${{ steps.check.outputs.commit }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "the release $TAG exists already"
+            exit 0
+          fi
+          gh api "repos/$GH_REPO/commits/$COMMIT/pulls" \
+            --jq 'map(select(.base.ref == "main" and .merged_at != null))[0].body // ""' > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "DocDir $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --generate-notes
