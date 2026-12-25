@@ -12,6 +12,7 @@
 , rsync
 , csv2json
 , graphviz
+, mermaid
 , file
 , yaml2xml
 , yaml2json
@@ -46,7 +47,7 @@ let
 
   redos = [
     { name = "check.do"; libs = [ findutils jing ]; }
-    { name = "default.do"; libs = [ core ditaa libxslt plantuml graphviz pikchr ]; }
+    { name = "default.do"; libs = [ core ditaa libxslt plantuml graphviz pikchr mermaid ]; }
     { name = "default.xml.do"; libs = [ core ]; }
   ];
 

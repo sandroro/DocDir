@@ -1125,42 +1125,52 @@ S6.0-2.2   • At the lower directoy, add a file called type.txt which only cont
 
 
                                                                                       Page   38 of 56
-                          For internal use only
+                                 For internal use only
 
 
 
 
          7 Figure
-                            Figure 3:   caption ABC
+                                     Figure 3:        caption ABC
  F3-1
 
 
 
 
-                                    Test
-                                   Object
+                                                   Test
+                                                  Object
 
 
 
 
 S7.0-2
-                                  Markdown
-               Markdown                               HTML+SVG
-                                  Formatter
-                Source                                 Output
-                                (markdown.c)
+                                                                                PDF
+
+           WorkingDir            docdir build           DocDir XML
+
+                                                                               HTML
 
 
 
 
-                                    Pikchr
-                                  Formatter
-                                  (pikchr.c)
+S7.0-3
+                                                 Markdown
+                   Markdown                                          HTML+SVG
+                                                 Formatter
+                        Source                                        Output
+                                                (markdown.c)
 
 
 
 
-                                                                 Page   39 of 56
+                                                   Pikchr
+                                                 Formatter
+                                                 (pikchr.c)
+
+
+
+
+                                                                                      Page   39 of 56
                               For internal use only
 
 

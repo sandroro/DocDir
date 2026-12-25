@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<fragment xmlns="http://docdir.esg-gmbh.de" rev="6e15be4c5868c83235d691554a59232c70f9c3c2b8baa1cbb0bcc2bd7c69e61a">
+<fragment xmlns="http://docdir.esg-gmbh.de" rev="244a243aa69922d6b986d607bd9ef7c57726a5141aa68684e285d481606306e7">
   <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
   <item rev="5c5f19221c6cb63b0c29f5187919365b1be0a94a84c2d18cd52d25eb4b3708ca">
     <text>
@@ -62,7 +62,7 @@
 
 </markdown>
   </item>
-  <subfragments rev="6bca0623473fe8a18408502a7998e094b365d59f4f6499d54b04391840c9c97f">
+  <subfragments rev="c69f642b3afcee8d4a9d3b5fdf0e6b7bb2643b46bdeb2e2e52ac72e82902412e">
     <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
     <fragment rev="d264037d6fea4f125e33677730de5c323bf4d8ce404ee8bd52230d84b4572f3e">
       <name>urn:uuid:6b081c61-d080-4d3d-8d5a-48aa88a48d4e</name>
@@ -2901,7 +2901,7 @@ Here is another link to a figure (plantuml) displayed in wide format after page 
       <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:fd23e60d-9664-41ff-8684-ad57899c3331/fragment?rev=44ad131e3b28338a8d0bae144fe60fd7881aa800ab41f6eda6632ca3684908c7</identifier>
       <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
     </fragment>
-    <fragment rev="5073de7a6fcfc3c4a37d35b4d86d54a1bd765ffc76574aaccbd852ddc4c93e8c">
+    <fragment rev="e17030b64d1171277f5a18b0b41bbec8a30efcf77f6cbec4a37f95f4d2526e66">
       <name>urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5</name>
       <item rev="5ed23eac05925820265b78dccabe69092b1a05036b268c57e9cf8517eadae7c5">
         <text>
@@ -2923,7 +2923,7 @@ Here is another link to a figure (plantuml) displayed in wide format after page 
 
 </markdown>
       </item>
-      <subfragments rev="6fc10955e5cdef1d409d8b903e78c62f3989febcc29ffcab9785190c5a40b3c4">
+      <subfragments rev="c1c06d646ec86a4021cbce1eba5c9c58fdd1a0a4d3d6942b83c33fe480843de5">
         <name>urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5</name>
         <fragment rev="aec00eb31fd231e30afab436bdc7c6a6bac892ac6537aea642873761751718fc">
           <name>urn:uuid:1f859555-a2f8-42e7-a6c1-4e4545adfebd</name>
@@ -3014,11 +3014,48 @@ With a second line.</code>
           <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:1f859555-a2f8-42e7-a6c1-4e4545adfebd/fragment?rev=aec00eb31fd231e30afab436bdc7c6a6bac892ac6537aea642873761751718fc</identifier>
           <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
         </fragment>
+        <fragment rev="406a21d595a1a743147e17c3732ad6469616f0a97404f2e27b6a8c84d602e7d8">
+          <name>urn:uuid:e6c02cf2-9025-42d6-8093-faddda5f2760</name>
+          <item rev="d0fd7b4d3d9fa65eb2cfaf570fb2f2644fda0048df799508b78f881df8c80440">
+            <object>
+              <xhtml:img xmlns:xhtml="http://www.w3.org/1999/xhtml" data-dd-fragment-idx="8.2" data-dd-idx="7.0-2" data-dd-idx-type="S" data-dd-section-idx="7.0" data-dd-section-lvl="2" src="objects/1ba54e34c4364773e77e1c01ca2c9b452da45c5610f6381dc8aebd70df82f87e.svg"/>
+            </object>
+            <relations/>
+            <name>urn:uuid:e6c02cf2-9025-42d6-8093-faddda5f2760</name>
+            <alias>Mermaid</alias>
+            <meta>
+              <date>2026-12-23</date>
+            </meta>
+            <alias-path xmlns="" xmlns:dd="http://docdir.esg-gmbh.de">Fig/Mermaid</alias-path>
+            <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:e6c02cf2-9025-42d6-8093-faddda5f2760/item?rev=d0fd7b4d3d9fa65eb2cfaf570fb2f2644fda0048df799508b78f881df8c80440</identifier>
+            <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
+            <markdown xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:xhtml="http://www.w3.org/1999/xhtml">![](objects/1ba54e34c4364773e77e1c01ca2c9b452da45c5610f6381dc8aebd70df82f87e.svg)</markdown>
+          </item>
+          <subfragments rev="ebe146efcfa38cd0f41556cfab58344272868761c01613ab537a160cd2b5ad96">
+            <name>urn:uuid:e6c02cf2-9025-42d6-8093-faddda5f2760</name>
+            <alias-path xmlns="" xmlns:dd="http://docdir.esg-gmbh.de">Fig/Mermaid</alias-path>
+            <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:e6c02cf2-9025-42d6-8093-faddda5f2760/subfragments?rev=ebe146efcfa38cd0f41556cfab58344272868761c01613ab537a160cd2b5ad96</identifier>
+            <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
+          </subfragments>
+          <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="a1f6471394723911c312762d355dba4419ff0e17723ab8ca013fe8cb3fced091">
+            <alias>@origin</alias>
+            <name>urn:uuid:e6c02cf2-9025-42d6-8093-faddda5f2760</name>
+            <reference>docdir:///urn:uuid:e6c02cf2-9025-42d6-8093-faddda5f2760/fragment?rev=406a21d595a1a743147e17c3732ad6469616f0a97404f2e27b6a8c84d602e7d8</reference>
+            <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+            <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+              <origin:relative>doc/examples/WorkingDir/4_Fig/Mermaid</origin:relative>
+              <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/WorkingDir/4_Fig/Mermaid</origin:url>
+            </meta>
+          </annotation>
+          <alias-path xmlns="" xmlns:dd="http://docdir.esg-gmbh.de">Fig/Mermaid</alias-path>
+          <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:e6c02cf2-9025-42d6-8093-faddda5f2760/fragment?rev=406a21d595a1a743147e17c3732ad6469616f0a97404f2e27b6a8c84d602e7d8</identifier>
+          <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
+        </fragment>
         <fragment rev="4c3e342d0d3f633f3c2202a0ddc0b537bd1ace2559de821c50255c5bd1011f73">
           <name>urn:uuid:a19973c7-178d-415b-b85f-25ddfcc6d39e</name>
           <item rev="c4a6d9184610ca87bc5cb7d92988da9093940d58fc72a02a7a7524d1c8a4d57d">
             <object>
-              <xhtml:img xmlns:xhtml="http://www.w3.org/1999/xhtml" data-dd-fragment-idx="8.2" data-dd-idx="7.0-2" data-dd-idx-type="S" data-dd-section-idx="7.0" data-dd-section-lvl="2" src="objects/44de5b2e497932b14c445a059aff1a8c9f5a6307d9e25b9dd39ce4076531f159.svg"/>
+              <xhtml:img xmlns:xhtml="http://www.w3.org/1999/xhtml" data-dd-fragment-idx="8.3" data-dd-idx="7.0-3" data-dd-idx-type="S" data-dd-section-idx="7.0" data-dd-section-lvl="2" src="objects/44de5b2e497932b14c445a059aff1a8c9f5a6307d9e25b9dd39ce4076531f159.svg"/>
             </object>
             <relations/>
             <name>urn:uuid:a19973c7-178d-415b-b85f-25ddfcc6d39e</name>
@@ -3052,13 +3089,13 @@ With a second line.</code>
           <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
         </fragment>
         <alias-path xmlns="" xmlns:dd="http://docdir.esg-gmbh.de">Fig</alias-path>
-        <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5/subfragments?rev=6fc10955e5cdef1d409d8b903e78c62f3989febcc29ffcab9785190c5a40b3c4</identifier>
+        <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5/subfragments?rev=c1c06d646ec86a4021cbce1eba5c9c58fdd1a0a4d3d6942b83c33fe480843de5</identifier>
         <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
       </subfragments>
-      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="e4354a5fbc09f6a2584ef9fee488469320c71adea7ccaa631223a07a9ec5695c">
+      <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="78d4f783433e7d89f69136fed3d8567956b7cde0a2da2237d56f62eea0a58d2b">
         <alias>@origin</alias>
         <name>urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5</name>
-        <reference>docdir:///urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5/fragment?rev=5073de7a6fcfc3c4a37d35b4d86d54a1bd765ffc76574aaccbd852ddc4c93e8c</reference>
+        <reference>docdir:///urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5/fragment?rev=e17030b64d1171277f5a18b0b41bbec8a30efcf77f6cbec4a37f95f4d2526e66</reference>
         <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
         <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
           <origin:relative>doc/examples/WorkingDir/4_Fig</origin:relative>
@@ -3066,7 +3103,7 @@ With a second line.</code>
         </meta>
       </annotation>
       <alias-path xmlns="" xmlns:dd="http://docdir.esg-gmbh.de">Fig</alias-path>
-      <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5/fragment?rev=5073de7a6fcfc3c4a37d35b4d86d54a1bd765ffc76574aaccbd852ddc4c93e8c</identifier>
+      <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:a0071e53-5ec9-432c-a408-456a46d2ecd5/fragment?rev=e17030b64d1171277f5a18b0b41bbec8a30efcf77f6cbec4a37f95f4d2526e66</identifier>
       <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
     </fragment>
     <fragment rev="26f2a8c55889c4c00b0ad6cec1f3d866dcd4b8580899aecddfa12c05063997ff">
@@ -6196,23 +6233,13 @@ See [N/A][1] which is configured to use a german processor for correct hyphenati
       <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
     </fragment>
     <alias-path xmlns="" xmlns:dd="http://docdir.esg-gmbh.de">WorkingDir</alias-path>
-    <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/subfragments?rev=6bca0623473fe8a18408502a7998e094b365d59f4f6499d54b04391840c9c97f</identifier>
+    <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/subfragments?rev=c69f642b3afcee8d4a9d3b5fdf0e6b7bb2643b46bdeb2e2e52ac72e82902412e</identifier>
     <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
   </subfragments>
-  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="9810cf90fa5be3f4d8bd8700e6d7062846b4091bd1512bdf576f756c8b6df039">
-    <alias>@origin</alias>
-    <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
-    <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=6e15be4c5868c83235d691554a59232c70f9c3c2b8baa1cbb0bcc2bd7c69e61a</reference>
-    <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
-    <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
-      <origin:relative>doc/examples/WorkingDir/</origin:relative>
-      <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/WorkingDir/</origin:url>
-    </meta>
-  </annotation>
-  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="9f09c128277e7c3c88a88889fa85d739ebf92ffc1b19fa561e1d63000cf5ee37">
+  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="714b3ebe09ef0f53a29326b3ca9b23c5f48af5a06fa49bff0dabf7828d50473d">
     <alias>@annotation2</alias>
     <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
-    <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=6e15be4c5868c83235d691554a59232c70f9c3c2b8baa1cbb0bcc2bd7c69e61a</reference>
+    <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=244a243aa69922d6b986d607bd9ef7c57726a5141aa68684e285d481606306e7</reference>
     <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation">
       <p>Hello Annotation</p>
       <p>This is a fancy link <a data-dd-auto-label="true" data-dd-def="implicit" href="docdir:///urn:uuid:dfed2f99-412f-4afd-b9d3-c8570850069e/fragment?rel=see">&#xA7;&#x2009;2 Markdown</a>.</p>
@@ -6220,15 +6247,25 @@ See [N/A][1] which is configured to use a german processor for correct hyphenati
     <meta xmlns:foobar="http://docdir.esg-gmbh.de/annotation/foobar">
       <foobar:ans>42</foobar:ans>
     </meta>
-    <annotation rev="ca8906265a2a37b7b5090827b3c9516869c03db96302d3957faa954f6e92ad84">
+    <annotation rev="5d38a1e1ec61f68e1c2bcf2fee0390083d8b1921069992bb3cd7c91b39d27445">
       <alias>@annotation2/@nested</alias>
       <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
-      <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/annotation?rev=9f09c128277e7c3c88a88889fa85d739ebf92ffc1b19fa561e1d63000cf5ee37</reference>
+      <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/annotation?rev=714b3ebe09ef0f53a29326b3ca9b23c5f48af5a06fa49bff0dabf7828d50473d</reference>
       <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
       <meta/>
     </annotation>
   </annotation>
+  <annotation xmlns="http://docdir.esg-gmbh.de/annotation" rev="ae81842c79a52ca17de178c9d33c751c600f2aa2dbce513e8190b4d5b7a17937">
+    <alias>@origin</alias>
+    <name>urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9</name>
+    <reference>docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=244a243aa69922d6b986d607bd9ef7c57726a5141aa68684e285d481606306e7</reference>
+    <dda:text xmlns="http://www.w3.org/1999/xhtml" xmlns:dda="http://docdir.esg-gmbh.de/annotation"/>
+    <meta xmlns:origin="http://docdir.esg-gmbh.de/annotation/origin">
+      <origin:relative>doc/examples/WorkingDir/</origin:relative>
+      <origin:url>https://github.com/ESG-Elektroniksystem-und-Logistik-GmbH/DocDir/blob/main/doc/examples/WorkingDir/</origin:url>
+    </meta>
+  </annotation>
   <alias-path xmlns="" xmlns:dd="http://docdir.esg-gmbh.de">WorkingDir</alias-path>
-  <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=6e15be4c5868c83235d691554a59232c70f9c3c2b8baa1cbb0bcc2bd7c69e61a</identifier>
+  <identifier xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">docdir:///urn:uuid:1bb5fe89-2eae-4499-a2a7-235e3ee983f9/fragment?rev=244a243aa69922d6b986d607bd9ef7c57726a5141aa68684e285d481606306e7</identifier>
   <language xmlns="" xmlns:dd="http://docdir.esg-gmbh.de" xmlns:saxon="http://saxon.sf.net/">en_US</language>
 </fragment>

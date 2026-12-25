@@ -62,6 +62,7 @@ WorkingDir can natively be filled with a **wide range of content types**:
 - PDF
 - files which are converted to images
     - PlantUML
+    - Mermaid
     - ditaa
     - DOT
     - Pikchr

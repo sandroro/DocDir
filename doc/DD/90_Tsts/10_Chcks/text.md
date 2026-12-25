@@ -10,10 +10,12 @@ Additional checks:
 * `csf2x` and `json2ics` run the converters with their test data.
 * `config` builds the documents of `tests/fixtures/config/docdir.toml` and checks the template, the collection with a Jira and a DOORS source, the external object from the cache and the outputs.
   It also checks that invalid configurations are refused.
+* `auto-link-glo` checks which abbreviations and terms are linked in the texts of `tests/fixtures/auto-link-glo`:
+  case, plural, the longest match, punctuation, Unicode and a text with thousands of matches.
 * `cli` builds the command line `docdir`, which runs `shellcheck`.
 * `action` runs the scripts of `action.yml` with a `docker` which records its arguments, see `tests/action-test.sh`:
   the image of each kind of ref, the arguments of each input and that the netrc file is removed.
-* `image-size` fails if the tools of the Docker image exceed 1.75 GiB.
+* `image-size` fails if the tools of the Docker image exceed 2.5 GiB.
 * `doc-DD` builds PDF and HTML of this documentation, which uses more than the golden examples, e.g. activity diagrams of PlantUML.
 * `saxon-cds` fails if the JVM of Saxon warns, e.g. because its class data sharing archive does not match the jars.
 * `gather-jira` downloads the issues of `tests/fixtures/jira` from a local Jira (`tests/jira-mock.py`) into a cache entry.
