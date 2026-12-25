@@ -209,6 +209,16 @@ in
       touch "$out"
     '';
 
+    # links of the text to abbreviations and terms, the text of the item long contains 5000 of them
+    auto-link-glo = runCommandLocal "docdir-auto-link-glo-test" { nativeBuildInputs = [ docdir.saxon ]; } ''
+      long=$(printf 'see ABC now %.0s' {1..5000})
+      substitute ${./fixtures/auto-link-glo/fragment.xml} in.xml --replace-fail LONG "$long"
+      saxon-chain in.xml ${../pkgs/build-support/transform-full/prep1/1_auto-link-glo.xslt} \
+        ${./fixtures/auto-link-glo/links.xslt} > links.txt
+      diff ${./fixtures/auto-link-glo/links.txt} links.txt
+      touch "$out"
+    '';
+
     # sh and rust implementation have to create the same store
     store-add-item = docdir.tests.docdir--store-add-item;
 

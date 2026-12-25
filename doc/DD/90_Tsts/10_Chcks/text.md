@@ -10,6 +10,8 @@ Additional checks:
 * `csf2x` and `json2ics` run the converters with their test data.
 * `config` builds the documents of `tests/fixtures/config/docdir.toml` and checks the template, the collection with a Jira and a DOORS source, the external object from the cache and the outputs.
   It also checks that invalid configurations are refused.
+* `auto-link-glo` checks which abbreviations and terms are linked in the texts of `tests/fixtures/auto-link-glo`:
+  case, plural, the longest match, punctuation, Unicode and a text with thousands of matches.
 * `cli` builds the command line `docdir`, which runs `shellcheck`.
 * `action` runs the scripts of `action.yml` with a `docker` which records its arguments, see `tests/action-test.sh`:
   the image of each kind of ref, the arguments of each input and that the netrc file is removed.

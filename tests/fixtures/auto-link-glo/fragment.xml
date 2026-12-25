@@ -1,0 +1,25 @@
+<dd:fragment xmlns:dd="http://docdir.esg-gmbh.de" xmlns:glo="http://docdir.esg-gmbh.de/glossary" xmlns="http://www.w3.org/1999/xhtml">
+  <dd:fragment><dd:item><dd:name>glo0</dd:name><dd:meta><glo:abbr>ABC</glo:abbr></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>glo1</dd:name><dd:meta><glo:abbr>a b</glo:abbr></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>glo2</dd:name><dd:meta><glo:abbr>a b c</glo:abbr></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>glo3</dd:name><dd:meta><glo:abbr>C++</glo:abbr></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>glo4</dd:name><dd:meta><glo:abbr>.NET</glo:abbr></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>glo5</dd:name><dd:meta><glo:term>ask</glo:term><glo:desc>d</glo:desc></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>glo7</dd:name><dd:meta><glo:term>ΟΔΟΣ</glo:term><glo:desc>d</glo:desc></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>glo8</dd:name><dd:meta><glo:term>IX</glo:term><glo:desc>d</glo:desc></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>glo-term</dd:name><dd:meta><glo:term>Red Panda</glo:term><glo:desc>an animal</glo:desc></dd:meta><dd:text><p></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>case</dd:name><dd:meta></dd:meta><dd:text><p>abc Ask IX</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>plural</dd:name><dd:meta></dd:meta><dd:text><p>ABCs, but not ABCx or xABC or ABC-1</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>longest</dd:name><dd:meta></dd:meta><dd:text><p>see a b c.</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>shorter</dd:name><dd:meta></dd:meta><dd:text><p>see a b d.</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>boundary</dd:name><dd:meta></dd:meta><dd:text><p>ABC a b</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>punctuation</dd:name><dd:meta></dd:meta><dd:text><p>(C++) .NET</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>long-s</dd:name><dd:meta></dd:meta><dd:text><p>aſk ABC</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>plural-long-s</dd:name><dd:meta></dd:meta><dd:text><p>ABCſ</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>kelvin</dd:name><dd:meta></dd:meta><dd:text><p>asK</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>sigma</dd:name><dd:meta></dd:meta><dd:text><p>οδος</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>dotted-i</dd:name><dd:meta></dd:meta><dd:text><p>İx</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>code</dd:name><dd:meta></dd:meta><dd:text><p><code>ABC</code></p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>term</dd:name><dd:meta></dd:meta><dd:text><p>two red pandas</p></dd:text><dd:relations/></dd:item></dd:fragment>
+  <dd:fragment><dd:item><dd:name>long</dd:name><dd:meta></dd:meta><dd:text><p>LONG</p></dd:text><dd:relations/></dd:item></dd:fragment>
+</dd:fragment>
