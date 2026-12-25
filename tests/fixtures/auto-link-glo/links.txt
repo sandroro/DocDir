@@ -1,0 +1,14 @@
+case: glo8
+plural: glo0
+longest: glo2
+shorter: glo1
+boundary: glo0
+punctuation: glo3 glo4
+long-s:
+plural-long-s: glo0
+kelvin: glo5
+sigma:
+dotted-i:
+code:
+term: glo-term
+long: glo0

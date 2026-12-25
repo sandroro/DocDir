@@ -38,10 +38,11 @@
   <xsl:key name="gloHead" match="glo:abbr[string(.)] | glo:term[string(.)]" use="dd:gloFold(replace(., '^([\w_\-]*)[^\w_\-].*$', '$1', 's'))"/>
 
   <!-- pre-selection only (key gloHead), candidates are confirmed with the regex flag "i" (dd:gloRegex);
-       lower-case() alone turns U+0130 into two characters, the flag "i" treats it like "i" -->
+       has to be equal for all strings the flag "i" treats as equal: lower-case() alone turns U+0130 into two
+       characters and keeps variants such as the long s (U+017F) or the final sigma (U+03C2) apart -->
   <xsl:function name="dd:gloFold" as="xs:string">
     <xsl:param name="s" as="xs:string" />
-    <xsl:sequence select="lower-case(translate($s, '&#x130;', 'i'))" />
+    <xsl:sequence select="translate(lower-case(upper-case(lower-case(translate($s, '&#x130;', 'i')))), '&#x3C2;', '&#x3C3;')" />
   </xsl:function>
 
   <!-- glossary string escaped for regex use -->
@@ -73,7 +74,7 @@
               <xsl:variable name="n" select="$t + $l" />
               <xsl:if test="some $g in $glos[string-length(.) = $l] satisfies matches(substring($text, $t, $l), concat('^(', dd:gloRegex($g), ')$'), 'i')">
                 <xsl:choose>
-                  <xsl:when test="substring($text, $n, 1) = ('s', 'S') and substring($mask, $n + 1, 1) = ('b', '')">
+                  <xsl:when test="substring($text, $n, 1) = ('s', 'S', '&#x17F;') and substring($mask, $n + 1, 1) = ('b', '')">
                     <xsl:sequence select="$l, if (substring($mask, $n + 1, 1) = 'b') then $n + 1 else $n" />
                   </xsl:when>
                   <xsl:when test="substring($mask, $n, 1) = ('b', '')">
@@ -90,18 +91,18 @@
         </xsl:if>
       </xsl:for-each>
     </xsl:variable>
-    <xsl:sequence select="dd:gloSelect($text, $candidates, -1)" />
-  </xsl:function>
-
-  <!-- left to right: a candidate whose leading boundary was consumed by the previous match is skipped -->
-  <xsl:function name="dd:gloSelect" as="xs:string*">
-    <xsl:param name="text" as="xs:string" />
-    <xsl:param name="candidates" as="element()*" />
-    <xsl:param name="last" as="xs:integer" />
-    <xsl:variable name="next" select="$candidates[xs:integer(@b) gt $last][1]" />
-    <xsl:if test="$next">
-      <xsl:sequence select="substring($text, xs:integer($next/@t), xs:integer($next/@l)), dd:gloSelect($text, $candidates[xs:integer(@b) gt xs:integer($next/@e)], xs:integer($next/@e))" />
-    </xsl:if>
+    <!-- left to right: a candidate whose leading boundary was consumed by the previous match is skipped;
+         no recursion, a text can contain thousands of matches -->
+    <xsl:iterate select="$candidates">
+      <xsl:param name="last" select="-1" as="xs:integer" />
+      <xsl:variable name="hit" select="xs:integer(@b) gt $last" />
+      <xsl:if test="$hit">
+        <xsl:sequence select="substring($text, xs:integer(@t), xs:integer(@l))" />
+      </xsl:if>
+      <xsl:next-iteration>
+        <xsl:with-param name="last" select="if ($hit) then xs:integer(@e) else $last" />
+      </xsl:next-iteration>
+    </xsl:iterate>
   </xsl:function>
 
   <xsl:key name="abbr" match="dd:item[dd:meta/glo:abbr]" use="dd:meta/glo:abbr"/>
