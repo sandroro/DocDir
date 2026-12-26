@@ -1,4 +1,4 @@
-{ lib, pipeline, runCommandLocal, import-jira, import-doors, json2rnc, compile-workdir, external-objects, jq }:
+{ lib, pipeline, plugin, runCommandLocal, import-jira, import-doors, json2rnc, compile-workdir, external-objects, jq }:
 
 # Documents described by a docdir.toml, see doc/DD/85_Cnfg
 #
@@ -21,8 +21,9 @@ let
     prep3 = [ "xslt" ];
     prep4 = [ "xslt" ];
   };
-  documentKeys = [ "name" "src" "outputs" "schemas" "deps" ] ++ lib.attrNames templateKeys;
-  topKeys = [ "document" "documents" "schemas" "cache" "jira" "doors" "external-objects" ] ++ lib.attrNames templateKeys;
+  documentKeys = [ "name" "src" "outputs" "schemas" "deps" "transforms" ] ++ lib.attrNames templateKeys;
+  topKeys = [ "document" "documents" "schemas" "cache" "jira" "doors" "external-objects" "plugins" "transforms" ] ++ lib.attrNames templateKeys;
+  pluginKeys = [ "name" "path" "command" "after" ];
   cacheKeys = [ "dir" "mode" ];
   externalObjectsKeys = [ "enabled" "dir" ];
   cacheModes = [ "offline" "refresh-missing" "refresh" ];
@@ -55,7 +56,96 @@ let
     else builtins.path { inherit path; name = lib.strings.sanitizeDerivationName (baseNameOf p); };
   files = where: ps: map (file where) (checkList where ps);
 
-  cfg = checkKeys "the top level" topKeys config;
+  # a plugin has a table for its options like a stage has for its templates
+  cfg = checkKeys "the top level" (topKeys ++ lib.attrNames plugins) config;
+
+  # [[plugins]]: name -> { name, path, command, after }, see doc/DD/85_Cnfg/10_Plgn
+  plugins =
+    let
+      entries = config.plugins or [ ];
+      reserved = lib.unique (topKeys ++ documentKeys ++ knownOutputs ++ baseStages
+        ++ [ "stages" "dname" "collectionWorkdir" "collectionStore" ]);
+      check = i: p:
+        let
+          p' = checkKeys "[[plugins]] number ${toString i}" pluginKeys p;
+          name = p'.name or (fail "[[plugins]] number ${toString i} needs name");
+          command = checkList "[[plugins]] ${name}: command" (p'.command or (fail "[[plugins]] ${name} needs command"));
+          after = p'.after or "prep4";
+        in
+        if !builtins.isString name || builtins.match "[A-Za-z][A-Za-z0-9_-]*" name == null then
+          fail "[[plugins]] number ${toString i}: name has to consist of letters, digits, - and _ and start with a letter"
+        else if lib.elem name reserved then fail "[[plugins]] ${name}: the name is used by DocDir"
+        else if command == [ ] then fail "[[plugins]] ${name}: command is empty"
+        else if !lib.elem after plugin.interfaceStages then
+          fail "[[plugins]] ${name}: after has to be one of ${lib.concatStringsSep ", " plugin.interfaceStages}"
+        else {
+          inherit name command after;
+          path = pluginDir "[[plugins]] ${name}: path" (p'.path or (fail "[[plugins]] ${name} needs path"));
+        };
+      list = lib.imap1 check entries;
+      names = map (p: p.name) list;
+      twice = lib.unique (lib.filter (n: lib.count (m: m == n) names > 1) names);
+    in
+    if !builtins.isList entries then fail "plugins has to be a list, use [[plugins]]"
+    else if twice != [ ] then fail "plugin ${lib.concatStringsSep ", " twice} is defined twice"
+    else lib.listToAttrs (map (p: lib.nameValuePair p.name p) list);
+
+  # the directory of a plugin, changes of its Git data do not cause a rebuild
+  pluginDir = where: p:
+    let
+      path = root + "/${p}";
+    in
+    if lib.hasPrefix "/" p then fail "${where}: ${p} has to be relative to the configuration"
+    else if !builtins.pathExists path then fail "${where}: ${p} does not exist"
+    else if builtins.readFileType path != "directory" then fail "${where}: ${p} has to be a directory"
+    else
+      builtins.path {
+        inherit path;
+        name = lib.strings.sanitizeDerivationName "docdir-plugin-${baseNameOf path}";
+        filter = f: type: baseNameOf f != ".git";
+      };
+
+  # options of a plugin: the document's options replace the options of the top level
+  pluginOptions = name: d: plugin:
+    let
+      table = where: value:
+        if builtins.isAttrs value then value else fail "${where} has to be a table with the options of the plugin";
+    in
+    table "[${plugin}]" (cfg.${plugin} or { }) // table "${name}.${plugin}" (d.${plugin} or { });
+
+  # the plugins used as step of the pipeline, in the given order
+  checkTransforms = name: outputs: transforms:
+    let
+      list = checkList "${name}.transforms" transforms;
+      unknown = lib.subtractLists (lib.attrNames plugins) list;
+      both = lib.intersectLists list outputs;
+    in
+    if unknown != [ ] then fail "${name}.transforms: no plugin ${lib.concatStringsSep ", " unknown}, add it to [[plugins]]"
+    else if lib.unique list != list then fail "${name}.transforms contains a plugin twice"
+    else if both != [ ] then fail "${name}: plugin ${lib.concatStringsSep ", " both} is used in transforms and outputs"
+    else list;
+
+  # adds the plugins used by a document to the stages
+  # A plugin of transforms replaces the output of its stage for all following stages and plugins.
+  pluginOverlay = name: d: outputs: transforms: old:
+    let
+      transformsAfter = stage: lib.filter (t: plugins.${t}.after == stage) transforms;
+      mkStage = transform: p: lib.nameValuePair p (
+        let
+          inherit (plugins.${p}) after path command;
+        in
+        pipeline.compileStage after (if transform then after else p) (src: plugin.mkDerivation {
+          inherit src path command transform;
+          stage = after;
+          name = p;
+          options = pluginOptions name d p;
+        })
+      );
+    in
+    old
+    // lib.listToAttrs (map (mkStage true) transforms)
+    // lib.listToAttrs (map (mkStage false) (lib.filter (o: plugins ? ${o}) outputs))
+    // { stages = lib.concatMap (stage: [ stage ] ++ transformsAfter stage) old.stages; };
 
   # downloaded data, see doc/DD/85_Cnfg/20_Cache
   cache =
@@ -220,13 +310,13 @@ let
     let
       single = lib.optionalAttrs (cfg ? document) (
         let
-          d = checkKeys "[document]" documentKeys cfg.document;
+          d = checkKeys "[document]" (documentKeys ++ lib.attrNames plugins) cfg.document;
           name = d.name or (if d ? src then baseNameOf d.src else fail "[document] needs src");
         in
         { ${name} = d; }
       );
       several = lib.mapAttrs
-        (name: d: checkKeys "[documents.${name}]" documentKeys d)
+        (name: d: checkKeys "[documents.${name}]" (documentKeys ++ lib.attrNames plugins) d)
         (cfg.documents or { });
       both = builtins.intersectAttrs single several;
       bothSources = builtins.intersectAttrs sources (single // several);
@@ -268,10 +358,10 @@ let
 
   checkOutputs = name: outputs:
     let
-      unknownOutputs = lib.subtractLists knownOutputs (checkList "${name}.outputs" outputs);
+      unknownOutputs = lib.subtractLists (knownOutputs ++ lib.attrNames plugins) (checkList "${name}.outputs" outputs);
     in
     if unknownOutputs == [ ] then outputs
-    else fail "${name}.outputs: unknown output ${lib.concatStringsSep ", " unknownOutputs}, known: ${lib.concatStringsSep ", " knownOutputs}";
+    else fail "${name}.outputs: unknown output ${lib.concatStringsSep ", " unknownOutputs}, known: ${lib.concatStringsSep ", " (knownOutputs ++ lib.attrNames plugins)}";
 
   # a source is a document without templates, by default only its store is built for other documents
   mkSource = variant: name: s:
@@ -284,13 +374,15 @@ let
       schemas = lib.optional (s.type == "jira") (json2rnc "jira" import-jira.ddMetaJson);
       pipelineOverlays = [
         (old: old // { stages = baseStages ++ lib.unique (outputs ++ variant.extraOutputs); })
+        (pluginOverlay name { } outputs [ ])
       ] ++ collectionOverlay variant name [ ];
-      passthru.configOutputs = outputs;
+      passthru = { configOutputs = outputs; configTransforms = [ ]; };
     };
 
   mkDocument = variant: envs: name: d:
     let
       outputs = checkOutputs name (d.outputs or [ "pdf" "html" ]);
+      transforms = checkTransforms name outputs (d.transforms or cfg.transforms or [ ]);
       deps = map
         (n: envs.${n} or (fail "${name}.deps: no document or source ${n}"))
         (checkList "${name}.deps" (d.deps or [ ]));
@@ -301,6 +393,7 @@ let
       schemas = files "schemas" (cfg.schemas or [ ]) ++ files "${name}.schemas" (d.schemas or [ ]);
       pipelineOverlays = [
         (old: old // { stages = baseStages ++ lib.unique (outputs ++ variant.extraOutputs); })
+        (pluginOverlay name d outputs transforms)
       ] ++ collectionOverlay variant name deps ++ [
         (old: old
           // pdfOverlay name d old
@@ -310,7 +403,7 @@ let
           // xsltOverlay name d "prep3" old
           // xsltOverlay name d "prep4" old)
       ];
-      passthru.configOutputs = outputs;
+      passthru = { configOutputs = outputs; configTransforms = transforms; };
     };
 
   mkEnvs = variant:
@@ -340,9 +433,28 @@ let
       '')
       env.configOutputs)
     envs));
+
+  # the input of a plugin with the given stage in after: <document>/ with its schema in <document>/schema/
+  # for the development of plugins, used by docdir interface
+  interfaces = lib.genAttrs plugin.interfaceStages (stage:
+    runCommandLocal "docdir-interface" { } (''
+      mkdir "$out"
+    '' + lib.concatStrings (lib.mapAttrsToList
+      (name: _:
+        let
+          env = envs.${name};
+          # as for outputs, after the plugins of transforms
+          src = env.${lib.last ([ stage ] ++ lib.filter (t: plugins.${t}.after == stage) env.configTransforms)};
+        in
+        ''
+          mkdir "$out"/${lib.escapeShellArg name}
+          cp -r --dereference --no-preserve=mode ${src}/fragment.full.xml ${src}/objects "$out"/${lib.escapeShellArg name}/
+          cp -r --no-preserve=mode ${plugin.interface stage src.schemas} "$out"/${lib.escapeShellArg name}/schema
+        '')
+      documents)));
 in
 {
   documents = envs;
-  inherit dist cache gatherPlan extLinks knownOutputs;
+  inherit dist cache gatherPlan extLinks knownOutputs interfaces;
   externalObjects = { inherit (externalObjects) enabled; dir = toString externalObjects.path; };
 }

@@ -1,0 +1,8 @@
+# Interface of the stages full and prep1, see doc/DD, chapter Plugins
+#
+# fragment.full.xml contains one fragment with all its subfragments, nothing is included by hash
+
+include "core/docdir.rnc" {
+  include_hash = notAllowed
+  start = fragment
+}

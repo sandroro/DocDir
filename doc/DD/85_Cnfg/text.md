@@ -30,9 +30,10 @@ Keys of a document:
 * `src`: WorkingDir of the document.
 * `name`: name of the document, only for `[document]`.
 * `outputs`: stages to build, default `["pdf", "html"]`.
-  Possible are `pdf`, `html`, `html-one`, `metric`, `ext-links`, `summary`, `code-insights`, `DDLinks`, `list`, `log-annotations`, `todos`, `gexf` and `glossary`.
+  Possible are `pdf`, `html`, `html-one`, `metric`, `ext-links`, `summary`, `code-insights`, `DDLinks`, `list`, `log-annotations`, `todos`, `gexf`, `glossary` and the names of plugins, see the next chapter.
 * `schemas`: RELAX NG schemas in addition to the schemas of the top level.
 * `deps`: documents and sources of the same configuration contained in this document, which makes it a collection.
+* `transforms`: plugins which change the document, see the next chapter.
 
 Templates per stage, in the top level for all documents or per document, e.g. `[documents.Spec.pdf]`.
 The settings of a document replace the settings of the top level.
@@ -41,7 +42,7 @@ The settings of a document replace the settings of the top level.
 * `[html]`, `[html-one]`: `xslt`.
 * `[prep2]`, `[prep3]`, `[prep4]`: `xslt`.
 
-Data of Jira and DOORS and external objects are configured with `[cache]`, `[[jira]]`, `[[doors]]` and `[external-objects]`, see the next chapter.
+Data of Jira and DOORS and external objects are configured with `[cache]`, `[[jira]]`, `[[doors]]` and `[external-objects]`, see chapter Downloaded Data.
 
 Unknown keys, missing files and unknown outputs stop the build with a message naming the key.
 
@@ -56,7 +57,7 @@ The package `docdir` provides the command line:
 nix run github:sandroro/DocDir -- build --config docdir.toml --out dist
 ```
 
-Before, it downloads the cache according to `cache.mode`, see the next chapter.
+Before, it downloads the cache according to `cache.mode`, see chapter Downloaded Data.
 It builds all documents and copies the outputs to `<out>/<document>/<output>/`, e.g. `dist/Spec/pdf/Spec.pdf`.
 Outputs of earlier builds of the same documents are replaced.
 Arguments after `--` are passed to `nix build`, e.g. `--print-build-logs`.

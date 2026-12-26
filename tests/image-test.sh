@@ -42,6 +42,8 @@ if grep -a 'make luatex format' "$work/build.log"; then
 fi
 grep -q 'Built in the container.' "$work/doc/dist/Spec/html/Spec.html"
 grep -q DEMO-1 "$work/doc/dist/Index/html/Reqs.html"
+echo "build: the plugins run in the container"
+grep -q 'Added by a plugin' "$work/doc/dist/Spec/site/index.html"
 objects="$work/doc/dist/Spec/html/objects"
 cmp "$objects/$(sha256sum < "$repo/tests/fixtures/external-objects/logo.svg" | cut -d ' ' -f 1).svg" \
   "$repo/tests/fixtures/external-objects/logo.svg"

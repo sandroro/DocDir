@@ -1,0 +1,62 @@
+# Interface of the stages prep2, prep3 and prep4, see doc/DD, chapter Plugins
+#
+# Elements added by these stages have no namespace.
+namespace d = "http://docdir.esg-gmbh.de"
+
+include "core/docdir.rnc" {
+  include_hash = notAllowed
+  start = fragment
+
+  fragment.subfragments.content = fragment*, stage.self
+  fragment.annotations = annotation*, stage.self
+  item.annotations = annotation* & stage.self & stage.item
+
+  item.relation = element d:relation { stage.ddsrc, stage.link }
+  item.reference = element d:reference { stage.reference.attributes, stage.link }
+}
+
+# where an item, fragment or subfragments is found in the document
+stage.self =
+  ## aliases from the document to this fragment, separated by /
+  element alias-path { text }
+& ## docdir:/// URL with the revision
+  element identifier { text }
+& ## language of the fragment, inherited from its parents
+  element language { xsd:string { pattern = "en_US|de_DE" } }
+
+stage.item = empty
+stage.reference.attributes = empty
+
+stage.ddsrc =
+  attribute ddsrc {
+    "relations"  # item/relations
+  | "reference"  # item/reference
+  | "text"       # item/text
+  | "prep1"      # generated
+  }
+, attribute ddlnklabel { text }?
+
+# a parsed docdir:/// URL and its destination
+stage.link =
+  element raw { text }
+, element url {
+    element schema { text }
+  , element authority { text }
+  , element domain { text }
+  , element port { text }
+  , # the urn and item, fragment or subfragments
+    element path { text }*
+  , # one element per parameter, e.g. rel, rev, dir
+    element query { any_element* }
+  , element fragment { text }
+  }
+, element dest {
+    ## false: the destination is not part of the document
+    element available { "true" | "false" }
+  , element good-revision { "na" | "good" | "broken" | "" }
+  , element alias-path { text }
+  , element shortName { text }
+  , ## the text to show for the link
+    element label { text }
+  , element summary { any_content }
+  }

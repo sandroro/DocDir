@@ -46,6 +46,7 @@ also provides mechanisms to ensure **full reproducibility**.
 - **PDF** - custom ConTeXt themes supported
 - **HTML** - your document in the browser
 - **CSV** - structured documents can be tables
+- **Plugins** - your own output or pipeline step, e.g. a [Vue website](./examples/vue-site)
 
 ### WorkingDir interface
 
@@ -95,6 +96,25 @@ In GitHub Actions the action runs the image:
   with:
     config: docdir.toml
 ```
+
+## Plugins
+
+A plugin is a program of your own, which writes an additional output or changes the document as step of the pipeline.
+It is registered in the `docdir.toml` and reads XML described by a schema:
+
+```toml
+[[plugins]]
+name = "site"
+path = "plugins/vue-site"
+command = ["node", "build.mjs"]
+
+[documents.Spec]
+src = "docs/Spec"
+outputs = ["pdf", "site"]
+```
+
+`examples/vue-site` is a template for a website with Vue.
+Details are described in `doc/DD`, chapter Plugins.
 
 ## Documentation
 

@@ -80,6 +80,41 @@ let
   jira = builtins.head configBase.jira;
   doors = builtins.head configBase.doors;
 
+  site = builtins.head configBase.plugins;
+  # the plugin site with changes
+  withSite = changes: configBase // { plugins = [ (site // changes) ] ++ builtins.tail configBase.plugins; };
+
+  # the output of the stages matches the interface of plugins
+  # DD and the golden examples use most features, Spec and Index the plugins, Jira and DOORS
+  interfaceTest =
+    let
+      check = env: stage: ''
+        echo "${env.${stage}.name}"
+        rnv -q ${docdir.plugin.interface stage env.${stage}.schemas}/interface.rnc ${env.${stage}}/fragment.full.xml
+      '';
+      envs = [ docdir.doc.DD docdir.doc.examples.collection configured.documents.Spec configured.documents.Index ];
+      # an element without namespace in a text
+      invalidNotice = pkgs.testers.testBuildFailure (fromConfig (configBase // {
+        documents.Spec = spec // { notice = { text = "invalid"; element = "b"; }; };
+      })).documents.Spec.notice;
+    in
+    runCommandLocal "docdir-plugin-interface-test" { nativeBuildInputs = with pkgs; [ rnv jing-trang libxml2 ]; } ''
+      ${lib.concatMapStrings (env: lib.concatMapStrings (check env) docdir.plugin.interfaceStages) envs}
+      # the schema as one file is the same schema
+      schema=${docdir.plugin.interface "prep4" configured.documents.Spec.prep4.schemas}
+      jing "$schema/interface.rng" ${configured.documents.Spec.prep4}/fragment.full.xml
+      # relations are not parsed in prep1 and not numbered in prep3
+      for f in ${configured.documents.Spec.prep1} ${configured.documents.Spec.prep3}; do
+        if rnv -q "$schema/interface.rnc" "$f/fragment.full.xml" 2> /dev/null; then
+          echo "$f matches the schema of prep4" >&2
+          exit 1
+        fi
+      done
+      # an invalid output of a plugin in transforms stops the build
+      grep -q 'the output of the plugin notice does not match the schema of the stage prep1' ${invalidNotice}/testBuildFailure.log
+      touch "$out"
+    '';
+
   # each has to fail with a message
   invalidConfigs = {
     unknown-top-level-key = configBase // { foo = 1; };
@@ -107,14 +142,26 @@ let
     unknown-external-objects-key = configBase // { external-objects.foo = 1; };
     external-objects-enabled-no-bool = configBase // { external-objects.enabled = "yes"; };
     # Spec.json without objects/
+    plugins-no-list = configBase // { plugins = site; };
+    unknown-plugin-key = withSite { foo = 1; };
+    plugin-no-command = configBase // { plugins = [ (removeAttrs site [ "command" ]) ]; };
+    plugin-command-no-list = withSite { command = "./build.mjs"; };
+    plugin-missing-path = withSite { path = "plugins/missing"; };
+    plugin-path-no-directory = withSite { path = "docdir.toml"; };
+    plugin-unknown-stage = withSite { after = "pdf"; };
+    plugin-reserved-name = configBase // { plugins = configBase.plugins ++ [ (site // { name = "pdf"; }) ]; };
+    plugin-twice = configBase // { plugins = configBase.plugins ++ [ site ]; };
+    plugin-options-no-table = configBase // { site = "title"; };
+    unknown-transform = configBase // { documents.Spec = spec // { transforms = [ "missing" ]; }; };
+    transform-and-output = configBase // { documents.Spec = spec // { transforms = [ "site" ]; }; };
     missing-external-object = configBase // { external-objects = { enabled = true; dir = "missing-objects"; }; };
   };
   configFailures =
     lib.mapAttrsToList (n: _: "accepted ${n}")
       (lib.filterAttrs (n: c: (builtins.tryEval (fromConfig c).dist.drvPath).success) invalidConfigs)
-    ++ lib.optional (lib.attrNames (fromConfig { inherit (configBase) schemas; document = spec; }).documents != [ "Spec" ])
+    ++ lib.optional (lib.attrNames (fromConfig { inherit (configBase) schemas plugins; document = spec; }).documents != [ "Spec" ])
       "[document] is not named after src"
-    ++ lib.optional (lib.attrNames (fromConfig { inherit (configBase) schemas; document = spec // { name = "Other"; }; }).documents != [ "Other" ])
+    ++ lib.optional (lib.attrNames (fromConfig { inherit (configBase) schemas plugins; document = spec // { name = "Other"; }; }).documents != [ "Other" ])
       "[document] ignores name"
     ++ lib.optional (!configured.documents.Spec.pdf.withIdentifierRegister)
       "documents.Spec.pdf.identifierRegister is ignored"
@@ -127,7 +174,9 @@ let
     ++ lib.optional (!lib.hasSuffix "/tests/fixtures/config/docdir-cache/jira/Issues" (builtins.head configured.gatherPlan).dir)
       "cache entry of Issues"
     ++ lib.optional (!lib.hasSuffix "/tests/fixtures/config/docdir-cache/external-objects" configured.externalObjects.dir)
-      "external objects default to the cache";
+      "external objects default to the cache"
+    ++ lib.optional (configured.documents.Spec ? list || !(configured.documents.Spec ? notice))
+      "stages of documents.Spec";
 in
 {
   checks = {
@@ -140,7 +189,7 @@ in
       ''
     );
 
-    config = runCommandLocal "docdir-config-test" { nativeBuildInputs = [ pkgs.poppler-utils ]; } (
+    config = runCommandLocal "docdir-config-test" { nativeBuildInputs = [ pkgs.poppler-utils pkgs.jq ]; } (
       if configFailures != [ ] then ''
         echo ${lib.escapeShellArg (lib.concatStringsSep "\n" configFailures)}
         exit 1
@@ -161,12 +210,25 @@ in
         # Index uses the catalog of Spec, it has no own catalog for the same objects
         test -f Index/html/Spec-external-objects.html
         test ! -e Index/html/Index-external-objects.html
+        # the plugin site: options of the document before those of the top level, objects
+        grep -q '<title>Specification</title>' Spec/site/index.html
+        test "$(jq -c . Spec/site/site.json)" = '{"document":"Spec","options":{"theme":"default","title":"Specification"}}'
+        cmp Spec/site/objects/*.svg ${./fixtures/external-objects/logo.svg}
+        test ! -e Spec/site/nix-support
+        # the plugin notice changes the document for all outputs, but not the collection which contains it
+        grep -q '>Intro Added by a plugin<' Spec/site/index.html
+        grep -q 'Added by a plugin' Spec/html/Spec.html
+        pdftotext Spec/pdf/Spec.pdf - | grep -q 'Added by a plugin'
+        test ! -e Spec/notice
+        if grep -r 'Added by a plugin' Index; then exit 1; fi
         # sources build no output by default
         test ! -e Issues
         test ! -e Reqs
         touch "$out"
       ''
     );
+
+    plugin-interface = interfaceTest;
 
     # docdir gather-jira-entry against a local Jira, see tests/jira-mock.py
     gather-jira = runCommandLocal "docdir-gather-jira-test"
@@ -255,7 +317,7 @@ in
       cp ${../action.yml} action.yml
       chmod -R u+w .github
       actionlint .github/workflows/*.yml
-      shellcheck ${../pkgs/docker-image/push.sh} ${./image-test.sh} ${./image-push-test.sh}
+      shellcheck ${../pkgs/docker-image/push.sh} ${./image-test.sh} ${./image-push-test.sh} ${./plugin-test.sh}
       HOME="$TMPDIR" zizmor --offline --persona=pedantic --no-progress .github action.yml
       touch "$out"
     '';

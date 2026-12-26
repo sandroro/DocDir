@@ -9,6 +9,7 @@
   redo-files = ./redo;
   export-simple = callPackage ./export-simple { };
   transform-full = callPackage ./transform-full { };
+  plugin = callPackage ./plugin { };
   pipeline = callPackage ./pipeline { };
   deploy = callPackage ./deploy { };
   fromConfig = callPackage ./from-config { };

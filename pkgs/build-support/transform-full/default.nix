@@ -58,10 +58,13 @@ let
   };
 
 in
-{
+rec {
+  # schema of prep1, contained in the schemas of the following stages
+  prep1Schema = ./prep1/prep1.rnc;
+
   mkDerivationStage1 = { src, dname ? src.dname, schemas ? src.schemas, meta ? { }, ... } @args:
     let
-      newSchemas = schemas ++ [ ./prep1/prep1.rnc ];
+      newSchemas = schemas ++ [ prep1Schema ];
     in
     stdenvNoCC.mkDerivation ((common "prep1" src dname) // {
       schemas = newSchemas;

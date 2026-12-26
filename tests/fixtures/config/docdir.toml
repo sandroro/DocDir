@@ -4,12 +4,36 @@ schemas = ["schemas/review.meta.item.rnc"]
 [pdf]
 tex = ["templates/labels.tex"]
 
+# an output: a website written with node
+[[plugins]]
+name = "site"
+path = "plugins/site"
+command = ["./build.mjs"]
+
+# a step of the pipeline: changes the document for all outputs
+[[plugins]]
+name = "notice"
+path = "plugins/notice"
+command = ["python3", "notice.py"]
+after = "prep1"
+
+[site]
+title = "Site"
+theme = "default"
+
 [documents.Spec]
 src = "docs/Spec"
-outputs = ["pdf", "html"]
+outputs = ["pdf", "html", "site"]
+transforms = ["notice"]
 
 [documents.Spec.pdf]
 identifierRegister = true
+
+[documents.Spec.site]
+title = "Specification"
+
+[documents.Spec.notice]
+text = "Added by a plugin"
 
 [documents.Index]
 src = "docs/Index"

@@ -6,6 +6,7 @@ A release merges `develop` into `main`.
 
 The workflow `ci` runs `nix flake check` for each pull request and each push to `main` and `develop`.
 Afterwards `tests/cli-test.sh` runs `docdir build` and `docdir gather` with `tests/fixtures/config/docdir.toml`, a local Jira and a local server for the external objects as in a document repository.
+`tests/plugin-test.sh` installs the packages of `examples/vue-site` with npm and builds the documentation of DocDir with it as website.
 The PDFs of the examples are uploaded as artifact `example-pdfs` for visual review.
 The job `image` builds the Docker image and runs `tests/image-test.sh`:
 it builds `tests/fixtures/config` with changed text in the container without network, the outputs have to belong to the owner of the working directory.
