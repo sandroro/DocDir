@@ -14,7 +14,7 @@ The optional view query parameter can specify a filtered view, that is applied w
 The objects reference within a DOORS module may not refer to a complete DOORS module.
 
 The DOORS importer replaces objects references by an internal DocDir reference.
-The DocDir reference will be dereferenced during the [delpoy process](dd:urn:uuid:ae9343ac-7d30-4713-b737-9a53b6917f34).
+The DocDir reference will be dereferenced during the [deploy process](dd:urn:uuid:6fee46b4-34df-47b4-a99e-131280567647).
 
 See also the description of [references][REF].
 
