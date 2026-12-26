@@ -92,7 +92,7 @@ let
         echo "${env.${stage}.name}"
         rnv -q ${docdir.plugin.interface stage env.${stage}.schemas}/interface.rnc ${env.${stage}}/fragment.full.xml
       '';
-      envs = [ docdir.doc.DD docdir.doc.examples.collection configured.documents.Spec configured.documents.Index ];
+      envs = [ docdir.doc.DD docdir.doc.examples.collection docdir.doc.examples.WorkingDir configured.documents.Spec configured.documents.Index ];
       # an element without namespace in a text
       invalidNotice = pkgs.testers.testBuildFailure (fromConfig (configBase // {
         documents.Spec = spec // { notice = { text = "invalid"; element = "b"; }; };
@@ -220,6 +220,8 @@ in
         grep -q 'Added by a plugin' Spec/html/Spec.html
         pdftotext Spec/pdf/Spec.pdf - | grep -q 'Added by a plugin'
         test ! -e Spec/notice
+        # items changed by a plugin are annotated
+        grep -q 'The plugin notice changed this item' Spec/html/Spec.html
         if grep -r 'Added by a plugin' Index; then exit 1; fi
         # sources build no output by default
         test ! -e Issues
@@ -229,6 +231,13 @@ in
     );
 
     plugin-interface = interfaceTest;
+
+    # what a plugin in transforms may change, see tests/plugin-guard.py
+    plugin-guard = runCommandLocal "docdir-plugin-guard-test" { nativeBuildInputs = [ docdir.saxon pkgs.python3 ]; } ''
+      python3 ${./plugin-guard.py} ${../pkgs/build-support/plugin/guard.xslt} \
+        ${docdir.doc.examples.WorkingDir.full} ${docdir.doc.examples.WorkingDir.prep4}
+      touch "$out"
+    '';
 
     # docdir gather-jira-entry against a local Jira, see tests/jira-mock.py
     gather-jira = runCommandLocal "docdir-gather-jira-test"

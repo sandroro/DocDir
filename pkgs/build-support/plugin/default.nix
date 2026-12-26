@@ -110,13 +110,15 @@ rec {
         echo "docdir: the plugin ${name} is used in transforms, but did not write fragment.full.xml to DOCDIR_OUT" >&2
         exit 1
       fi
-      # the next stage compares canonical XML
-      ${core}/bin/docdir-c14n < "$out/fragment.full.xml" > canonical.xml
-      mv canonical.xml "$out/fragment.full.xml"
       if ! rnv -q "$DOCDIR_SCHEMA/interface.rnc" "$out/fragment.full.xml"; then
         echo "docdir: the output of the plugin ${name} does not match the schema of the stage ${stage}" >&2
         exit 1
       fi
+      # the source is kept, changed items are annotated
+      saxon -warnings:fatal "$out/fragment.full.xml" ${./guard.xslt} \
+        input="file://$DOCDIR_INPUT/fragment.full.xml" plugin=${name} > guarded.xml
+      # the next stage compares canonical XML
+      ${core}/bin/docdir-c14n < guarded.xml > "$out/fragment.full.xml"
       # objects is a link in all stages, files written by the plugin are added
       if [ -d "$out/objects" ]; then
         mv "$out/objects" "$out/all-objects"

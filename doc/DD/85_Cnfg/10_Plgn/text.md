@@ -83,6 +83,27 @@ The subfragments of a fragment belong to the element with `data-dd-placeholder="
 The version is increased if existing plugins have to be adapted.
 Additional elements do not increase it, plugins should ignore elements they do not know.
 
+## Traceability of Changes
+
+The stages of DocDir prove with an inverse transformation that they lose nothing, a plugin in `transforms` has none.
+Therefore its result is compared with its input.
+
+These changes stop the build:
+
+* Fragments, items, subfragments or annotations with a revision (`rev`) are removed, moved or get another name, alias or revision.
+* Relations or references of the source are removed, changed or added.
+  Generated relations are allowed, they are marked with `ddsrc="prep1"`.
+* Added fragments use a name which exists already.
+* Annotations of other plugins are removed.
+
+Texts, objects, meta data and numbers may be changed and fragments without `rev` may be added.
+These items get the annotation `@plugin-<name>` with the severity `warning`: it is shown in the HTML output and, for plugins up to `prep3`, in the output `log-annotations`.
+The build log contains the number of changed items.
+
+The revision of a changed item is still the one of the source, it does not identify the changed text.
+For changes which have to be traceable, the source has to be changed.
+Plugins in `outputs` only read the document.
+
 ## Tools
 
 Plugins can use Node.js, Python 3, Saxon (`saxon INPUT XSLT`), `jq`, `xmllint`, `xsltproc`, `rnv` and the usual tools of a shell.

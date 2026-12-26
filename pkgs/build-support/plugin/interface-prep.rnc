@@ -7,6 +7,8 @@ include "core/docdir.rnc" {
   include_hash = notAllowed
   start = fragment
 
+  # prep4 adds annotations about links after the item
+  fragment.item_node = item_node, annotation*
   fragment.subfragments.content = fragment*, stage.self
   fragment.annotations = annotation*, stage.self
   item.annotations = annotation* & stage.self & stage.item
