@@ -36,6 +36,7 @@ let
       jira
       json2rnc
       pipeline
+      plugin
       redo-files
       transform-full
       user

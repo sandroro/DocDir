@@ -1,0 +1,21 @@
+:root { color-scheme: light dark; --line: light-dark(#d8dce2, #3b414b); --accent: light-dark(#0b5cad, #7db7f0); }
+body { margin: 0; font: 16px/1.6 system-ui, sans-serif; }
+a { color: var(--accent); }
+.layout { display: grid; grid-template-columns: 18rem minmax(0, 1fr); }
+nav { position: sticky; top: 0; height: 100vh; box-sizing: border-box; overflow: auto; padding: 1.5rem 1rem; border-right: 1px solid var(--line); font-size: .9rem; }
+nav a { text-decoration: none; }
+nav a[aria-current] { font-weight: 600; }
+nav .title { display: block; margin-bottom: 1rem; font-size: 1.1rem; font-weight: 600; color: inherit; }
+nav input { width: 100%; box-sizing: border-box; padding: .4rem .6rem; font: inherit; }
+nav ul { list-style: none; margin: .5rem 0; padding: 0; }
+nav ul ul { padding-left: 1rem; }
+main { max-width: 52rem; padding: 1.5rem 2.5rem; }
+main :is(img, object, svg) { max-width: 100%; }
+main pre { overflow: auto; padding: 1rem; border: 1px solid var(--line); }
+main table { display: block; overflow-x: auto; border-collapse: collapse; }
+main :is(th, td) { padding: .3rem .7rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+@media (max-width: 45rem) {
+  .layout { display: block; }
+  nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  main { padding: 1rem; }
+}

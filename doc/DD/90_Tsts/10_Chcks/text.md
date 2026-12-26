@@ -10,6 +10,11 @@ Additional checks:
 * `csf2x` and `json2ics` run the converters with their test data.
 * `config` builds the documents of `tests/fixtures/config/docdir.toml` and checks the template, the collection with a Jira and a DOORS source, the external object from the cache and the outputs.
   It also checks that invalid configurations are refused.
+  The plugins of `tests/fixtures/config/plugins` write an output (`site`) and change the document (`notice`).
+* `plugin-interface` validates the output of the stages `full` to `prep4` of several documents against the interface of plugins
+  and checks that an invalid result of a plugin stops the build.
+* `plugin-guard` changes documents like a plugin in `transforms` (`tests/plugin-guard.py`):
+  a loss of content of the source is refused, changed and added items are annotated.
 * `auto-link-glo` checks which abbreviations and terms are linked in the texts of `tests/fixtures/auto-link-glo`:
   case, plural, the longest match, punctuation, Unicode and a text with thousands of matches.
 * `cli` builds the command line `docdir`, which runs `shellcheck`.

@@ -22,7 +22,8 @@ let
   warmUpConfig =
     let
       config = builtins.fromTOML (builtins.readFile (warmUp + "/docdir.toml"));
-      all = d: d // { outputs = (docdir.fromConfig { root = warmUp; inherit config; }).knownOutputs; };
+      # and the plugins of the configuration
+      all = d: d // { outputs = lib.unique ((docdir.fromConfig { root = warmUp; inherit config; }).knownOutputs ++ (d.outputs or [ ])); };
     in
     config // { documents = lib.mapAttrs (n: all) (config.documents or { }); };
 
@@ -31,7 +32,7 @@ let
     let
       fromConfig = docdir.fromConfig { root = warmUp; config = warmUpConfig; };
       stages = env: lib.filter lib.isDerivation
-        (map (s: env.${s} or null) ([ "collectionWorkdir" "store" "mergedStore" "full" "prep1" "prep2" "prep3" "prep4" ] ++ fromConfig.knownOutputs));
+        (map (s: env.${s} or null) ([ "collectionWorkdir" "store" "mergedStore" "full" "prep1" "prep2" "prep3" "prep4" ] ++ env.configOutputs ++ env.configTransforms));
     in
     writeText "docdir-build-inputs" (lib.concatMapStrings
       (env: lib.concatMapStrings (drv: "${drv.inputDerivation}\n") (stages env))

@@ -1,0 +1,12 @@
+# Additions of the stage prep4: numbers and Markdown
+# The numbers of texts and objects are data-dd-* attributes of their first XHTML element.
+
+stage.item &=
+  ## the text as Markdown
+  element markdown { text }
+
+stage.reference.attributes &=
+  attribute data-dd-fragment-idx { text }?
+& attribute data-dd-reference-idx { text }?
+& attribute data-dd-idx { text }?
+& attribute data-dd-idx-type { text }?

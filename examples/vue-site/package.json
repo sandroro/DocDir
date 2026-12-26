@@ -1,0 +1,18 @@
+{
+  "name": "docdir-vue-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DocDir plugin: a document as Vue website",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "dev": "node convert.mjs && vite",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "6.1.2",
+    "@xmldom/xmldom": "0.9.12",
+    "vite": "8.4.6",
+    "vue": "3.5.48"
+  }
+}

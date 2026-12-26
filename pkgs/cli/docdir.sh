@@ -6,18 +6,22 @@ usage() {
   cat <<EOF
 Usage: docdir build [--config FILE] [--out DIR] [--cache-mode MODE] [-- NIX-ARGS...]
        docdir gather [--config FILE] [jira [NAME...] | external-objects]
+       docdir interface [--config FILE] [--out DIR] [--stage STAGE]
        docdir gather-jira-entry DIR NAME URL JQL
 
 build      Builds the documents of a docdir.toml and copies the outputs to DIR/<document>/<output>/.
            Before, the cache is filled according to MODE.
 gather     Downloads the [[jira]] sources of a docdir.toml into the cache, all or the given ones,
            or the external objects referenced by the documents.
+interface  Writes the input of a plugin to DIR/<document>/ and its schema to DIR/<document>/schema/,
+           for the development of plugins.
 gather-jira-entry
            Downloads the issues of JQL from the Jira server URL into the cache entry DIR.
 
   --config FILE      configuration, default: docdir.toml
-  --out DIR          output directory, default: dist
+  --out DIR          output directory, default: dist, of interface: docdir-interface
   --cache-mode MODE  offline, refresh-missing or refresh, default: cache.mode of the configuration
+  --stage STAGE      full, prep1, prep2, prep3 or prep4, default: prep4
   NIX-ARGS           passed to nix build, e.g. --print-build-logs
 
 Credentials are read from the netrc file NETRC, default: ~/.netrc.
@@ -184,6 +188,17 @@ gather() {
     | gatherPlan
 }
 
+# copies the directories of the documents, those of earlier builds of the same documents are replaced
+copyDocuments() {
+  local result=$1 out=$2 doc
+  mkdir -p "$out"
+  for doc in "$result"/*; do
+    rm -rf "${out:?}/$(basename "$doc")"
+    cp -r --no-preserve=mode "$doc" "$out"/
+  done
+  echo "$out"
+}
+
 build() {
   local config=docdir.toml out=dist mode=
   while [ $# -gt 0 ]; do
@@ -221,19 +236,35 @@ build() {
   local result
   result=$(fromConfig build dist "$config" --no-link --print-out-paths "$@")
 
-  # outputs of earlier builds of the same documents are replaced
-  mkdir -p "$out"
-  local doc
-  for doc in "$result"/*; do
-    rm -rf "${out:?}/$(basename "$doc")"
-    cp -r --no-preserve=mode "$doc" "$out"/
+  copyDocuments "$result" "$out"
+}
+
+# the input of the plugins of a stage, see doc/DD, chapter Plugins
+interface() {
+  local config=docdir.toml out=docdir-interface stage=prep4
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --config) config=${2:?--config needs a file}; shift 2 ;;
+      --out) out=${2:?--out needs a directory}; shift 2 ;;
+      --stage) stage=${2:?--stage needs a stage}; shift 2 ;;
+      -h | --help) usage; exit 0 ;;
+      *) echo "docdir interface: unknown argument $1" >&2; usage >&2; exit 2 ;;
+    esac
   done
-  echo "$out"
+  case "$stage" in
+    full | prep1 | prep2 | prep3 | prep4) ;;
+    *) fail "interface: unknown stage $stage, use full, prep1, prep2, prep3 or prep4" ;;
+  esac
+  config=$(configFile "$config")
+  local result
+  result=$(fromConfig build "interfaces.$stage" "$config" --no-link --print-out-paths)
+  copyDocuments "$result" "$out"
 }
 
 case "${1:-}" in
   build) shift; build "$@" ;;
   gather) shift; gather "$@" ;;
+  interface) shift; interface "$@" ;;
   gather-jira-entry) shift; gatherJiraEntry "$@" ;;
   -h | --help) usage ;;
   *) usage >&2; exit 2 ;;
